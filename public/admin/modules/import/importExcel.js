@@ -479,7 +479,7 @@ export async function executeImportBatch() {
 
       if (userError) {
         if (userError.code === '23505' || userError.message.includes('unique')) {
-          throw new Error(`Username "${username}" sudah digunakan pengguna lain.`);
+          throw new Error(`Username "${username}" sudah ada di database.`);
         }
         throw new Error(userError.message || 'Gagal membuat akun login.');
       }
@@ -531,7 +531,8 @@ export async function executeImportBatch() {
         await db.from('data_user').delete().eq('id_user', idUser);
 
         if (profileError.code === '23505' || profileError.message.includes('unique') || profileError.message.includes('primary')) {
-          throw new Error(`Nomor identitas "${primaryKey}" sudah terdaftar di sistem.`);
+          const idLabel = role === 'siswa' ? 'NISN' : role === 'guru' ? 'NIP' : 'ID Petugas';
+          throw new Error(`${idLabel} "${primaryKey}" sudah ada di database.`);
         }
         throw new Error(profileError.message || 'Gagal menyimpan data profil.');
       }
@@ -565,11 +566,8 @@ export async function executeImportBatch() {
     if (btnConfirm) btnConfirm.disabled = false;
     if (textBtn) textBtn.textContent = 'Coba Lagi';
     if (iconBtn) iconBtn.className = 'ph ph-arrow-clockwise text-base';
-    const summaryMsg = failureReasons.length > 2
-      ? `Gagal mengimpor data (${failedCount} baris ditolak): ${failureReasons.slice(0, 2).join('; ')} (+${failureReasons.length - 2} lainnya)`
-      : `Gagal mengimpor data: ${failureReasons.join('; ') || 'Periksa format file dan koneksi.'}`;
-    showToast(summaryMsg, 'error');
-    showImportError(`Seluruh baris data ditolak:\n${failureReasons.join('\n')}`);
+    showToast('Gagal mengimpor data, periksa isi file.', 'error');
+    showImportError(`Gagal mengimpor data, periksa isi file:\n${failureReasons.join('\n')}`);
   }
 
   // Refresh tabel data aktif dan metrik KPI
