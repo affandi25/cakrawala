@@ -16,7 +16,7 @@
 
 import * as XLSX from 'xlsx';
 import { db } from '../../../assets/js/supabaseClient.js';
-import { showToast, escapeHtml } from '../../../assets/js/sharedUtils.js';
+import { showToast, escapeHtml, normalizePhoneNumber } from '../../../assets/js/sharedUtils.js';
 import { state } from '../core/state.js';
 import { loadData, refreshAllBadges, generateUserId } from '../core/data.js';
 import { loadKpiStats } from '../0-overview/kpiMetrics.js';
@@ -34,8 +34,8 @@ export const TEMPLATE_CONFIGS = {
     sheetName: 'Format_SISWA',
     headers: ['NISN', 'Nama Siswa', 'Kelas', 'Email', 'Kontak', 'Username', 'Password'],
     sample: [
-      ['24670002', 'Ahmad Fauzi', 'XII MIPA 1', 'ahmad@sekolah.sch.id', '081234567890', '24670002', 'password123'],
-      ['24670003', 'Siti Aisyah', 'XI IPS 2', 'aisyah@sekolah.sch.id', '081234567891', '24670003', 'password123']
+      ['0051234570', 'Fauzan Pratama', 'XII MIPA 1', 'fauzan@sekolah.sch.id', '081234567890', '0051234570', 'password123'],
+      ['0051234571', 'Siti Nurhaliza', 'XI IPS 2', 'siti@sekolah.sch.id', '081234567891', '0051234571', 'password123']
     ]
   },
   guru: {
@@ -53,7 +53,7 @@ export const TEMPLATE_CONFIGS = {
     headers: ['ID Petugas', 'Nama Petugas', 'Email', 'Kontak', 'Username', 'Password'],
     sample: [
       ['PTG001', 'Siti Rahmawati, S.I.Pust.', 'siti@cakrawala.id', '081234567894', 'PTG001', 'password123'],
-      ['PTG002', 'Rian Hidayat', 'rian@cakrawala.id', '081234567895', 'PTG002', 'password123']
+      ['PTG002', 'Rian Hidayat, S.Kom.', 'rian@cakrawala.id', '081234567895', 'PTG002', 'password123']
     ]
   }
 };
@@ -66,7 +66,13 @@ export function downloadTemplateExcel(role = selectedRole) {
   const data = [config.headers, ...config.sample];
 
   const ws = XLSX.utils.aoa_to_sheet(data);
-  ws['!cols'] = config.headers.map(() => ({ wch: 22 }));
+  // Paksa seluruh sel menjadi teks murni agar angka nol di awal (NISN/NIP/No HP) tidak hilang
+  for (const cell in ws) {
+    if (cell[0] === '!') continue;
+    ws[cell].t = 's';
+    ws[cell].z = '@';
+  }
+  ws['!cols'] = config.headers.map(() => ({ wch: 24 }));
 
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, config.sheetName || `Format_${role.toUpperCase()}`);
@@ -384,8 +390,14 @@ export async function executeImportBatch() {
         throw new Error(`Kolom ${role === 'siswa' ? 'NISN' : role === 'guru' ? 'NIP' : 'ID Petugas'} tidak boleh kosong.`);
       }
 
-      if (role === 'siswa' && !/^\d{8,12}$/.test(primaryKey)) {
-        throw new Error(`NISN "${primaryKey}" harus berupa 8-12 digit angka.`);
+      if (role === 'siswa') {
+        // Auto-pad jika angka nol di awal terpotong oleh Excel (8 atau 9 digit)
+        if (/^\d{8,9}$/.test(primaryKey)) {
+          primaryKey = primaryKey.padStart(10, '0');
+        }
+        if (!/^\d{10}$/.test(primaryKey)) {
+          throw new Error(`NISN "${primaryKey}" tidak valid. Wajib berupa tepat 10 digit angka (contoh: 0051234567).`);
+        }
       }
       if (role === 'guru' && !/^\d{8,20}$/.test(primaryKey)) {
         throw new Error(`NIP "${primaryKey}" harus berupa deretan 8-20 digit angka.`);
@@ -423,12 +435,16 @@ export async function executeImportBatch() {
         throw new Error(`Format email "${email}" tidak valid (harus mengandung @ dan domain yang sah).`);
       }
 
-      // Validasi Kontak Telepon (jika diisi, harus format nomor valid)
-      let kontak = (row.kontak || '').trim();
-      if (kontak && kontak !== '-' && !/^[0-9+\s-]{8,20}$/.test(kontak)) {
-        throw new Error(`Nomor kontak "${kontak}" tidak valid (minimal 8 digit angka).`);
+      // Validasi & Normalisasi Kontak Telepon
+      let rawKontak = (row.kontak || '').trim();
+      let kontak = '-';
+      if (rawKontak && rawKontak !== '-') {
+        const normalized = normalizePhoneNumber(rawKontak);
+        if (!normalized) {
+          throw new Error(`Nomor kontak "${rawKontak}" tidak valid. Gunakan format nomor HP 10-13 digit (contoh: 081234567890).`);
+        }
+        kontak = normalized;
       }
-      if (!kontak) kontak = '-';
 
       // Validasi Password (Wajib ada dan minimal 6 karakter, tidak boleh disederhanakan diam-diam) - BUG D3
       const rawPassword = row.password !== undefined && row.password !== null ? String(row.password).trim() : '';

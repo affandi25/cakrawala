@@ -12,7 +12,7 @@
 
 import { db } from '../../../assets/js/supabaseClient.js';
 import { state } from '../core/state.js';
-import { showToast, escapeHtml } from '../../../assets/js/sharedUtils.js';
+import { showToast, escapeHtml, normalizePhoneNumber } from '../../../assets/js/sharedUtils.js';
 import { getCurrentUser, clearSession, updateMemberProfileDisplay } from '../../../assets/js/auth.js';
 
 let tempPhotoBase64 = null;
@@ -349,9 +349,9 @@ export function setupProfileModule() {
         return;
       }
 
-      const phoneRegex = /^[0-9+\s-]{8,20}$/;
-      if (!phoneRegex.test(newKontak)) {
-        showToast('Format nomor kontak tidak valid (minimal 8 digit angka).', 'warning');
+      const normalizedKontak = normalizePhoneNumber(newKontak);
+      if (!normalizedKontak) {
+        showToast('Format nomor kontak tidak valid. Masukkan nomor HP aktif 10-13 digit (contoh: 081234567890).', 'warning');
         if (inputKontak) inputKontak.focus();
         return;
       }
@@ -372,7 +372,7 @@ export function setupProfileModule() {
           if (isGuru) {
             const updatePayload = {
               email_guru: newEmail,
-              kontak_guru: newKontak,
+              kontak_guru: normalizedKontak,
               foto_profil: newPhoto
             };
 
@@ -385,7 +385,7 @@ export function setupProfileModule() {
           } else {
             const updatePayload = {
               email_siswa: newEmail,
-              kontak_siswa: newKontak,
+              kontak_siswa: normalizedKontak,
               foto_profil: newPhoto
             };
 
@@ -402,11 +402,11 @@ export function setupProfileModule() {
         if (!state.memberProfile) state.memberProfile = {};
         if (isGuru) {
           state.memberProfile.email_guru = newEmail;
-          state.memberProfile.kontak_guru = newKontak;
+          state.memberProfile.kontak_guru = normalizedKontak;
           state.memberProfile.foto_profil = newPhoto;
         } else {
           state.memberProfile.email_siswa = newEmail;
-          state.memberProfile.kontak_siswa = newKontak;
+          state.memberProfile.kontak_siswa = normalizedKontak;
           state.memberProfile.foto_profil = newPhoto;
         }
 
@@ -416,7 +416,7 @@ export function setupProfileModule() {
           if (rawSession) {
             const parsed = JSON.parse(rawSession);
             parsed.email = newEmail;
-            parsed.kontak = newKontak;
+            parsed.kontak = normalizedKontak;
             parsed.foto_profil = newPhoto;
             const serialized = JSON.stringify(parsed);
             sessionStorage.setItem('cakrawala_user', serialized);

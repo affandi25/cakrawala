@@ -12,7 +12,7 @@
  */
 
 import { db } from '../../../assets/js/supabaseClient.js';
-import { showToast, escapeHtml } from '../../../assets/js/sharedUtils.js';
+import { showToast, escapeHtml, normalizePhoneNumber } from '../../../assets/js/sharedUtils.js';
 import { state, TAB_CONFIGS, DOM } from '../core/state.js';
 import { loadData, refreshAllBadges, generateUserId } from '../core/data.js';
 import { loadKpiStats } from '../0-overview/kpiMetrics.js';
@@ -99,8 +99,10 @@ export function openAddModal() {
               id="inputNisn" 
               name="nisn_siswa" 
               required 
+              minlength="10"
               maxlength="10" 
-              placeholder="Contoh: 0051234567" 
+              pattern="[0-9]{10}"
+              placeholder="10 digit, contoh: 0051234567" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
           </div>
@@ -160,10 +162,10 @@ export function openAddModal() {
               name="kontak_siswa" 
               required 
               maxlength="15" 
-              placeholder="+628123456789" 
+              placeholder="Contoh: 081234567890" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 (contoh: +628123456789)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
           </div>
         </div>
       `;
@@ -243,10 +245,10 @@ export function openAddModal() {
               name="kontak_guru" 
               required 
               maxlength="15" 
-              placeholder="+628123456789" 
+              placeholder="Contoh: 081234567890" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 (contoh: +628123456789)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
           </div>
         </div>
       `;
@@ -313,10 +315,10 @@ export function openAddModal() {
               name="kontak_petugas" 
               required 
               maxlength="15" 
-              placeholder="+628123456789" 
+              placeholder="Contoh: 081234567890" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 (contoh: +628123456789)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
           </div>
         </div>
       `;
@@ -466,10 +468,10 @@ export function openEditModal(item) {
               required 
               maxlength="15" 
               value="${escapeHtml(item.kontak_siswa)}" 
-              placeholder="+628123456789" 
+              placeholder="081234567890" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 (contoh: +628123456789)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
           </div>
         </div>
       `;
@@ -552,10 +554,10 @@ export function openEditModal(item) {
               required 
               maxlength="15" 
               value="${escapeHtml(item.kontak_guru)}" 
-              placeholder="+628123456789" 
+              placeholder="081234567890" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 (contoh: +628123456789)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
           </div>
         </div>
       `;
@@ -622,10 +624,10 @@ export function openEditModal(item) {
               required 
               maxlength="15" 
               value="${escapeHtml(item.kontak_petugas)}" 
-              placeholder="+628123456789" 
+              placeholder="081234567890" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 (contoh: +628123456789)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
           </div>
         </div>
       `;
@@ -689,19 +691,19 @@ export async function handleAddUserSubmit(event) {
   // VALIDASI NOMOR TELEPON & REGEX
   // ========================================================
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phoneRegex = /^\+62[0-9]{8,12}$/;
 
-  function validatePhone62(phone, roleName) {
+  function validateAndNormalizePhone(phone, roleName) {
     if (!phone) {
-      return `Nomor kontak / WhatsApp ${roleName} wajib diisi.`;
+      return { error: `Nomor kontak / WhatsApp ${roleName} wajib diisi.`, normalized: null };
     }
-    if (!phone.startsWith('+62')) {
-      return `Nomor kontak / WhatsApp ${roleName} wajib diawali dengan kode +62 (contoh: +628123456789).`;
+    const normalized = normalizePhoneNumber(phone);
+    if (!normalized) {
+      return {
+        error: `Nomor kontak / WhatsApp ${roleName} tidak valid. Masukkan nomor HP aktif 10-13 digit (contoh: 081234567890).`,
+        normalized: null
+      };
     }
-    if (!phoneRegex.test(phone)) {
-      return `Nomor kontak / WhatsApp ${roleName} tidak valid. Harus diawali +62 dan diikuti 8-12 digit angka tanpa spasi (contoh: +628123456789).`;
-    }
-    return null;
+    return { error: null, normalized };
   }
 
   if (state.modalMode === 'edit') {
@@ -725,12 +727,14 @@ export async function handleAddUserSubmit(event) {
       return;
     }
 
+    let kontakVal = '';
+
     // Validasi data profil saat edit
     if (state.activeTab === 'siswa') {
       const namaVal = String(formData.get('nama_siswa') || '').trim();
       const kelasVal = String(formData.get('kelas') || '').trim();
       const emailVal = String(formData.get('email_siswa') || '').trim();
-      const kontakVal = String(formData.get('kontak_siswa') || '').trim();
+      const kontakRaw = String(formData.get('kontak_siswa') || '').trim();
 
       if (!namaVal || namaVal.length < 2) {
         showModalFormError('Nama siswa wajib diisi minimal 2 karakter.');
@@ -744,16 +748,17 @@ export async function handleAddUserSubmit(event) {
         showModalFormError('Email siswa tidak valid (harus mengandung @ dan domain yang sah).');
         return;
       }
-      const phoneErr = validatePhone62(kontakVal, 'siswa');
-      if (phoneErr) {
-        showModalFormError(phoneErr);
+      const phoneRes = validateAndNormalizePhone(kontakRaw, 'siswa');
+      if (phoneRes.error) {
+        showModalFormError(phoneRes.error);
         return;
       }
+      kontakVal = phoneRes.normalized;
     } else if (state.activeTab === 'guru') {
       const namaVal = String(formData.get('nama_guru') || '').trim();
       const mapelVal = String(formData.get('mata_pelajaran') || '').trim();
       const emailVal = String(formData.get('email_guru') || '').trim();
-      const kontakVal = String(formData.get('kontak_guru') || '').trim();
+      const kontakRaw = String(formData.get('kontak_guru') || '').trim();
 
       if (!namaVal || namaVal.length < 2) {
         showModalFormError('Nama guru wajib diisi minimal 2 karakter.');
@@ -767,15 +772,16 @@ export async function handleAddUserSubmit(event) {
         showModalFormError('Email guru tidak valid (harus mengandung @ dan domain yang sah).');
         return;
       }
-      const phoneErr = validatePhone62(kontakVal, 'guru');
-      if (phoneErr) {
-        showModalFormError(phoneErr);
+      const phoneRes = validateAndNormalizePhone(kontakRaw, 'guru');
+      if (phoneRes.error) {
+        showModalFormError(phoneRes.error);
         return;
       }
+      kontakVal = phoneRes.normalized;
     } else if (state.activeTab === 'petugas') {
       const namaVal = String(formData.get('nama_petugas') || '').trim();
       const emailVal = String(formData.get('email_petugas') || '').trim();
-      const kontakVal = String(formData.get('kontak_petugas') || '').trim();
+      const kontakRaw = String(formData.get('kontak_petugas') || '').trim();
 
       if (!namaVal || namaVal.length < 2) {
         showModalFormError('Nama petugas wajib diisi minimal 2 karakter.');
@@ -785,11 +791,12 @@ export async function handleAddUserSubmit(event) {
         showModalFormError('Email petugas tidak valid (harus mengandung @ dan domain yang sah).');
         return;
       }
-      const phoneErr = validatePhone62(kontakVal, 'petugas');
-      if (phoneErr) {
-        showModalFormError(phoneErr);
+      const phoneRes = validateAndNormalizePhone(kontakRaw, 'petugas');
+      if (phoneRes.error) {
+        showModalFormError(phoneRes.error);
         return;
       }
+      kontakVal = phoneRes.normalized;
     }
 
     setModalSubmitLoading(true);
@@ -820,7 +827,7 @@ export async function handleAddUserSubmit(event) {
           nama_siswa: String(formData.get('nama_siswa') || '').trim(),
           kelas: String(formData.get('kelas') || '').trim(),
           email_siswa: String(formData.get('email_siswa') || '').trim(),
-          kontak_siswa: String(formData.get('kontak_siswa') || '').trim()
+          kontak_siswa: kontakVal
         };
         if (editingRecord.foto_profil) payload.foto_profil = editingRecord.foto_profil;
 
@@ -835,7 +842,7 @@ export async function handleAddUserSubmit(event) {
           nama_guru: String(formData.get('nama_guru') || '').trim(),
           mata_pelajaran: String(formData.get('mata_pelajaran') || '').trim(),
           email_guru: String(formData.get('email_guru') || '').trim(),
-          kontak_guru: String(formData.get('kontak_guru') || '').trim()
+          kontak_guru: kontakVal
         };
         if (editingRecord.foto_profil) payload.foto_profil = editingRecord.foto_profil;
 
@@ -849,7 +856,7 @@ export async function handleAddUserSubmit(event) {
         const payload = {
           nama_petugas: String(formData.get('nama_petugas') || '').trim(),
           email_petugas: String(formData.get('email_petugas') || '').trim(),
-          kontak_petugas: String(formData.get('kontak_petugas') || '').trim()
+          kontak_petugas: kontakVal
         };
 
         const { error } = await db
@@ -910,14 +917,14 @@ export async function handleAddUserSubmit(event) {
     namaVal = String(formData.get('nama_siswa') || '').trim();
     const kelasVal = String(formData.get('kelas') || '').trim();
     emailVal = String(formData.get('email_siswa') || '').trim();
-    kontakVal = String(formData.get('kontak_siswa') || '').trim();
+    const kontakRaw = String(formData.get('kontak_siswa') || '').trim();
 
     if (!nisnVal) {
       showModalFormError('NISN siswa wajib diisi.');
       return;
     }
-    if (!/^\d{8,12}$/.test(nisnVal)) {
-      showModalFormError('NISN harus berupa 8-12 digit angka.');
+    if (!/^\d{10}$/.test(nisnVal)) {
+      showModalFormError('NISN siswa harus berupa tepat 10 digit angka (contoh: 0051234567).');
       return;
     }
     if (!namaVal) {
@@ -932,17 +939,18 @@ export async function handleAddUserSubmit(event) {
       showModalFormError('Email siswa tidak valid (harus mengandung @ dan domain yang sah).');
       return;
     }
-    const phoneErr = validatePhone62(kontakVal, 'siswa');
-    if (phoneErr) {
-      showModalFormError(phoneErr);
+    const phoneRes = validateAndNormalizePhone(kontakRaw, 'siswa');
+    if (phoneRes.error) {
+      showModalFormError(phoneRes.error);
       return;
     }
+    kontakVal = phoneRes.normalized;
   } else if (role === 'guru') {
     nipVal = String(formData.get('nip_guru') || '').trim();
     namaVal = String(formData.get('nama_guru') || '').trim();
     const mapelVal = String(formData.get('mata_pelajaran') || '').trim();
     emailVal = String(formData.get('email_guru') || '').trim();
-    kontakVal = String(formData.get('kontak_guru') || '').trim();
+    const kontakRaw = String(formData.get('kontak_guru') || '').trim();
 
     if (!nipVal) {
       showModalFormError('NIP guru wajib diisi.');
@@ -964,16 +972,17 @@ export async function handleAddUserSubmit(event) {
       showModalFormError('Email guru tidak valid (harus mengandung @ dan domain yang sah).');
       return;
     }
-    const phoneErr = validatePhone62(kontakVal, 'guru');
-    if (phoneErr) {
-      showModalFormError(phoneErr);
+    const phoneRes = validateAndNormalizePhone(kontakRaw, 'guru');
+    if (phoneRes.error) {
+      showModalFormError(phoneRes.error);
       return;
     }
+    kontakVal = phoneRes.normalized;
   } else if (role === 'petugas') {
     idPetugasVal = String(formData.get('id_petugas') || '').trim();
     namaVal = String(formData.get('nama_petugas') || '').trim();
     emailVal = String(formData.get('email_petugas') || '').trim();
-    kontakVal = String(formData.get('kontak_petugas') || '').trim();
+    const kontakRaw = String(formData.get('kontak_petugas') || '').trim();
 
     if (!idPetugasVal) {
       showModalFormError('ID Petugas wajib diisi.');
@@ -991,11 +1000,12 @@ export async function handleAddUserSubmit(event) {
       showModalFormError('Email petugas tidak valid (harus mengandung @ dan domain yang sah).');
       return;
     }
-    const phoneErr = validatePhone62(kontakVal, 'petugas');
-    if (phoneErr) {
-      showModalFormError(phoneErr);
+    const phoneRes = validateAndNormalizePhone(kontakRaw, 'petugas');
+    if (phoneRes.error) {
+      showModalFormError(phoneRes.error);
       return;
     }
+    kontakVal = phoneRes.normalized;
   }
 
   setModalSubmitLoading(true);

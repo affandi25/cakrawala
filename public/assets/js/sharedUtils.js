@@ -294,6 +294,50 @@ if (typeof window !== 'undefined') {
 }
 
 /**
+ * Menstandarisasi nomor telepon/kontak Indonesia ke format seragam '08xxxxxxxxxx'
+ * Mengoreksi otomatis awalan +62, 62, 08, 8, atau typo umum seperti +6208...
+ * @param {string} phone
+ * @returns {string|null} String nomor baku atau null jika format tidak valid
+ */
+export function normalizePhoneNumber(phone) {
+  if (!phone || typeof phone !== 'string') return null;
+  const str = phone.trim();
+  if (str === '' || str === '-') return null;
+
+  // Hapus semua karakter non-angka
+  let digits = str.replace(/\D/g, '');
+  if (!digits) return null;
+
+  // Normalisasi berbagai variasi awalan ke '08'
+  if (digits.startsWith('6208')) {
+    digits = '08' + digits.slice(4);
+  } else if (digits.startsWith('628')) {
+    digits = '08' + digits.slice(3);
+  } else if (digits.startsWith('62') && !digits.startsWith('620')) {
+    digits = '0' + digits.slice(2);
+  } else if (digits.startsWith('8')) {
+    digits = '0' + digits;
+  }
+
+  // Nomor kontak harus diawali 08 dan memiliki panjang 10-13 digit
+  if (/^08\d{8,11}$/.test(digits)) {
+    return digits;
+  }
+
+  return null;
+}
+
+/**
+ * Memvalidasi apakah string merupakan NISN 10 digit angka resmi
+ * @param {string} nisn
+ * @returns {boolean}
+ */
+export function isValidNisn(nisn) {
+  if (!nisn) return false;
+  return /^\d{10}$/.test(String(nisn).trim());
+}
+
+/**
  * Menghapus berkas fisik dari Supabase Storage berdasarkan URL publiknya
  * @param {string} url - URL lengkap berkas di Supabase Storage
  * @param {string} bucketName - Nama bucket ('buku' atau 'pengumuman')
