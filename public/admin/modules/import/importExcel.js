@@ -34,8 +34,8 @@ export const TEMPLATE_CONFIGS = {
     sheetName: 'Format_SISWA',
     headers: ['NISN', 'Nama Siswa', 'Kelas', 'Email', 'Kontak', 'Username', 'Password'],
     sample: [
-      ['0051234570', 'Fauzan Pratama', 'XII MIPA 1', 'fauzan@sekolah.sch.id', '081234567890', '0051234570', 'password123'],
-      ['0051234571', 'Siti Nurhaliza', 'XI IPS 2', 'siti@sekolah.sch.id', '081234567891', '0051234571', 'password123']
+      ['0051234570', 'Fauzan Pratama', 'XII MIPA 1', 'fauzan@sekolah.sch.id', '+6281234567890', '0051234570', 'password123'],
+      ['0051234571', 'Siti Nurhaliza', 'XI IPS 2', 'siti@sekolah.sch.id', '+6281234567891', '0051234571', 'password123']
     ]
   },
   guru: {
@@ -441,7 +441,7 @@ export async function executeImportBatch() {
       if (rawKontak && rawKontak !== '-') {
         const normalized = normalizePhoneNumber(rawKontak);
         if (!normalized) {
-          throw new Error(`Nomor kontak "${rawKontak}" tidak valid. Gunakan format nomor HP 10-13 digit (contoh: 081234567890).`);
+          throw new Error(`Nomor kontak "${rawKontak}" tidak valid. Gunakan format nomor HP Indonesia yang sah (contoh: +6281234567890 atau 081234567890).`);
         }
         kontak = normalized;
       }

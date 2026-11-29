@@ -23,7 +23,11 @@ export function showModalFormError(msg) {
   const errorEl = DOM.modalFormError || document.getElementById('modalFormError');
   const errorTextEl = DOM.modalFormErrorText || document.getElementById('modalFormErrorText');
   if (errorTextEl) errorTextEl.textContent = msg;
-  if (errorEl) errorEl.classList.remove('hidden');
+  if (errorEl) {
+    errorEl.classList.remove('hidden');
+    errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  showToast(msg, 'error');
 }
 
 export function setModalSubmitLoading(isLoading) {
@@ -40,6 +44,15 @@ export function setModalSubmitLoading(isLoading) {
     if (icon) icon.className = 'ph ph-check-circle text-lg';
     if (text) text.textContent = 'Simpan Pengguna';
   }
+}
+
+function formatPhoneDisplay62(num) {
+  if (!num) return '+62';
+  const s = String(num).trim();
+  if (s.startsWith('+62')) return s;
+  if (s.startsWith('08')) return '+62' + s.slice(1);
+  if (s.startsWith('8')) return '+62' + s;
+  return s;
 }
 
 /**
@@ -162,10 +175,11 @@ export function openAddModal() {
               name="kontak_siswa" 
               required 
               maxlength="15" 
-              placeholder="Contoh: 081234567890" 
+              value="+62" 
+              placeholder="+628123456789" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 tanpa angka 0 (contoh: +628123456789)</span>
           </div>
         </div>
       `;
@@ -245,10 +259,11 @@ export function openAddModal() {
               name="kontak_guru" 
               required 
               maxlength="15" 
-              placeholder="Contoh: 081234567890" 
+              value="+62" 
+              placeholder="+628123456789" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 tanpa angka 0 (contoh: +628123456789)</span>
           </div>
         </div>
       `;
@@ -315,10 +330,11 @@ export function openAddModal() {
               name="kontak_petugas" 
               required 
               maxlength="15" 
-              placeholder="Contoh: 081234567890" 
+              value="+62" 
+              placeholder="+628123456789" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 tanpa angka 0 (contoh: +628123456789)</span>
           </div>
         </div>
       `;
@@ -467,11 +483,11 @@ export function openEditModal(item) {
               name="kontak_siswa" 
               required 
               maxlength="15" 
-              value="${escapeHtml(item.kontak_siswa)}" 
-              placeholder="081234567890" 
+              value="${escapeHtml(formatPhoneDisplay62(item.kontak_siswa))}" 
+              placeholder="+628123456789" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 tanpa angka 0 (contoh: +628123456789)</span>
           </div>
         </div>
       `;
@@ -553,11 +569,11 @@ export function openEditModal(item) {
               name="kontak_guru" 
               required 
               maxlength="15" 
-              value="${escapeHtml(item.kontak_guru)}" 
-              placeholder="081234567890" 
+              value="${escapeHtml(formatPhoneDisplay62(item.kontak_guru))}" 
+              placeholder="+628123456789" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 tanpa angka 0 (contoh: +628123456789)</span>
           </div>
         </div>
       `;
@@ -623,11 +639,11 @@ export function openEditModal(item) {
               name="kontak_petugas" 
               required 
               maxlength="15" 
-              value="${escapeHtml(item.kontak_petugas)}" 
-              placeholder="081234567890" 
+              value="${escapeHtml(formatPhoneDisplay62(item.kontak_petugas))}" 
+              placeholder="+628123456789" 
               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-navy focus:ring-3 focus:ring-navy/10 font-mono" 
             />
-            <span class="text-[10px] text-slate-400 mt-1 block">Format nomor HP aktif (contoh: 081234567890)</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Wajib diawali +62 tanpa angka 0 (contoh: +628123456789)</span>
           </div>
         </div>
       `;
@@ -693,17 +709,35 @@ export async function handleAddUserSubmit(event) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function validateAndNormalizePhone(phone, roleName) {
-    if (!phone) {
-      return { error: `Nomor kontak / WhatsApp ${roleName} wajib diisi.`, normalized: null };
+    const trimmed = String(phone || '').trim();
+    if (!trimmed || trimmed === '+62') {
+      return { error: `Nomor kontak / WhatsApp ${roleName} wajib diisi lengkap.`, normalized: null };
     }
-    const normalized = normalizePhoneNumber(phone);
-    if (!normalized) {
+    // Jika masih ada angka 0 setelah kode +62 (misal: +6208...)
+    if (trimmed.startsWith('+620')) {
       return {
-        error: `Nomor kontak / WhatsApp ${roleName} tidak valid. Masukkan nomor HP aktif 10-13 digit (contoh: 081234567890).`,
+        error: `Nomor kontak tidak boleh ada angka 0 setelah kode +62. Silakan hapus angka 0 tersebut (contoh yang benar: +628123456789, bukan +6208...).`,
         normalized: null
       };
     }
-    return { error: null, normalized };
+    // Jika admin menginputkan nomor yang masih diawali angka 0 (misal: 08...)
+    if (trimmed.startsWith('0')) {
+      return {
+        error: `Nomor kontak tidak boleh diawali angka 0. Silakan ganti angka 0 dengan kode negara +62 (contoh yang benar: +628123456789, bukan ${trimmed.slice(0, 4)}...).`,
+        normalized: null
+      };
+    }
+    if (!trimmed.startsWith('+62')) {
+      return { error: `Nomor kontak / WhatsApp ${roleName} wajib diawali dengan kode +62 (contoh: +628123456789).`, normalized: null };
+    }
+    const clean = trimmed.replace(/[\s.-]/g, '');
+    if (!/^\+628[0-9]{8,11}$/.test(clean)) {
+      return {
+        error: `Nomor kontak / WhatsApp ${roleName} tidak valid. Nomor seluler Indonesia harus diawali +628 dengan total 10-14 karakter (contoh: +628123456789).`,
+        normalized: null
+      };
+    }
+    return { error: null, normalized: clean };
   }
 
   if (state.modalMode === 'edit') {
@@ -751,6 +785,11 @@ export async function handleAddUserSubmit(event) {
       const phoneRes = validateAndNormalizePhone(kontakRaw, 'siswa');
       if (phoneRes.error) {
         showModalFormError(phoneRes.error);
+        const inputEl = document.getElementById('inputKontakSiswa');
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+        }
         return;
       }
       kontakVal = phoneRes.normalized;
@@ -775,6 +814,11 @@ export async function handleAddUserSubmit(event) {
       const phoneRes = validateAndNormalizePhone(kontakRaw, 'guru');
       if (phoneRes.error) {
         showModalFormError(phoneRes.error);
+        const inputEl = document.getElementById('inputKontakGuru');
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+        }
         return;
       }
       kontakVal = phoneRes.normalized;
@@ -794,6 +838,11 @@ export async function handleAddUserSubmit(event) {
       const phoneRes = validateAndNormalizePhone(kontakRaw, 'petugas');
       if (phoneRes.error) {
         showModalFormError(phoneRes.error);
+        const inputEl = document.getElementById('inputKontakPetugas');
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+        }
         return;
       }
       kontakVal = phoneRes.normalized;
@@ -942,6 +991,11 @@ export async function handleAddUserSubmit(event) {
     const phoneRes = validateAndNormalizePhone(kontakRaw, 'siswa');
     if (phoneRes.error) {
       showModalFormError(phoneRes.error);
+      const inputEl = document.getElementById('inputKontakSiswa');
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+      }
       return;
     }
     kontakVal = phoneRes.normalized;
@@ -975,6 +1029,11 @@ export async function handleAddUserSubmit(event) {
     const phoneRes = validateAndNormalizePhone(kontakRaw, 'guru');
     if (phoneRes.error) {
       showModalFormError(phoneRes.error);
+      const inputEl = document.getElementById('inputKontakGuru');
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+      }
       return;
     }
     kontakVal = phoneRes.normalized;
@@ -1003,6 +1062,11 @@ export async function handleAddUserSubmit(event) {
     const phoneRes = validateAndNormalizePhone(kontakRaw, 'petugas');
     if (phoneRes.error) {
       showModalFormError(phoneRes.error);
+      const inputEl = document.getElementById('inputKontakPetugas');
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+      }
       return;
     }
     kontakVal = phoneRes.normalized;
@@ -1151,29 +1215,36 @@ export function setupModalUserListeners() {
     });
   }
 
-  // Auto-format dan restriksi input nomor kontak / WA (+62)
+  // Restriksi input nomor kontak / WA (hanya simbol + dan angka; tidak memodifikasi 0 otomatis saat mengetik)
   if (modalEl) {
     modalEl.addEventListener('input', (e) => {
       const target = e.target;
       if (target && (target.type === 'tel' || (target.name && target.name.startsWith('kontak_')))) {
-        let val = target.value.trim();
-        if (val.startsWith('08')) {
-          val = '+628' + val.slice(2);
-        } else if (val.startsWith('8')) {
-          val = '+628' + val.slice(1);
-        } else if (val && !val.startsWith('+')) {
-          val = '+62' + val.replace(/\D/g, '');
-        }
-        if (val.startsWith('+')) {
-          val = '+' + val.slice(1).replace(/\D/g, '');
-        } else {
-          val = val.replace(/\D/g, '');
+        // Hapus penanda error visual jika ada
+        target.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500');
+
+        let val = target.value;
+        // Hanya izinkan angka dan simbol plus
+        val = val.replace(/[^\d+]/g, '');
+        // Pastikan simbol plus hanya bisa di awal string
+        if (val.indexOf('+') > 0) {
+          val = (val[0] === '+' ? '+' : '') + val.replace(/\+/g, '');
         }
         if (val.length > 15) {
           val = val.slice(0, 15);
         }
         if (target.value !== val) {
           target.value = val;
+        }
+      }
+    });
+
+    // Pastikan saat kursor masuk ke input kontak yang kosong, nilai default +62 langsung muncul
+    modalEl.addEventListener('focusin', (e) => {
+      const target = e.target;
+      if (target && (target.type === 'tel' || (target.name && target.name.startsWith('kontak_')))) {
+        if (!target.value || target.value.trim() === '') {
+          target.value = '+62';
         }
       }
     });

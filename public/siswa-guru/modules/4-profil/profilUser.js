@@ -351,7 +351,7 @@ export function setupProfileModule() {
 
       const normalizedKontak = normalizePhoneNumber(newKontak);
       if (!normalizedKontak) {
-        showToast('Format nomor kontak tidak valid. Masukkan nomor HP aktif 10-13 digit (contoh: 081234567890).', 'warning');
+        showToast('Format nomor kontak tidak valid. Masukkan nomor HP aktif yang sah (contoh: +628123456789 atau 08123456789).', 'warning');
         if (inputKontak) inputKontak.focus();
         return;
       }

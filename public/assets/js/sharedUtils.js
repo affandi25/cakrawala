@@ -294,34 +294,42 @@ if (typeof window !== 'undefined') {
 }
 
 /**
- * Menstandarisasi nomor telepon/kontak Indonesia ke format seragam '08xxxxxxxxxx'
- * Mengoreksi otomatis awalan +62, 62, 08, 8, atau typo umum seperti +6208...
+ * Menstandarisasi nomor telepon/kontak Indonesia ke format resmi '+628xxxxxxxxxx'
+ * Mengoreksi otomatis awalan 08, 628, 8, atau membersihkan spasi dan strip.
  * @param {string} phone
- * @returns {string|null} String nomor baku atau null jika format tidak valid
+ * @returns {string|null} String nomor baku '+628...' atau null jika format tidak valid
  */
 export function normalizePhoneNumber(phone) {
   if (!phone || typeof phone !== 'string') return null;
   const str = phone.trim();
   if (str === '' || str === '-') return null;
 
-  // Hapus semua karakter non-angka
-  let digits = str.replace(/\D/g, '');
-  if (!digits) return null;
+  // Hapus karakter pemisah umum (spasi, strip, titik)
+  const clean = str.replace(/[\s.-]/g, '');
 
-  // Normalisasi berbagai variasi awalan ke '08'
-  if (digits.startsWith('6208')) {
-    digits = '08' + digits.slice(4);
-  } else if (digits.startsWith('628')) {
-    digits = '08' + digits.slice(3);
-  } else if (digits.startsWith('62') && !digits.startsWith('620')) {
-    digits = '0' + digits.slice(2);
-  } else if (digits.startsWith('8')) {
-    digits = '0' + digits;
+  // Jika mengandung angka 0 setelah +62 (misal +6208...), anggap invalid agar tertangkap validasi
+  if (clean.startsWith('+620') || clean.startsWith('620')) {
+    return null;
   }
 
-  // Nomor kontak harus diawali 08 dan memiliki panjang 10-13 digit
-  if (/^08\d{8,11}$/.test(digits)) {
-    return digits;
+  // Jika sudah format +628...
+  if (/^\+628\d{8,11}$/.test(clean)) {
+    return clean;
+  }
+
+  // Jika diawali 628... (tanpa tanda plus)
+  if (/^628\d{8,11}$/.test(clean)) {
+    return '+' + clean;
+  }
+
+  // Jika diawali 08...
+  if (/^08\d{8,11}$/.test(clean)) {
+    return '+62' + clean.slice(1);
+  }
+
+  // Jika diawali 8...
+  if (/^8\d{8,11}$/.test(clean)) {
+    return '+62' + clean;
   }
 
   return null;
