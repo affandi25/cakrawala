@@ -439,4 +439,161 @@ export function setupProfileModule() {
       }
     });
   }
+
+  // 4. Inisialisasi Formulir Ganti Kata Sandi Mandiri
+  setupChangePasswordForm();
+}
+
+/**
+ * Setup formulir ganti kata sandi mandiri (validasi, toggle visibilitas, dan update Supabase)
+ */
+function setupChangePasswordForm() {
+  const formChangePass = document.getElementById('formChangePassword');
+  if (!formChangePass) return;
+
+  const inputCurrentPass = document.getElementById('inputCurrentPassword');
+  const inputNewPass = document.getElementById('inputNewPassword');
+  const inputConfirmPass = document.getElementById('inputConfirmPassword');
+  const alertEl = document.getElementById('alertPasswordMessage');
+  const btnSubmit = document.getElementById('btnChangePassword');
+  const iconSubmit = document.getElementById('iconChangePassword');
+  const textSubmit = document.getElementById('textChangePassword');
+
+  // Toggle visibilitas password
+  const setupToggle = (btnId, inputId, iconId) => {
+    const btn = document.getElementById(btnId);
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (!btn || !input || !icon) return;
+
+    btn.addEventListener('click', () => {
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      icon.className = isPass ? 'ph ph-eye-slash text-base' : 'ph ph-eye text-base';
+      btn.setAttribute('aria-label', isPass ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    });
+  };
+
+  setupToggle('btnToggleCurrentPass', 'inputCurrentPassword', 'iconToggleCurrentPass');
+  setupToggle('btnToggleNewPass', 'inputNewPassword', 'iconToggleNewPass');
+  setupToggle('btnToggleConfirmPass', 'inputConfirmPassword', 'iconToggleConfirmPass');
+
+  const showPasswordAlert = (msg, type = 'error') => {
+    if (!alertEl) return;
+    if (!msg) {
+      alertEl.classList.add('hidden');
+      alertEl.textContent = '';
+      return;
+    }
+    alertEl.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'border-rose-200/80', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'border-emerald-200/80');
+    if (type === 'success') {
+      alertEl.classList.add('bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200/80');
+      alertEl.innerHTML = `<i class="ph ph-check-circle text-base text-emerald-600 shrink-0"></i><span>${escapeHtml(msg)}</span>`;
+    } else {
+      alertEl.classList.add('bg-rose-50', 'text-rose-700', 'border', 'border-rose-200/80');
+      alertEl.innerHTML = `<i class="ph ph-warning-circle text-base text-rose-600 shrink-0"></i><span>${escapeHtml(msg)}</span>`;
+    }
+  };
+
+  // Bersihkan pesan error otomatis saat pengguna mulai mengetik ulang
+  [inputCurrentPass, inputNewPass, inputConfirmPass].forEach((el) => {
+    if (el) el.addEventListener('input', () => showPasswordAlert(''));
+  });
+
+  formChangePass.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showPasswordAlert('');
+
+    const currentPass = inputCurrentPass ? inputCurrentPass.value.trim() : '';
+    const newPass = inputNewPass ? inputNewPass.value.trim() : '';
+    const confirmPass = inputConfirmPass ? inputConfirmPass.value.trim() : '';
+
+    // 1. Validasi Kelengkapan Input
+    if (!currentPass || !newPass || !confirmPass) {
+      showPasswordAlert('Semua kolom kata sandi wajib diisi.', 'error');
+      return;
+    }
+
+    // 2. Validasi Panjang Karakter (Min. 8 karakter)
+    if (newPass.length < 8) {
+      showPasswordAlert(`Kata sandi baru minimal harus 8 karakter (saat ini baru ${newPass.length} karakter).`, 'error');
+      if (inputNewPass) inputNewPass.focus();
+      return;
+    }
+
+    // 3. Validasi Kompleksitas Karakter (Wajib kombinasi huruf dan angka)
+    const hasLetter = /[A-Za-z]/.test(newPass);
+    const hasNumber = /\d/.test(newPass);
+    if (!hasLetter || !hasNumber) {
+      showPasswordAlert('Kata sandi baru wajib kombinasi huruf dan angka (contoh: rahasia123).', 'error');
+      if (inputNewPass) inputNewPass.focus();
+      return;
+    }
+
+    // 4. Validasi Anti-Duplikasi (Tidak boleh sama dengan kata sandi saat ini)
+    if (newPass === currentPass) {
+      showPasswordAlert('Kata sandi baru tidak boleh sama dengan kata sandi saat ini.', 'error');
+      if (inputNewPass) inputNewPass.focus();
+      return;
+    }
+
+    // 5. Validasi Kecocokan Konfirmasi Sandi
+    if (newPass !== confirmPass) {
+      showPasswordAlert('Konfirmasi kata sandi baru tidak cocok.', 'error');
+      if (inputConfirmPass) inputConfirmPass.focus();
+      return;
+    }
+
+    // State Loading Button
+    if (btnSubmit) btnSubmit.disabled = true;
+    if (iconSubmit) iconSubmit.className = 'ph ph-circle-notch animate-spin text-base';
+    if (textSubmit) textSubmit.textContent = 'Memverifikasi...';
+
+    try {
+      const user = getCurrentUser() || state.currentUser;
+      const username = user?.username || state.memberId;
+
+      if (!db) {
+        throw new Error('Koneksi Supabase client belum siap.');
+      }
+
+      // Panggil fungsi RPC ubah_password_mandiri secara atomik
+      const { data: isSuccess, error: rpcErr } = await db.rpc('ubah_password_mandiri', {
+        p_password_lama: currentPass,
+        p_password_baru: newPass,
+        p_identifier: username || null
+      });
+
+      if (rpcErr) {
+        const msg = rpcErr.message || '';
+        if (msg.includes('Kata sandi saat ini salah')) {
+          showPasswordAlert('Kata sandi saat ini salah. Pastikan Anda memasukkan kata sandi yang benar.', 'error');
+          if (inputCurrentPass) inputCurrentPass.focus();
+          return;
+        }
+        if (msg.includes('tidak boleh sama')) {
+          showPasswordAlert('Kata sandi baru tidak boleh sama dengan kata sandi saat ini.', 'error');
+          if (inputNewPass) inputNewPass.focus();
+          return;
+        }
+        throw rpcErr;
+      }
+
+      if (!isSuccess) {
+        throw new Error('Gagal memperbarui kata sandi di server database.');
+      }
+
+      // Reset Formulir & Beri Notifikasi Sukses
+      formChangePass.reset();
+      showPasswordAlert('Kata sandi berhasil diperbarui! Silakan gunakan kata sandi baru untuk login berikutnya.', 'success');
+      showToast('Kata sandi berhasil diperbarui!', 'success');
+    } catch (err) {
+      console.error('[profilUser] Gagal memperbarui kata sandi:', err);
+      showPasswordAlert('Gagal memperbarui kata sandi: ' + (err.message || 'Terjadi kesalahan sistem.'), 'error');
+    } finally {
+      if (btnSubmit) btnSubmit.disabled = false;
+      if (iconSubmit) iconSubmit.className = 'ph ph-key-return text-base';
+      if (textSubmit) textSubmit.textContent = 'Perbarui Kata Sandi';
+    }
+  });
 }
