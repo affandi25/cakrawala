@@ -164,8 +164,19 @@ export function selectBorrowerForReturn(borrowerId, autoSelectLoanId = null) {
   const detailEl = document.getElementById('detailBorrowerPengembalian');
 
   if (avatarEl) {
-    if (borrower.foto && typeof borrower.foto === 'string' && borrower.foto.trim() !== '') {
-      avatarEl.innerHTML = `<img src="${borrower.foto}" class="h-full w-full object-cover rounded-xl" alt="${borrower.nama}" onerror="this.onerror=null; this.parentElement.textContent='${(borrower.nama || 'A').charAt(0).toUpperCase()}';" />`;
+    const safeFoto = typeof borrower.foto === 'string' && /^(https?:\/\/|\/|data:image\/)/i.test(borrower.foto.trim())
+      ? borrower.foto.trim()
+      : '';
+    if (safeFoto) {
+      avatarEl.textContent = '';
+      const img = document.createElement('img');
+      img.src = safeFoto;
+      img.alt = String(borrower.nama || 'Anggota');
+      img.className = 'h-full w-full object-cover rounded-xl';
+      img.onerror = () => {
+        avatarEl.textContent = (borrower.nama || 'A').charAt(0).toUpperCase();
+      };
+      avatarEl.appendChild(img);
       avatarEl.className = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100';
     } else {
       avatarEl.textContent = (borrower.nama || 'A').charAt(0).toUpperCase();
@@ -179,7 +190,7 @@ export function selectBorrowerForReturn(borrowerId, autoSelectLoanId = null) {
       ? 'rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800'
       : 'rounded-md bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800';
   }
-  if (detailEl) detailEl.innerHTML = `${borrower.sub} &bull; Kontak: ${borrower.kontak}`;
+  if (detailEl) detailEl.textContent = `${borrower.sub} • Kontak: ${borrower.kontak}`;
 
   if (cardSelected) cardSelected.classList.remove('hidden');
   if (sectionDaftarBuku) sectionDaftarBuku.classList.remove('hidden');
@@ -460,7 +471,7 @@ export function updatePreviewPeminjamanBox(loan) {
 
   if (prevNisnPeminjam) prevNisnPeminjam.textContent = loan.nisn_siswa;
   if (prevNamaPeminjam) prevNamaPeminjam.textContent = `${borrower.nama} (${borrower.badge})`;
-  if (prevKelasPeminjam) prevKelasPeminjam.innerHTML = `${borrower.sub} &bull; Kontak: ${borrower.kontak}`;
+  if (prevKelasPeminjam) prevKelasPeminjam.textContent = `${borrower.sub} • Kontak: ${borrower.kontak}`;
   if (prevIdPeminjamanBadge) prevIdPeminjamanBadge.textContent = loan.id_peminjaman;
   if (prevJudulBuku) prevJudulBuku.textContent = buku ? buku.judul_buku : loan.id_buku;
   if (prevHargaBuku) prevHargaBuku.textContent = formatRupiah(buku ? buku.harga_buku : 50000);

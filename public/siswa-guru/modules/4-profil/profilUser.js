@@ -562,18 +562,14 @@ function setupChangePasswordForm() {
     if (textSubmit) textSubmit.textContent = 'Memverifikasi...';
 
     try {
-      const user = getCurrentUser() || state.currentUser;
-      const username = user?.username || state.memberId;
-
       if (!db) {
         throw new Error('Koneksi Supabase client belum siap.');
       }
 
-      // Panggil fungsi RPC ubah_password_mandiri secara atomik
+      // Panggil fungsi RPC ubah_password_mandiri secara atomik (identitas diambil ketat dari token sesi server)
       const { data: isSuccess, error: rpcErr } = await db.rpc('ubah_password_mandiri', {
         p_password_lama: currentPass,
-        p_password_baru: newPass,
-        p_identifier: username || null
+        p_password_baru: newPass
       });
 
       if (rpcErr) {

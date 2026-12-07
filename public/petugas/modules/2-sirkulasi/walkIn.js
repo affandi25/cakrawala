@@ -81,14 +81,22 @@ export async function addBookToCart(bookOrId) {
       (b.kode_qr && b.kode_qr.toUpperCase() === query)
     );
 
-    // 2. Jika tidak ada di cache lokal, query langsung ke Supabase
+    // 2. Jika tidak ada di cache lokal, query langsung ke Supabase dengan parameter terikat (.eq)
     if (!book && db) {
       try {
-        const { data, error } = await db
+        let { data, error } = await db
           .from('data_buku')
           .select('*')
-          .or(`id_buku.ilike.${query},kode_qr.ilike.${query}`)
+          .eq('id_buku', query)
           .limit(1);
+
+        if (!error && (!data || data.length === 0)) {
+          ({ data, error } = await db
+            .from('data_buku')
+            .select('*')
+            .eq('kode_qr', query)
+            .limit(1));
+        }
 
         if (!error && data && data.length > 0) {
           book = data[0];

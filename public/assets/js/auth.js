@@ -180,8 +180,16 @@ export async function guardRoute(allowedRoles = []) {
  */
 function renderAvatar(el, fotoUrl, altName = 'Pengguna') {
   if (!el) return;
-  if (fotoUrl) {
-    el.innerHTML = `<img src="${fotoUrl}" class="h-full w-full object-cover rounded-full" alt="${altName}" />`;
+  el.textContent = '';
+  const safeSrc = typeof fotoUrl === 'string' && /^(https?:\/\/|\/|data:image\/)/i.test(fotoUrl.trim())
+    ? fotoUrl.trim()
+    : '';
+  if (safeSrc) {
+    const img = document.createElement('img');
+    img.src = safeSrc;
+    img.alt = String(altName || 'Pengguna');
+    img.className = 'h-full w-full object-cover rounded-full';
+    el.appendChild(img);
     el.className = 'flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-slate-100 shadow-2xs overflow-hidden border border-slate-200/60';
   } else {
     el.innerHTML = '<i class="ph-fill ph-user text-base text-slate-400"></i>';
@@ -409,8 +417,8 @@ export function updateMemberProfileDisplay(targetState = {}) {
 
   const nama = isGuru ? (profile.nama_guru || 'Guru') : (profile.nama_siswa || 'Siswa');
   const sub = isGuru
-    ? `Guru &bull; ${profile.mata_pelajaran || 'Pengajar'}`
-    : `Siswa &bull; Kelas ${profile.kelas || '-'}`;
+    ? `Guru • ${profile.mata_pelajaran || 'Pengajar'}`
+    : `Siswa • Kelas ${profile.kelas || '-'}`;
 
   const nameEl = document.getElementById('memberUserName');
   const subEl = document.getElementById('memberUserSub');
@@ -420,13 +428,21 @@ export function updateMemberProfileDisplay(targetState = {}) {
   const welcomeRoleEl = document.getElementById('welcomeMemberRole');
 
   if (nameEl) nameEl.textContent = nama;
-  if (subEl) subEl.innerHTML = sub;
+  if (subEl) subEl.textContent = sub;
   if (welcomeNameEl) welcomeNameEl.textContent = nama;
   if (welcomeRoleEl) welcomeRoleEl.textContent = isGuru ? 'Guru Pengajar' : 'Siswa';
 
   if (avatarEl) {
-    if (profile.foto_profil) {
-      avatarEl.innerHTML = `<img src="${profile.foto_profil}" class="h-full w-full object-cover rounded-full" alt="Foto Profil" />`;
+    const safeFoto = typeof profile.foto_profil === 'string' && /^(https?:\/\/|\/|data:image\/)/i.test(profile.foto_profil.trim())
+      ? profile.foto_profil.trim()
+      : '';
+    if (safeFoto) {
+      avatarEl.textContent = '';
+      const img = document.createElement('img');
+      img.src = safeFoto;
+      img.alt = 'Foto Profil';
+      img.className = 'h-full w-full object-cover rounded-full';
+      avatarEl.appendChild(img);
       avatarEl.className = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 shadow-xs overflow-hidden border border-slate-200/60';
     } else {
       avatarEl.innerHTML = `<i class="ph-fill ph-user text-2xl text-slate-400"></i>`;

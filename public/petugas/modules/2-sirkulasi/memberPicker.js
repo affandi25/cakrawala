@@ -27,7 +27,7 @@ export function getCombinedMembersList() {
         type: 'siswa',
         id: s.nisn_siswa,
         nama: s.nama_siswa,
-        detail: `NISN: ${s.nisn_siswa} &bull; Kelas ${s.kelas || '-'}`,
+        detail: `NISN: ${s.nisn_siswa} • Kelas ${s.kelas || '-'}`,
         badge: 'Siswa',
         foto: s.foto_profil || null,
         searchStr: `${s.nama_siswa} ${s.nisn_siswa} ${s.kelas || ''}`.toLowerCase()
@@ -41,7 +41,7 @@ export function getCombinedMembersList() {
         type: 'guru',
         id: g.nip_guru,
         nama: g.nama_guru,
-        detail: `NIP: ${g.nip_guru} &bull; ${g.mata_pelajaran || 'Pengajar'}`,
+        detail: `NIP: ${g.nip_guru} • ${g.mata_pelajaran || 'Pengajar'}`,
         badge: 'Guru',
         foto: g.foto_profil || null,
         searchStr: `${g.nama_guru} ${g.nip_guru} ${g.mata_pelajaran || ''}`.toLowerCase()
@@ -227,7 +227,7 @@ export function selectMember(member) {
   const elAvatar = document.getElementById('avatarPeminjamTerpilih');
 
   if (elNama) elNama.textContent = member.nama;
-  if (elDetail) elDetail.innerHTML = member.detail;
+  if (elDetail) elDetail.textContent = member.detail;
   if (elBadge) {
     elBadge.textContent = member.badge;
     elBadge.className = member.type === 'guru'
@@ -235,8 +235,19 @@ export function selectMember(member) {
       : 'rounded-full bg-blue-100 px-2 py-0.2 text-[10px] font-bold text-navy';
   }
   if (elAvatar) {
-    if (member.foto && typeof member.foto === 'string' && member.foto.trim() !== '') {
-      elAvatar.innerHTML = `<img src="${member.foto}" class="h-full w-full object-cover rounded-xl" alt="${member.nama}" onerror="this.onerror=null; this.parentElement.textContent='${member.nama ? member.nama.substring(0, 2).toUpperCase() : 'AG'}';" />`;
+    const safeFoto = typeof member.foto === 'string' && /^(https?:\/\/|\/|data:image\/)/i.test(member.foto.trim())
+      ? member.foto.trim()
+      : '';
+    if (safeFoto) {
+      elAvatar.textContent = '';
+      const img = document.createElement('img');
+      img.src = safeFoto;
+      img.alt = String(member.nama || 'Anggota');
+      img.className = 'h-full w-full object-cover rounded-xl';
+      img.onerror = () => {
+        elAvatar.textContent = member.nama ? member.nama.substring(0, 2).toUpperCase() : 'AG';
+      };
+      elAvatar.appendChild(img);
       elAvatar.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100';
     } else {
       elAvatar.textContent = member.nama ? member.nama.substring(0, 2).toUpperCase() : 'AG';

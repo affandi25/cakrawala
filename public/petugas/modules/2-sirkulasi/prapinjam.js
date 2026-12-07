@@ -475,17 +475,37 @@ export function openPrapinjamVerifyModal(loan, isBarcodeVerified = false) {
 
   const avatarContainer = document.getElementById('verifyBorrowerAvatarContainer');
   if (avatarContainer) {
-    if (borrower.foto && typeof borrower.foto === 'string' && borrower.foto.trim() !== '') {
-      avatarContainer.innerHTML = `<img src="${borrower.foto}" class="h-full w-full object-cover" alt="${nama}" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'font-bold text-xs text-white\\'>${(borrower.nama || 'A').substring(0, 2).toUpperCase()}</span>'; this.parentElement.className='h-10 w-10 shrink-0 rounded-xl ${isGuru ? 'bg-amber-600' : 'bg-navy'} text-white flex items-center justify-center shadow-2xs';" />`;
+    const initials = (borrower.nama || 'A').substring(0, 2).toUpperCase();
+    const safeFoto = typeof borrower.foto === 'string' && /^(https?:\/\/|\/|data:image\/)/i.test(borrower.foto.trim())
+      ? borrower.foto.trim()
+      : '';
+    avatarContainer.textContent = '';
+    if (safeFoto) {
+      const img = document.createElement('img');
+      img.src = safeFoto;
+      img.alt = String(nama || 'Anggota');
+      img.className = 'h-full w-full object-cover';
+      img.onerror = () => {
+        avatarContainer.textContent = '';
+        const span = document.createElement('span');
+        span.className = 'font-bold text-xs text-white';
+        span.textContent = initials;
+        avatarContainer.appendChild(span);
+        avatarContainer.className = `h-10 w-10 shrink-0 rounded-xl ${isGuru ? 'bg-amber-600' : 'bg-navy'} text-white flex items-center justify-center shadow-2xs`;
+      };
+      avatarContainer.appendChild(img);
       avatarContainer.className = 'h-10 w-10 shrink-0 rounded-xl overflow-hidden border border-slate-200/80 bg-slate-100 flex items-center justify-center shadow-2xs';
     } else {
-      avatarContainer.innerHTML = `<span class="font-bold text-xs text-white">${(borrower.nama || 'A').substring(0, 2).toUpperCase()}</span>`;
+      const span = document.createElement('span');
+      span.className = 'font-bold text-xs text-white';
+      span.textContent = initials;
+      avatarContainer.appendChild(span);
       avatarContainer.className = `h-10 w-10 shrink-0 rounded-xl ${isGuru ? 'bg-amber-600' : 'bg-navy'} text-white flex items-center justify-center shadow-2xs`;
     }
   }
 
   if (borrowerName) borrowerName.textContent = nama;
-  if (borrowerSub) borrowerSub.innerHTML = sub;
+  if (borrowerSub) borrowerSub.textContent = sub;
   if (borrowerContact) borrowerContact.textContent = `Kontak: ${borrower.kontak || '-'}`;
   if (borrowerBadge) {
     borrowerBadge.textContent = badge;

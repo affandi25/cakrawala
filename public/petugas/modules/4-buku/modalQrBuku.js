@@ -163,7 +163,11 @@ export function openQrCodeModal(bookId) {
         qrContainer.innerHTML = `<p class="text-xs text-rose-500 font-bold p-4">Gagal generate QR Code</p>`;
       }
     } else {
-      qrContainer.innerHTML = `<div class="p-4 text-xs font-mono text-navy font-bold">${qrText}</div>`;
+      qrContainer.textContent = '';
+      const fallback = document.createElement('div');
+      fallback.className = 'p-4 text-xs font-mono text-navy font-bold';
+      fallback.textContent = qrText;
+      qrContainer.appendChild(fallback);
     }
   }
 

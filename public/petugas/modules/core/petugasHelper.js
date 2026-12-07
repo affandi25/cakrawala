@@ -6,6 +6,7 @@
  */
 
 import { state } from './state.js';
+import { escapeHtml } from '../../../assets/js/sharedUtils.js';
 export {
   formatRupiah,
   formatTanggalIndo,
@@ -69,7 +70,7 @@ export function getBorrowerInfo(id) {
       type: 'siswa',
       nama: siswa.nama_siswa,
       id: siswa.nisn_siswa,
-      sub: `Siswa &bull; Kelas ${siswa.kelas || '-'}`,
+      sub: `Siswa • Kelas ${siswa.kelas || '-'}`,
       badge: 'Siswa',
       kelas: siswa.kelas || '-',
       kontak: siswa.kontak_siswa || '-',
@@ -83,7 +84,7 @@ export function getBorrowerInfo(id) {
       type: 'guru',
       nama: guru.nama_guru,
       id: guru.nip_guru,
-      sub: `Guru &bull; ${guru.mata_pelajaran || 'Pengajar'}`,
+      sub: `Guru • ${guru.mata_pelajaran || 'Pengajar'}`,
       badge: 'Guru',
       kelas: guru.mata_pelajaran || 'Guru Pengajar',
       kontak: guru.kontak_guru || '-',
@@ -118,14 +119,18 @@ export function renderBorrowerAvatarHtml(borrower, sizeClass = 'h-10 w-10', roun
     return `<div class="flex ${sizeClass} shrink-0 items-center justify-center ${roundedClass} bg-slate-200 text-slate-500 ${textClass} shadow-2xs">?</div>`;
   }
 
-  const initial = borrower.nama ? borrower.nama.substring(0, 2).toUpperCase() : 'AG';
+  const initial = escapeHtml(borrower.nama ? borrower.nama.substring(0, 2).toUpperCase() : 'AG');
   const isGuru = borrower.type === 'guru';
   const bgInitials = isGuru ? 'bg-amber-600' : 'bg-navy';
+  const safeFoto = typeof borrower.foto === 'string' && /^(https?:\/\/|\/|data:image\/)/i.test(borrower.foto.trim())
+    ? escapeHtml(borrower.foto.trim())
+    : '';
 
-  if (borrower.foto && typeof borrower.foto === 'string' && borrower.foto.trim() !== '') {
+  if (safeFoto) {
+    const safeAlt = escapeHtml(borrower.nama || 'Anggota');
     return `
       <div class="relative ${sizeClass} shrink-0 overflow-hidden ${roundedClass} border border-slate-200/80 shadow-2xs bg-slate-100 flex items-center justify-center">
-        <img src="${borrower.foto}" class="h-full w-full object-cover" alt="${borrower.nama || 'Anggota'}" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'${textClass} text-white\\'>${initial}</span>'; this.parentElement.className='flex ${sizeClass} shrink-0 items-center justify-center ${roundedClass} ${bgInitials} text-white ${textClass} shadow-2xs';" />
+        <img src="${safeFoto}" class="h-full w-full object-cover" alt="${safeAlt}" onerror="this.onerror=null; this.parentElement.textContent='${initial}'; this.parentElement.className='flex ${sizeClass} shrink-0 items-center justify-center ${roundedClass} ${bgInitials} text-white ${textClass} shadow-2xs';" />
       </div>
     `;
   }
