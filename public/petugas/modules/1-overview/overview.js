@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 1 Overview — Statistik KPI Harian, Jam Layanan Buka/Tutup, dan Antrean Cepat Pra-Pinjam
+// [NOTE: CARI] #petugas #overview #kpi #jam-layanan #prapinjam #dashboard
 /**
  * CAKRAWALA Digital Library - Modul Meja 1: Overview & KPI Operasional
  * File: public/petugas/modules/1-overview/overview.js
@@ -18,6 +20,7 @@ import { formatRupiah, formatTanggalIndo, getBorrowerInfo } from '../core/petuga
 
 let isOverviewSetup = false;
 
+// [NOTE: FUNGSI] setupOverviewModule — Menyiapkan shortcut banner dan event listener untuk Meja 1 Overview
 /**
  * Menyiapkan shortcut banner dan event listener untuk Meja 1 Overview
  */
@@ -83,6 +86,7 @@ export function setupOverviewModule() {
   bindCardShortcut(document.getElementById('cardOverviewDenda'), 'pengembalian');
 }
 
+// [NOTE: FUNGSI] getOperationalHoursStatus — Memeriksa status jam operasional meja sirkulasi (07.30 - 15.30 WIB)
 /**
  * Memeriksa status jam operasional meja sirkulasi (07.30 - 15.30 WIB)
  * @returns {{ isOpen: boolean, label: string, timeText: string, fullText: string, dotClass: string, badgeClass: string }}
@@ -123,6 +127,7 @@ export function getOperationalHoursStatus() {
   }
 }
 
+// [NOTE: FUNGSI] updateOperationalBadge — Memperbarui tampilan indikator jam kerja di banner dan header
 /**
  * Memperbarui tampilan indikator jam kerja di banner dan header
  */
@@ -144,6 +149,7 @@ export function updateOperationalBadge() {
   if (hText) hText.textContent = status.isOpen ? 'Sirkulasi: Buka (07.30 - 15.30 WIB)' : `Sirkulasi: Tutup (${status.timeText})`;
 }
 
+// [NOTE: FUNGSI] renderOverview — Menghitung dan merender angka metrik KPI di Meja 1
 /**
  * Menghitung dan merender angka metrik KPI di Meja 1
  */
@@ -189,6 +195,7 @@ export function renderOverview() {
   renderQuickPrapinjamTable(pendingPrapinjam.slice(0, 5));
 }
 
+// [NOTE: FUNGSI] renderQuickPrapinjamTable — Merender tabel ringkas antrean prapinjam di Meja 1
 /**
  * Merender tabel ringkas antrean prapinjam di Meja 1
  * @param {Array} list 

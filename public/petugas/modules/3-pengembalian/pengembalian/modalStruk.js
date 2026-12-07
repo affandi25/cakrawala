@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Modal Tampilan & Cetak Struk Bukti Pengembalian Buku
+// [NOTE: CARI] #petugas #pengembalian #struk #cetak #modal
 /**
  * CAKRAWALA Digital Library - Modul Meja Pengembalian: Struk Resmi & Cetak Bukti
  * File: public/petugas/modules/3-pengembalian/modalStruk.js
@@ -11,6 +13,7 @@ import { showModal, hideModal } from '../../core/petugasHelper.js';
 
 let isReceiptModalSetup = false;
 
+// [NOTE: FUNGSI] setupReceiptModal — Menyiapkan interaksi pada modal struk pengembalian
 /**
  * Menyiapkan interaksi pada modal struk pengembalian
  */
@@ -41,6 +44,7 @@ export function setupReceiptModal() {
   }
 }
 
+// [NOTE: FUNGSI] printReceipt — Fungsi cetak struk pengembalian buku
 /**
  * Fungsi cetak struk pengembalian buku
  */
@@ -48,6 +52,7 @@ export function printReceipt() {
   window.print();
 }
 
+// [NOTE: FUNGSI] showReceiptModal — Menampilkan modal pop-up tanda terima pengembalian buku
 /**
  * Menampilkan modal pop-up tanda terima pengembalian buku
  */

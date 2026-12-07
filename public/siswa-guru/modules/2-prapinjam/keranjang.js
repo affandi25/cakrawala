@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Modul Keranjang Pra-Pinjam (Tambah/Hapus Buku Sementara & Update Badge Keranjang)
+// [NOTE: CARI] #siswa-guru #prapinjam #keranjang #booking
 /**
  * CAKRAWALA Digital Library - Modul Pengelolaan Keranjang Pra-Pinjam
  * File: public/siswa-guru/modules/2-prapinjam/keranjang.js
@@ -22,6 +24,7 @@ if (!state.cart) {
   state.cart = [];
 }
 
+// [NOTE: FUNGSI] addToCart — Menambahkan buku ke dalam keranjang pra-pinjam
 /**
  * Menambahkan buku ke dalam keranjang pra-pinjam
  * @param {object|string} bookOrId Objek buku atau ID buku
@@ -92,6 +95,7 @@ export function addToCart(bookOrId) {
   return true;
 }
 
+// [NOTE: FUNGSI] removeFromCart — Menghapus buku dari keranjang pra-pinjam
 /**
  * Menghapus buku dari keranjang pra-pinjam
  * @param {string} bookId ID Buku yang akan dihapus
@@ -106,6 +110,7 @@ export function removeFromCart(bookId) {
   }
 }
 
+// [NOTE: FUNGSI] clearCart — Mengosongkan seluruh isi keranjang
 /**
  * Mengosongkan seluruh isi keranjang
  */
@@ -114,6 +119,7 @@ export function clearCart() {
   updateCartBadge();
 }
 
+// [NOTE: FUNGSI] getCartItems — Mendapatkan seluruh daftar item di keranjang saat ini
 /**
  * Mendapatkan seluruh daftar item di keranjang saat ini
  * @returns {Array}
@@ -122,6 +128,7 @@ export function getCartItems() {
   return state.cart || [];
 }
 
+// [NOTE: FUNGSI] updateCartBadge — Memperbarui angka indikator badge keranjang di DOM
 /**
  * Memperbarui angka indikator badge keranjang di DOM
  */
@@ -136,6 +143,7 @@ export function updateCartBadge() {
   });
 }
 
+// [NOTE: FUNGSI] openCart — Membuka tampilan keranjang atau beralih ke tab peminjaman
 /**
  * Membuka tampilan keranjang atau beralih ke tab peminjaman
  */

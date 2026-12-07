@@ -1,8 +1,11 @@
+// [NOTE: FILE] ADMIN | Penyimpanan State Lokal, Konfigurasi Tab, dan Referensi Elemen DOM Admin
+// [NOTE: CARI] #admin #core #state #dom #konfigurasi
 /**
  * CAKRAWALA Digital Library - State Management Admin Dashboard
  * File: public/admin/modules/core/state.js
  */
 
+// [NOTE: DATA] state — Objek memori lokal utama dashboard admin (data cache, tab aktif, filter)
 export const state = {
   activeTab: 'beranda', // 'beranda' | 'siswa' | 'guru' | 'petugas'
   searchQuery: '',
@@ -17,6 +20,7 @@ export const state = {
   deleteTarget: null // { id_user, name, entity }
 };
 
+// [NOTE: DATA] TAB_CONFIGS — Konfigurasi judul header dan subjudul untuk setiap tab di halaman admin
 // Konfigurasi Metadata Tab Admin
 export const TAB_CONFIGS = {
   beranda: {
@@ -61,6 +65,7 @@ export const TAB_CONFIGS = {
   }
 };
 
+// [NOTE: DATA] DOM — Kumpulan referensi elemen HTML (DOM) yang sering dipakai modul admin
 // Referensi Elemen DOM (Lazy-evaluated agar aman dipanggil saat DOM siap)
 export const DOM = {
   get btnToggleMobileSidebar() { return document.getElementById('btnToggleMobileSidebar'); },

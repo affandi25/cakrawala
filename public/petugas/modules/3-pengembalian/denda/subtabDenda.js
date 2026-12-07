@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Pengatur Sub-Tab Kasir Denda vs Arsip Riwayat & Pengaturan Tarif Denda Harian
+// [NOTE: CARI] #petugas #denda #tarif #subtab #riwayat
 /**
  * Modul Koordinator Sub-tab Denda & Riwayat Pengembalian
  * Path: public/petugas/modules/3-pengembalian/denda/subtabDenda.js
@@ -10,10 +12,12 @@ import { formatRupiah, showToast, getTarifDendaHarian, setTarifDendaHarian } fro
 import { renderTunggakanDendaList, setupKasirTunggakanListeners } from './kasirTunggakan.js';
 import { renderSemuaRiwayatList, setupArsipRiwayatListeners } from './arsipRiwayat.js';
 
+// [NOTE: DATA] subtabDendaState — State lokal untuk menyimpan sub-tab denda yang sedang aktif
 export const subtabDendaState = {
   activeSubtab: 'tunggakan' // 'tunggakan' | 'riwayat'
 };
 
+// [NOTE: FUNGSI] renderRiwayatPengembalian — Menghitung ringkasan kas & badge, serta me-render kedua panel
 /**
  * Menghitung ringkasan kas & badge, serta me-render kedua panel
  */
@@ -43,6 +47,7 @@ export function renderRiwayatPengembalian() {
   renderSemuaRiwayatList();
 }
 
+// [NOTE: FUNGSI] switchFineSubtab — Berpindah tampilan antara subtab Tunggakan dan subtab Riwayat
 /**
  * Berpindah tampilan antara subtab Tunggakan dan subtab Riwayat
  */
@@ -77,6 +82,7 @@ export function switchFineSubtab(tabName) {
   }
 }
 
+// [NOTE: FUNGSI] setupSubtabDendaListeners — Setup event listeners untuk tombol navigasi subtab
 /**
  * Setup event listeners untuk tombol navigasi subtab
  */
@@ -97,6 +103,7 @@ export function setupSubtabDendaListeners() {
   setupTarifDendaListeners();
 }
 
+// [NOTE: FUNGSI] syncTarifDendaUI — Sinkronkan tampilan badge dan input tarif denda di seluruh meja
 /**
  * Sinkronkan tampilan badge dan input tarif denda di seluruh meja
  */
@@ -111,6 +118,7 @@ export function syncTarifDendaUI() {
   if (displayForm) displayForm.textContent = `${formatRupiah(currentTarif)} / hari`;
 }
 
+// [NOTE: FUNGSI] setupTarifDendaListeners — Pasang listener tombol Simpan Kebijakan Tarif Denda
 /**
  * Pasang listener tombol Simpan Kebijakan Tarif Denda
  */

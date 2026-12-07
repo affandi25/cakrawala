@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Pintu Masuk (Barrel Export) Modul Beranda Anggota
+// [NOTE: CARI] #siswa-guru #beranda #export
 /**
  * CAKRAWALA Digital Library - Modul Beranda (Koordinator & Entry Point)
  * File: public/siswa-guru/modules/0-beranda/index.js
@@ -21,6 +23,7 @@ export {
   renderActiveBorrowQuickList
 };
 
+// [NOTE: FUNGSI] setupBerandaModule — Inisialisasi modul beranda
 /**
  * Inisialisasi modul beranda
  */

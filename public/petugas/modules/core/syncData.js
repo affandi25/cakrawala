@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Sinkronisasi Paralel Semua Tabel Supabase & Sistem Notifikasi Pembaruan Data (Pub/Sub)
+// [NOTE: CARI] #petugas #core #sync #supabase #fetch #cache
 /**
  * CAKRAWALA Digital Library - Data Synchronization & Supabase Multi-Table Fetcher
  * File: public/petugas/modules/core/syncData.js
@@ -15,6 +17,7 @@ import { showToast, fetchTarifDendaFromDB } from './petugasHelper.js';
 // Kumpulan fungsi callback listener yang akan dipanggil saat data diperbarui
 const syncListeners = new Set();
 
+// [NOTE: FUNGSI] onDataSynced — Daftarkan fungsi listener untuk menerima notifikasi saat sinkronisasi selesai
 /**
  * Daftarkan fungsi listener untuk menerima notifikasi saat sinkronisasi selesai
  * @param {Function} callback 
@@ -25,6 +28,7 @@ export function onDataSynced(callback) {
   }
 }
 
+// [NOTE: FUNGSI] offDataSynced — Hapus listener terdaftar
 /**
  * Hapus listener terdaftar
  * @param {Function} callback 
@@ -33,6 +37,7 @@ export function offDataSynced(callback) {
   syncListeners.delete(callback);
 }
 
+// [NOTE: FUNGSI] notifyListeners — Panggil semua listener terdaftar
 /**
  * Panggil semua listener terdaftar
  */
@@ -46,6 +51,7 @@ export function notifyListeners() {
   });
 }
 
+// [NOTE: FUNGSI] syncAllTables — Mengunduh seluruh data tabel dari Supabase ke state.cache
 /**
  * Mengunduh seluruh data tabel dari Supabase ke state.cache
  * @returns {Promise<boolean>}
@@ -105,8 +111,10 @@ export async function syncAllTables() {
   }
 }
 
+// [NOTE: DATA] fetchAllData — Alias fungsi untuk menarik ulang seluruh tabel data operasional petugas dari Supabase
 // Alias untuk kompatibilitas
 export const fetchAllData = syncAllTables;
+// [NOTE: DATA] syncAllData — Alias fungsi untuk menyinkronkan semua data petugas dan memicu render ulang UI
 export const syncAllData = syncAllTables;
 
 if (typeof window !== 'undefined') {

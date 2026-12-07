@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Scanner QR/Barcode — Pengarah Hasil Scan (Otomatis Kenali ID Buku, NISN/NIP, atau Tiket Pra-Pinjam)
+// [NOTE: CARI] #petugas #scanner #router #qr #peminjaman #pengembalian
 /**
  * CAKRAWALA Digital Library - Router Pengolah Hasil Scan Barcode / QR
  * File: public/petugas/modules/scanner/scanRouter.js
@@ -26,6 +28,7 @@ import {
   openPrapinjamVerifyModal
 } from '../2-sirkulasi/index.js';
 
+// [NOTE: FUNGSI] handleCameraScanSuccess — Memproses string hasil scan dari kamera atau upload berkas
 /**
  * Memproses string hasil scan dari kamera atau upload berkas
  * @param {string} decodedText - Teks hasil dekode barcode / QR

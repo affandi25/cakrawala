@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Proses Booking Pra-Pinjam Online, Tiket QR Pengambilan, Unduh PNG Tiket, & Pembatalan Booking
+// [NOTE: CARI] #siswa-guru #prapinjam #tiket #qr #booking #batal
 /**
  * CAKRAWALA Digital Library - Modul Tiket Pra-Pinjam & Reservasi Online
  * File: public/siswa-guru/modules/2-prapinjam/tiketPraPinjam.js
@@ -32,6 +34,7 @@ export { MAX_ACTIVE_LOANS, getUserActiveLoansCount, getActiveUserLoanForBook };
 let currentTicketData = null;
 let isPrapinjamModuleSetup = false;
 
+// [NOTE: FUNGSI] getTicketModalElements — Helper untuk mendapatkan elemen modal tiket dengan null-checking & dual-ID compatibility
 /**
  * Helper untuk mendapatkan elemen modal tiket dengan null-checking & dual-ID compatibility
  */
@@ -41,6 +44,7 @@ function getTicketModalElements() {
   return { modal, content };
 }
 
+// [NOTE: FUNGSI] getBookingModalElements — Helper untuk mendapatkan elemen modal booking pengajuan pra-pinjam
 /**
  * Helper untuk mendapatkan elemen modal booking pengajuan pra-pinjam
  */
@@ -50,6 +54,7 @@ function getBookingModalElements() {
   return { modal, content };
 }
 
+// [NOTE: FUNGSI] closeTicketModal — Menutup modal tiket bukti pra-pinjam dengan aman
 /**
  * Menutup modal tiket bukti pra-pinjam dengan aman
  */
@@ -60,6 +65,7 @@ export function closeTicketModal() {
   }
 }
 
+// [NOTE: FUNGSI] closeBookingModal — Menutup modal formulir booking pra-pinjam
 /**
  * Menutup modal formulir booking pra-pinjam
  */
@@ -71,6 +77,7 @@ export function closeBookingModal() {
   state.selectedBukuForBooking = null;
 }
 
+// [NOTE: FUNGSI] openBookingModal — Membuka formulir modal booking pra-pinjam untuk buku yang dipilih
 /**
  * Membuka formulir modal booking pra-pinjam untuk buku yang dipilih
  * @param {string} bookId ID Buku yang hendak dipinjam
@@ -207,6 +214,7 @@ export async function openBookingModal(bookId) {
   }
 }
 
+// [NOTE: FUNGSI] showTicketSuccessModal — Menampilkan modal tiket sukses pra-pinjam dengan QR Code resmi
 /**
  * Menampilkan modal tiket sukses pra-pinjam dengan QR Code resmi
  * @param {object} data Objek informasi tiket ({ id, buku, rak, tempo, peminjam, nisn, statusPersiapan })
@@ -262,9 +270,11 @@ export function showTicketSuccessModal(data) {
   }
 }
 
+// [NOTE: DATA] showTicketModal — Alias pemanggilan untuk menampilkan modal tiket QR pra-pinjam
 // Alias fungsi untuk kompatibilitas penamaan
 export const showTicketModal = showTicketSuccessModal;
 
+// [NOTE: FUNGSI] submitPraPinjam — Mengirimkan pengajuan pra-pinjam ke Supabase:
 /**
  * Mengirimkan pengajuan pra-pinjam ke Supabase:
  * - Batas kuota: Maksimal 2 buku aktif (buku dipinjam + tiket menunggu <= 2)
@@ -421,6 +431,7 @@ export async function submitPraPinjam(bookOrId, customTglPinjam) {
   }
 }
 
+// [NOTE: FUNGSI] exportTicketAsPng — Mengekspor tiket pra-pinjam sebagai gambar PNG dengan QR Code 2D resolusi tajam
 /**
  * Mengekspor tiket pra-pinjam sebagai gambar PNG dengan QR Code 2D resolusi tajam
  * @param {object} data 
@@ -587,6 +598,7 @@ export function exportTicketAsPng(data) {
   }
 }
 
+// [NOTE: FUNGSI] openCancelBookingModal — Membuka modal konfirmasi pembatalan reservasi antrean booking
 /**
  * Membuka modal konfirmasi pembatalan reservasi antrean booking
  * @param {string} loanId ID Peminjaman (misal: PJ-123456)
@@ -604,6 +616,7 @@ export function openCancelBookingModal(loanId) {
   }
 }
 
+// [NOTE: FUNGSI] setupPrapinjamModule — Setup seluruh event listener modal & tombol untuk siklus pra-pinjam
 /**
  * Setup seluruh event listener modal & tombol untuk siklus pra-pinjam
  */

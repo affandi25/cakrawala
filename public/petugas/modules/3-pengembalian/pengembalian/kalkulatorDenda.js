@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Kalkulator Otomatis Keterlambatan, Denda Harian, & Denda Rusak/Hilang
+// [NOTE: CARI] #petugas #pengembalian #denda #kalkulator #terlambat #rusak #hilang
 /**
  * CAKRAWALA Digital Library - Modul Kalkulator Denda Pengembalian
  * Path: public/petugas/modules/3-pengembalian/kalkulatorDenda.js
@@ -13,6 +15,7 @@
 import { state } from '../../core/state.js';
 import { formatRupiah, getTodayDateString, getTarifDendaHarian } from '../../core/petugasHelper.js';
 
+// [NOTE: FUNGSI] recalculateDenda — Mesin kalkulator denda otomatis keterlambatan dan kerusakan fisik
 /**
  * Mesin kalkulator denda otomatis keterlambatan dan kerusakan fisik
  */

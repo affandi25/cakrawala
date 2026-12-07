@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Tab Profil — Kartu Anggota Digital QR, Kompres & Upload Foto, Edit Email/WA, dan Ganti Kata Sandi Mandiri
+// [NOTE: CARI] #siswa-guru #profil #kartu-anggota #foto #ganti-sandi #password #logout
 /**
  * CAKRAWALA Digital Library - Modul Profil Pengguna & Logout
  * File: public/siswa-guru/modules/4-profil/profilUser.js
@@ -18,14 +20,17 @@ import { getCurrentUser, clearSession, updateMemberProfileDisplay } from '../../
 let tempPhotoBase64 = null;
 let isProfileModuleSetup = false;
 
+// [NOTE: FUNGSI] getTempPhotoBase64 — Mengambil data foto profil sementara (Base64) sebelum tombol simpan diklik
 export function getTempPhotoBase64() {
   return tempPhotoBase64;
 }
 
+// [NOTE: FUNGSI] setTempPhotoBase64 — Menyimpan data foto profil sementara (Base64) hasil kompresi gambar
 export function setTempPhotoBase64(val) {
   tempPhotoBase64 = val;
 }
 
+// [NOTE: FUNGSI] compressImage — Kompres gambar client-side (<50KB WebP/JPEG) sebelum diunggah
 /**
  * Kompres gambar client-side (<50KB WebP/JPEG) sebelum diunggah
  * @param {File} file 
@@ -75,6 +80,7 @@ export function compressImage(file, maxWidth = 360, maxHeight = 360, quality = 0
   });
 }
 
+// [NOTE: FUNGSI] loadUserProfile — Mengambil dan menyinkronkan data profil pengguna yang sedang login
 /**
  * Mengambil dan menyinkronkan data profil pengguna yang sedang login
  * @returns {Promise<object|null>}
@@ -127,6 +133,7 @@ export async function loadUserProfile() {
   return state.memberProfile;
 }
 
+// [NOTE: FUNGSI] renderKartuAnggota — Merender visual Kartu Anggota Digital ke dalam tab-profil
 /**
  * Merender visual Kartu Anggota Digital ke dalam tab-profil
  */
@@ -173,6 +180,7 @@ export function renderKartuAnggota(profile, isGuru, foto) {
   }
 }
 
+// [NOTE: FUNGSI] renderFormProfil — Mengisi nilai input form pengaturan profil
 /**
  * Mengisi nilai input form pengaturan profil
  */
@@ -217,6 +225,7 @@ export function renderFormProfil(profile, isGuru, foto) {
   if (labelDetail) labelDetail.textContent = isGuru ? 'Mata Pelajaran Diampu' : 'Kelas Terdaftar';
 }
 
+// [NOTE: FUNGSI] renderProfil — Merender seluruh tampilan tab profil: Kartu Digital, Form Input, dan Ringkasan Aktivitas
 /**
  * Merender seluruh tampilan tab profil: Kartu Digital, Form Input, dan Ringkasan Aktivitas
  */
@@ -229,6 +238,7 @@ export function renderProfil() {
   renderFormProfil(profile, isGuru, foto);
 }
 
+// [NOTE: FUNGSI] handleLogout — Menangani logout pengguna secara terpusat (membuka modal konfirmasi logout)
 /**
  * Menangani logout pengguna secara terpusat (membuka modal konfirmasi logout)
  */
@@ -254,6 +264,7 @@ export function handleLogout() {
   }
 }
 
+// [NOTE: FUNGSI] setupProfileModule — Setup seluruh event listener formulir profil dan modal logout
 /**
  * Setup seluruh event listener formulir profil dan modal logout
  */
@@ -444,6 +455,7 @@ export function setupProfileModule() {
   setupChangePasswordForm();
 }
 
+// [NOTE: FUNGSI] setupChangePasswordForm — Setup formulir ganti kata sandi mandiri (validasi, toggle visibilitas, dan update Supabase)
 /**
  * Setup formulir ganti kata sandi mandiri (validasi, toggle visibilitas, dan update Supabase)
  */

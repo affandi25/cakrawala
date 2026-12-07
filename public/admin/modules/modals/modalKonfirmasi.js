@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Modal Konfirmasi & Eksekusi Hapus Akun Siswa/Guru/Petugas di Supabase
+// [NOTE: CARI] #admin #modal #hapus #delete #konfirmasi
 /**
  * CAKRAWALA Digital Library - Modul Modal Konfirmasi Hapus & Logout
  * File: public/admin/modules/modals/modalKonfirmasi.js
@@ -17,6 +19,7 @@ import { loadKpiStats } from '../0-overview/kpiMetrics.js';
 
 let listenersInitialized = false;
 
+// [NOTE: FUNGSI] openDeleteModal — Buka modal konfirmasi hapus pengguna
 /**
  * Buka modal konfirmasi hapus pengguna
  */
@@ -108,6 +111,7 @@ export async function openDeleteModal(idUser, name, entity) {
   }
 }
 
+// [NOTE: FUNGSI] closeDeleteModal — Tutup modal konfirmasi hapus pengguna
 /**
  * Tutup modal konfirmasi hapus pengguna
  */
@@ -124,6 +128,7 @@ export function closeDeleteModal() {
   }, 200);
 }
 
+// [NOTE: FUNGSI] handleConfirmDelete — Eksekusi penghapusan pengguna (Cascade Delete via data_user)
 /**
  * Eksekusi penghapusan pengguna (Cascade Delete via data_user)
  */
@@ -168,6 +173,7 @@ export async function handleConfirmDelete() {
   }
 }
 
+// [NOTE: FUNGSI] setupModalKonfirmasiListeners — Pasang event listener modal konfirmasi
 /**
  * Pasang event listener modal konfirmasi
  */
@@ -189,6 +195,7 @@ export function setupModalKonfirmasiListeners() {
   }
 }
 
+// [NOTE: FUNGSI] initModalKonfirmasi — Inisialisasi Modul Modal Konfirmasi
 /**
  * Inisialisasi Modul Modal Konfirmasi
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 4 Inventaris Buku — Modal Konfirmasi & Eksekusi Hapus Buku dari Database
+// [NOTE: CARI] #petugas #buku #modal #hapus #delete
 /**
  * CAKRAWALA Digital Library - Modul Konfirmasi Hapus Buku
  * File: public/petugas/modules/4-buku/modalHapusBuku.js
@@ -15,6 +17,7 @@ import { syncAllTables } from '../core/syncData.js';
 
 let isDeleteBookModalSetup = false;
 
+// [NOTE: FUNGSI] setupDeleteBookModal — Setup modal konfirmasi hapus buku
 /**
  * Setup modal konfirmasi hapus buku
  */
@@ -86,6 +89,7 @@ export function setupDeleteBookModal() {
   }
 }
 
+// [NOTE: FUNGSI] openDeleteBookModal — Membuka modal konfirmasi hapus buku dengan proteksi integritas peminjaman aktif
 /**
  * Membuka modal konfirmasi hapus buku dengan proteksi integritas peminjaman aktif
  */

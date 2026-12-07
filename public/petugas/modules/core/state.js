@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Penyimpanan State Lokal & Cache Data Operasional Petugas (Buku, Pinjam, Denda, Scanner)
+// [NOTE: CARI] #petugas #core #state #cache #konfigurasi
 /**
  * CAKRAWALA Digital Library - State Management Dashboard Petugas
  * File: public/petugas/modules/core/state.js
@@ -8,6 +10,7 @@
  * - Filter pencarian, subtab sirkulasi, dan record interaksi aktif
  */
 
+// [NOTE: DATA] state — Objek memori lokal utama dashboard petugas (cache buku, anggota, pinjaman, denda, scanner)
 export const state = {
   currentUser: null,           // Data sesi login petugas (role, username, id_user)
   officerProfile: null,        // Data profil petugas dari tabel data_petugas
@@ -43,6 +46,7 @@ export const state = {
   searchDipinjamQuery: ''      // Filter teks buku sedang dipinjam
 };
 
+// [NOTE: DATA] TAB_CONFIGS — Konfigurasi judul dan deskripsi header untuk 5 meja kerja petugas
 // Konfigurasi Header Breadcrumb & Judul Per Meja Kerja
 export const TAB_CONFIGS = {
   overview: {

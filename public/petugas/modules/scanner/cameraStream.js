@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Scanner QR/Barcode — Kontrol Kamera Live (Start/Stop, Ganti Kamera, Senter/Torch, Loop jsQR)
+// [NOTE: CARI] #petugas #scanner #kamera #jsqr #senter #video
 /**
  * CAKRAWALA Digital Library - Modul Live Streaming Kamera Pemindai (Dual Engine)
  * File: public/petugas/modules/scanner/cameraStream.js
@@ -22,18 +24,22 @@ let currentFacingMode = 'environment'; // 'environment' | 'user'
 let isTorchOn = false;
 let currentActiveMediaStream = null;
 
+// [NOTE: FUNGSI] getActiveScanContextMode — Mengambil mode konteks tujuan scan aktif (pinjam/kembali/universal)
 export function getActiveScanContextMode() {
   return activeScanContextMode;
 }
 
+// [NOTE: FUNGSI] setActiveScanContextMode — Menetapkan mode konteks tujuan scan sebelum kamera dibuka
 export function setActiveScanContextMode(mode) {
   activeScanContextMode = mode;
 }
 
+// [NOTE: FUNGSI] isScannerRunning — Mengecek apakah kamera pemindai QR saat ini sedang aktif berjalan
 export function isScannerRunning() {
   return isCameraScanning;
 }
 
+// [NOTE: FUNGSI] startLiveCameraScanner — Menyalakan live camera scanner
 /**
  * Menyalakan live camera scanner
  * @param {string} contextMode - 'walkin' | 'prapinjam' | 'pengembalian' | 'inventaris'
@@ -141,6 +147,7 @@ export async function startLiveCameraScanner(contextMode = 'walkin') {
   }
 }
 
+// [NOTE: FUNGSI] switchCameraFacingMode — Berganti antara kamera depan dan kamera belakang
 /**
  * Berganti antara kamera depan dan kamera belakang
  */
@@ -151,6 +158,7 @@ export async function switchCameraFacingMode() {
   await startLiveCameraScanner(activeScanContextMode);
 }
 
+// [NOTE: FUNGSI] toggleScannerTorch — Nyalakan atau matikan lampu kilat / torch
 /**
  * Nyalakan atau matikan lampu kilat / torch
  */
@@ -182,6 +190,7 @@ export async function toggleScannerTorch() {
   }
 }
 
+// [NOTE: FUNGSI] startJsQrVideoScanLoop — Loop pembacaan frame video langsung menggunakan jsQR untuk akurasi super tinggi
 /**
  * Loop pembacaan frame video langsung menggunakan jsQR untuk akurasi super tinggi
  */
@@ -221,6 +230,7 @@ export function startJsQrVideoScanLoop() {
   jsQrVideoTimer = requestAnimationFrame(tick);
 }
 
+// [NOTE: FUNGSI] stopCamera — Pembersihan tuntas seluruh stream kamera (Html5Qrcode + native WebRTC tracks)
 /**
  * Pembersihan tuntas seluruh stream kamera (Html5Qrcode + native WebRTC tracks)
  * Memastikan lampu indikator kamera laptop/HP langsung mati seketika tanpa memory leak.
@@ -308,6 +318,7 @@ export async function stopCamera() {
   if (sensorLabel) sensorLabel.textContent = 'Kamera tidak aktif';
 }
 
+// [NOTE: FUNGSI] stopCameraHardwareStream — Alias untuk stopCamera (kompatibilitas kode lama)
 /**
  * Alias untuk stopCamera (kompatibilitas kode lama)
  */
@@ -315,6 +326,7 @@ export async function stopCameraHardwareStream() {
   return await stopCamera();
 }
 
+// [NOTE: FUNGSI] stopAndCloseCameraScanner — Mematikan stream kamera dan menutup dialog modal secara tuntas
 /**
  * Mematikan stream kamera dan menutup dialog modal secara tuntas
  */

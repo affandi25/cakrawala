@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 4 Inventaris Buku — Generate, Unduh PNG, dan Cetak Stiker QR Code Buku
+// [NOTE: CARI] #petugas #buku #qr #cetak #stiker #modal
 /**
  * CAKRAWALA Digital Library - Modul Stiker & Cetak QR Code Buku
  * File: public/petugas/modules/4-buku/modalQrBuku.js
@@ -14,6 +16,7 @@ import { showModal, hideModal, showToast } from '../core/petugasHelper.js';
 
 let isQrModalSetup = false;
 
+// [NOTE: FUNGSI] setupQrCodeModal — Setup modal preview dan cetak/unduh label QR stiker buku
 /**
  * Setup modal preview dan cetak/unduh label QR stiker buku
  */
@@ -57,6 +60,7 @@ export function setupQrCodeModal() {
   }
 }
 
+// [NOTE: FUNGSI] printQrLabel — Fungsi print label stiker fisik
 /**
  * Fungsi print label stiker fisik
  */
@@ -64,6 +68,7 @@ export function printQrLabel() {
   window.print();
 }
 
+// [NOTE: FUNGSI] downloadQrPng — Fungsi download stiker label dalam format PNG
 /**
  * Fungsi download stiker label dalam format PNG
  */
@@ -112,6 +117,7 @@ export function downloadQrPng() {
   showToast(`QR Code ${state.currentQrBook.id_buku} berhasil diunduh dengan label resmi.`, 'success');
 }
 
+// [NOTE: FUNGSI] openQrCodeModal — Menampilkan kode QR buku pada modal
 /**
  * Menampilkan kode QR buku pada modal
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Tab Katalog — Pencarian Real-Time, Filter Kategori & Stok, dan Render Kartu Koleksi Buku
+// [NOTE: CARI] #siswa-guru #katalog #buku #pencarian #filter #grid
 /**
  * CAKRAWALA Digital Library - Modul Katalog Buku & Pencarian
  * File: public/siswa-guru/modules/1-katalog/katalogBuku.js
@@ -22,6 +24,7 @@ import {
 
 export { MAX_ACTIVE_LOANS, getUserActiveLoansCount, getActiveUserLoanForBook };
 
+// [NOTE: FUNGSI] fetchKatalogBuku — Mengunduh katalog buku dan kategori dari database Supabase
 /**
  * Mengunduh katalog buku dan kategori dari database Supabase
  */
@@ -59,6 +62,7 @@ export async function fetchKatalogBuku() {
   }
 }
 
+// [NOTE: FUNGSI] setupKatalogFilters — Setup event listeners untuk input pencarian dan dropdown filter
 /**
  * Setup event listeners untuk input pencarian dan dropdown filter
  */
@@ -102,6 +106,7 @@ export function setupKatalogFilters() {
   }
 }
 
+// [NOTE: FUNGSI] renderKategoriOptions — Mengisi opsi filter dropdown kategori buku
 /**
  * Mengisi opsi filter dropdown kategori buku
  */
@@ -122,6 +127,7 @@ export function renderKategoriOptions() {
   }
 }
 
+// [NOTE: FUNGSI] renderKatalogGrid — Merender kartu grid buku perpustakaan berdasarkan kata kunci dan filter
 /**
  * Merender kartu grid buku perpustakaan berdasarkan kata kunci dan filter
  */
@@ -301,6 +307,7 @@ export function renderKatalogGrid() {
   }).join('');
 }
 
+// [NOTE: FUNGSI] checkUrlRedirectBooking — Pengecekan otomatis parameter URL: ?action=pinjam&buku_id=BK-xxx
 /**
  * Pengecekan otomatis parameter URL: ?action=pinjam&buku_id=BK-xxx
  * Menunggu hingga data buku siap di cache sebelum membuka modal booking.

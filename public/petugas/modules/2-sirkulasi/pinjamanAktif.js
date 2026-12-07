@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 2 Sirkulasi — Daftar Buku Sedang Dipinjam & Status Jatuh Tempo / Keterlambatan
+// [NOTE: CARI] #petugas #sirkulasi #pinjaman-aktif #jatuh-tempo #filter
 /**
  * CAKRAWALA Digital Library - Modul Meja Sirkulasi: Daftar Buku Sedang Dipinjam
  * File: public/petugas/modules/2-sirkulasi/pinjamanAktif.js
@@ -11,6 +13,7 @@
 import { state } from '../core/state.js';
 import { formatTanggalIndo, getBorrowerInfo } from '../core/petugasHelper.js';
 
+// [NOTE: FUNGSI] setupDipinjamFilters — Setup event listeners pencarian buku sedang dipinjam
 /**
  * Setup event listeners pencarian buku sedang dipinjam
  */
@@ -24,6 +27,7 @@ export function setupDipinjamFilters() {
   }
 }
 
+// [NOTE: FUNGSI] renderDipinjamOnlyTable — Merender daftar buku yang berstatus 'Dipinjam'
 /**
  * Merender daftar buku yang berstatus 'Dipinjam'
  */

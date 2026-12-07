@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Pencarian & Pemilihan Peminjam serta Transaksi Buku yang Akan Dikembalikan
+// [NOTE: CARI] #petugas #pengembalian #seleksi #peminjam #pencarian
 /**
  * CAKRAWALA Digital Library - Modul Seleksi Peminjam & Kartu Pinjaman Aktif
  * Path: public/petugas/modules/3-pengembalian/seleksiPeminjam.js
@@ -18,6 +20,7 @@ import {
 } from '../../core/petugasHelper.js';
 import { recalculateDenda } from './kalkulatorDenda.js';
 
+// [NOTE: FUNGSI] renderBorrowerSearchResults — Merender daftar hasil pencarian peminjam yang memiliki buku berstatus 'Dipinjam'
 /**
  * Merender daftar hasil pencarian peminjam yang memiliki buku berstatus 'Dipinjam'
  */
@@ -123,6 +126,7 @@ export function renderBorrowerSearchResults(query = '') {
   });
 }
 
+// [NOTE: FUNGSI] filterPengembalianByName — Filter pencarian instan nama peminjam
 /**
  * Filter pencarian instan nama peminjam
  */
@@ -132,6 +136,7 @@ export function filterPengembalianByName(nameQuery = '') {
   renderBorrowerSearchResults(nameQuery);
 }
 
+// [NOTE: FUNGSI] selectBorrowerForReturn — Memilih siswa/guru di Meja Pengembalian & menampilkan buku-buku aktif miliknya
 /**
  * Memilih siswa/guru di Meja Pengembalian & menampilkan buku-buku aktif miliknya
  */
@@ -199,6 +204,7 @@ export function selectBorrowerForReturn(borrowerId, autoSelectLoanId = null) {
   }
 }
 
+// [NOTE: FUNGSI] renderActiveLoansCards — Menampilkan kartu-kartu buku yang sedang dipinjam siswa (1 atau 2 buku)
 /**
  * Menampilkan kartu-kartu buku yang sedang dipinjam siswa (1 atau 2 buku)
  */
@@ -299,6 +305,7 @@ export function renderActiveLoansCards(loans, selectedLoanId = null) {
   });
 }
 
+// [NOTE: FUNGSI] selectLoanForReturn — Menandai satu peminjaman buku untuk dikembalikan dan menghitung kalkulasi
 /**
  * Menandai satu peminjaman buku untuk dikembalikan dan menghitung kalkulasi
  */
@@ -318,6 +325,7 @@ export function selectLoanForReturn(loan) {
   recalculateDenda();
 }
 
+// [NOTE: FUNGSI] resetPengembalianSelection — Mengosongkan pilihan di Meja Pengembalian
 /**
  * Mengosongkan pilihan di Meja Pengembalian
  */
@@ -344,6 +352,7 @@ export function resetPengembalianSelection() {
   recalculateDenda();
 }
 
+// [NOTE: FUNGSI] filterPengembalianByBook — Filter meja pengembalian berdasarkan barcode buku fisik yang di-scan
 /**
  * Filter meja pengembalian berdasarkan barcode buku fisik yang di-scan
  */
@@ -389,6 +398,7 @@ export function filterPengembalianByBook(idBuku) {
   });
 }
 
+// [NOTE: FUNGSI] renderPengembalianFormOptions — Sinkronisasi data saat cache diperbarui
 /**
  * Sinkronisasi data saat cache diperbarui
  */
@@ -423,6 +433,7 @@ export function renderPengembalianFormOptions() {
   }
 }
 
+// [NOTE: FUNGSI] updatePreviewPeminjamanBox — Menampilkan kartu informasi peminjaman aktif yang dipilih
 /**
  * Menampilkan kartu informasi peminjaman aktif yang dipilih
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] GLOBAL | Animasi & Interaksi Bagian Hero di Halaman Utama Publik
+// [NOTE: CARI] #publik #beranda #hero #landing #animasi
 // Script ini menangani animasi hero section dengan GSAP.
 // Didesain responsif agar komposisi kartu proporsional di seluruh ukuran layar (Mobile, Tablet, Desktop).
 gsap.registerPlugin(ScrollTrigger);

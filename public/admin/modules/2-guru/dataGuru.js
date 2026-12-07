@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Kelola Tabel Data Guru (Ambil Data, Cari, Filter Mapel, Render Baris)
+// [NOTE: CARI] #admin #guru #tabel #pencarian #filter #crud
 /**
  * CAKRAWALA Digital Library - Modul Data Guru (Fetch, Filter, & Table Renderer)
  * File: public/admin/modules/2-guru/dataGuru.js
@@ -19,6 +21,7 @@ import { enrichWithUserData } from '../core/data.js';
 
 let searchListenerAttached = false;
 
+// [NOTE: FUNGSI] fetchGuru — Mengambil data guru dari Supabase
 /**
  * Mengambil data guru dari Supabase
  */
@@ -40,6 +43,7 @@ export async function fetchGuru() {
   return enriched;
 }
 
+// [NOTE: FUNGSI] renderTableGuru — Render baris tabel data guru
 /**
  * Render baris tabel data guru
  */
@@ -220,6 +224,7 @@ export function renderTableGuru(customData = null) {
   });
 }
 
+// [NOTE: FUNGSI] setupGuruEventListeners — Setup Event Listener Pencarian & Aksi Tab Guru
 /**
  * Setup Event Listener Pencarian & Aksi Tab Guru
  */
@@ -229,6 +234,7 @@ export function setupGuruEventListeners() {
   searchListenerAttached = true;
 }
 
+// [NOTE: FUNGSI] initModulGuru — Inisialisasi Modul 2-Guru
 /**
  * Inisialisasi Modul 2-Guru
  */

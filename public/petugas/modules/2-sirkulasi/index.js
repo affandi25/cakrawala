@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 2 Sirkulasi — Koordinator Sub-Tab (Pra-Pinjam, Pinjaman Aktif, Walk-In Langsung)
+// [NOTE: CARI] #petugas #sirkulasi #subtab #peminjaman #koordinator
 /**
  * CAKRAWALA Digital Library - Modul Meja 2: Sirkulasi & Pra-Pinjam (Koordinator Fitur)
  * File: public/petugas/modules/2-sirkulasi/index.js
@@ -80,6 +82,7 @@ import {
 } from './prapinjam.js';
 import { renderDipinjamOnlyTable, setupDipinjamFilters } from './pinjamanAktif.js';
 
+// [NOTE: FUNGSI] switchSirkulasiSubtab — Berpindah sub-meja sirkulasi ('prapinjam' | 'walkin' | 'dipinjam')
 /**
  * Berpindah sub-meja sirkulasi ('prapinjam' | 'walkin' | 'dipinjam')
  */
@@ -110,6 +113,7 @@ export function switchSirkulasiSubtab(subtabKey) {
   renderSirkulasi();
 }
 
+// [NOTE: FUNGSI] renderMejaDropdowns — Mengisi dropdown pilihan siswa, guru, dan buku di form Walk-In
 /**
  * Mengisi dropdown pilihan siswa, guru, dan buku di form Walk-In
  */
@@ -129,6 +133,7 @@ export function renderMejaDropdowns() {
   }
 }
 
+// [NOTE: FUNGSI] renderSirkulasi — Merender seluruh komponen meja sirkulasi
 /**
  * Merender seluruh komponen meja sirkulasi
  */
@@ -141,6 +146,7 @@ export function renderSirkulasi() {
 
 let isSirkulasiSetup = false;
 
+// [NOTE: FUNGSI] setupSirkulasiHandlers — Inisialisasi seluruh event listener meja sirkulasi
 /**
  * Inisialisasi seluruh event listener meja sirkulasi
  */

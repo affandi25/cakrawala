@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Koordinator Form Pengembalian, Kalkulator Denda, Kasir Tunggakan, & Arsip
+// [NOTE: CARI] #petugas #pengembalian #denda #koordinator
 /**
  * CAKRAWALA Digital Library - Modul Meja 3: Pengembalian Buku & Denda (Koordinator Fitur)
  * Path: public/petugas/modules/3-pengembalian/index.js
@@ -98,6 +100,7 @@ import {
 
 let isPengembalianModuleSetup = false;
 
+// [NOTE: FUNGSI] setupPengembalianModule — Setup seluruh pendengar event dan modal di Meja Pengembalian & Denda
 /**
  * Setup seluruh pendengar event dan modal di Meja Pengembalian & Denda
  */
@@ -110,6 +113,7 @@ export function setupPengembalianModule() {
   setupSubtabDendaListeners();
 }
 
+// [NOTE: FUNGSI] renderPengembalianTab — Render seluruh data Meja Pengembalian saat tab aktif atau data disinkronkan
 /**
  * Render seluruh data Meja Pengembalian saat tab aktif atau data disinkronkan
  */

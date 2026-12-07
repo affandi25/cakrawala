@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Pintu Masuk (Barrel Export) Modul Keranjang & Tiket Pra-Pinjam
+// [NOTE: CARI] #siswa-guru #prapinjam #export
 /**
  * CAKRAWALA Digital Library - Modul Pra-Pinjam & Tiket Reservasi (Koordinator & Entry Point)
  * File: public/siswa-guru/modules/2-prapinjam/index.js

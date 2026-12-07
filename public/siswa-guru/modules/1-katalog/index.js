@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Pintu Masuk (Barrel Export) Modul Katalog & Detail Buku
+// [NOTE: CARI] #siswa-guru #katalog #export
 /**
  * CAKRAWALA Digital Library - Modul Fitur Katalog (Koordinator & Entry Point)
  * File: public/siswa-guru/modules/1-katalog/index.js
@@ -32,6 +34,7 @@ export {
   MAX_ACTIVE_LOANS
 };
 
+// [NOTE: FUNGSI] setupKatalogModule — Setup seluruh pendengar event dan modal di Tab Katalog
 /**
  * Setup seluruh pendengar event dan modal di Tab Katalog
  * @param {Function} [onNavigateToBooking] Callback ketika booking diajukan dari detail modal

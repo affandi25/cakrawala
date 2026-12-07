@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 5 Pengumuman — Modal Konfirmasi & Hapus Pengumuman dari Database
+// [NOTE: CARI] #petugas #pengumuman #modal #hapus #delete
 /**
  * CAKRAWALA Digital Library - Modul Konfirmasi Hapus Pengumuman
  * File: public/petugas/modules/5-pengumuman/modalHapusPengumuman.js
@@ -14,6 +16,7 @@ import { syncAllTables } from '../core/syncData.js';
 
 let isDeleteModalSetup = false;
 
+// [NOTE: FUNGSI] setupDeletePengumumanModal — Setup modal konfirmasi hapus pengumuman
 /**
  * Setup modal konfirmasi hapus pengumuman
  */
@@ -85,6 +88,7 @@ export function setupDeletePengumumanModal() {
   }
 }
 
+// [NOTE: FUNGSI] openDeletePengumumanModal — Membuka modal konfirmasi hapus pengumuman
 /**
  * Membuka modal konfirmasi hapus pengumuman
  */

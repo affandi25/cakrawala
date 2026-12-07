@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Event Listener Formulir Pengembalian (Ubah Tanggal, Kondisi Buku, Tarif)
+// [NOTE: CARI] #petugas #pengembalian #form #event #kondisi-buku
 /**
  * CAKRAWALA Digital Library - Modul Koordinator Formulir Meja Pengembalian
  * Path: public/petugas/modules/3-pengembalian/formPengembalian.js
@@ -42,6 +44,7 @@ export {
 
 let isPengembalianFormSetup = false;
 
+// [NOTE: FUNGSI] setupPengembalianForm — Memasang pendengar peristiwa (event listener) pada formulir pengembalian
 /**
  * Memasang pendengar peristiwa (event listener) pada formulir pengembalian
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Kelola Tabel Data Petugas Perpustakaan (Ambil Data, Cari, Render Baris)
+// [NOTE: CARI] #admin #petugas #tabel #pencarian #crud
 /**
  * CAKRAWALA Digital Library - Modul Data Petugas (Fetch, Filter, & Table Renderer)
  * File: public/admin/modules/3-petugas/dataPetugas.js
@@ -19,6 +21,7 @@ import { enrichWithUserData } from '../core/data.js';
 
 let searchListenerAttached = false;
 
+// [NOTE: FUNGSI] fetchPetugas — Mengambil data petugas dari Supabase
 /**
  * Mengambil data petugas dari Supabase
  */
@@ -40,6 +43,7 @@ export async function fetchPetugas() {
   return enriched;
 }
 
+// [NOTE: FUNGSI] renderTablePetugas — Render baris tabel data petugas
 /**
  * Render baris tabel data petugas
  */
@@ -212,6 +216,7 @@ export function renderTablePetugas(customData = null) {
   });
 }
 
+// [NOTE: FUNGSI] setupPetugasEventListeners — Setup Event Listener Pencarian & Aksi Tab Petugas
 /**
  * Setup Event Listener Pencarian & Aksi Tab Petugas
  */
@@ -221,6 +226,7 @@ export function setupPetugasEventListeners() {
   searchListenerAttached = true;
 }
 
+// [NOTE: FUNGSI] initModulPetugas — Inisialisasi Modul 3-Petugas
 /**
  * Inisialisasi Modul 3-Petugas
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Kasir Tunggakan Denda (Pelunasan, Batal Lunas, Kirim Pengingat WhatsApp)
+// [NOTE: CARI] #petugas #denda #kasir #tunggakan #lunas #whatsapp
 /**
  * CAKRAWALA Digital Library - Modul Kasir Tunggakan Denda
  * Path: public/petugas/modules/3-pengembalian/denda/kasirTunggakan.js
@@ -25,6 +27,7 @@ let targetPaymentItem = null;
 let searchQueryTunggakan = '';
 let isKasirSetup = false;
 
+// [NOTE: DATA] kasirTunggakanState — State lokal pencarian dan target pelunasan pada sub-tab kasir tunggakan denda
 export const kasirTunggakanState = {
   get targetPaymentItem() { return targetPaymentItem; },
   set targetPaymentItem(val) { targetPaymentItem = val; },
@@ -32,14 +35,17 @@ export const kasirTunggakanState = {
   set searchQuery(val) { searchQueryTunggakan = val; }
 };
 
+// [NOTE: FUNGSI] getSearchQueryTunggakan — Mengambil teks kata kunci pencarian aktif pada daftar tunggakan denda
 export function getSearchQueryTunggakan() {
   return searchQueryTunggakan;
 }
 
+// [NOTE: FUNGSI] setSearchQueryTunggakan — Menyimpan teks kata kunci pencarian baru pada daftar tunggakan denda
 export function setSearchQueryTunggakan(query) {
   searchQueryTunggakan = (query || '').trim().toLowerCase();
 }
 
+// [NOTE: FUNGSI] setupKasirTunggakanHandlers — Setup event listener untuk pencarian tunggakan dan modal pelunasan
 /**
  * Setup event listener untuk pencarian tunggakan dan modal pelunasan
  */
@@ -102,8 +108,10 @@ export function setupKasirTunggakanHandlers() {
   }
 }
 
+// [NOTE: DATA] setupKasirTunggakanListeners — Mendaftarkan event listener pencarian dan tombol aksi di sub-tab kasir tunggakan
 export const setupKasirTunggakanListeners = setupKasirTunggakanHandlers;
 
+// [NOTE: FUNGSI] formatWhatsAppNumber — Membersihkan dan menstandarisasi nomor telepon ke format internasional WhatsApp (628xxx)
 /**
  * Membersihkan dan menstandarisasi nomor telepon ke format internasional WhatsApp (628xxx)
  * @param {string} phone
@@ -126,6 +134,7 @@ export function formatWhatsAppNumber(phone) {
   return clean;
 }
 
+// [NOTE: FUNGSI] sendWhatsAppReminder — Mengirimkan pesan pengingat denda resmi melalui WhatsApp ke nomor siswa/guru
 /**
  * Mengirimkan pesan pengingat denda resmi melalui WhatsApp ke nomor siswa/guru
  * @param {string} idPengembalian
@@ -179,6 +188,7 @@ _Layanan Sirkulasi Perpustakaan Digital CAKRAWALA_`;
   showToast(`Membuka WhatsApp untuk mengirim peringatan denda ke ${borrower.nama}...`, 'success');
 }
 
+// [NOTE: FUNGSI] renderTunggakanDendaList — Merender daftar khusus tunggakan denda (status 'Belum Lunas') dengan UI modern & tombol WhatsApp
 /**
  * Merender daftar khusus tunggakan denda (status 'Belum Lunas') dengan UI modern & tombol WhatsApp
  */
@@ -337,6 +347,7 @@ export function renderTunggakanDendaList() {
   });
 }
 
+// [NOTE: FUNGSI] openModalKonfirmasiLunasiDenda — Membuka Modal Konfirmasi Pelunasan Denda 2 Lapis
 /**
  * Membuka Modal Konfirmasi Pelunasan Denda 2 Lapis
  */
@@ -380,6 +391,7 @@ export function openModalKonfirmasiLunasiDenda(item) {
   showModal(modalLunasi, modalLunasiContent);
 }
 
+// [NOTE: FUNGSI] executePelunasanDenda — Mengeksekusi perubahan status denda menjadi 'Lunas' di Supabase
 /**
  * Mengeksekusi perubahan status denda menjadi 'Lunas' di Supabase
  */
@@ -408,6 +420,7 @@ export async function executePelunasanDenda(item) {
   }
 }
 
+// [NOTE: FUNGSI] handleBatalkanLunasDenda — Fitur Keselamatan Rollback: Membatalkan status Lunas jika ada salah catat oleh petugas
 /**
  * Fitur Keselamatan Rollback: Membatalkan status Lunas jika ada salah catat oleh petugas
  */

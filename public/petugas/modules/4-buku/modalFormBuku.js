@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 4 Inventaris Buku — Modal Tambah & Edit Data Buku (Upload Sampul, Auto ID Buku, Simpan Supabase)
+// [NOTE: CARI] #petugas #buku #modal #tambah #edit #sampul #crud
 /**
  * CAKRAWALA Digital Library - Modul Formulir Tambah & Edit Buku
  * File: public/petugas/modules/4-buku/modalFormBuku.js
@@ -22,6 +24,7 @@ import { syncAllTables } from '../core/syncData.js';
 
 let isBookFormModalSetup = false;
 
+// [NOTE: FUNGSI] setupBookFormModal — Setup modal formulir tambah / edit buku
 /**
  * Setup modal formulir tambah / edit buku
  */
@@ -145,6 +148,7 @@ export function setupBookFormModal() {
   }
 }
 
+// [NOTE: FUNGSI] handleCoverFileSelected — Menangani pemilihan berkas gambar cover dari file dialog atau drag and drop
 /**
  * Menangani pemilihan berkas gambar cover dari file dialog atau drag and drop
  */
@@ -176,6 +180,7 @@ async function handleCoverFileSelected(file) {
   }
 }
 
+// [NOTE: FUNGSI] generateSequentialBookId — Menghasilkan ID Buku sekuensial terstandarisasi dengan padding 3 digit (contoh: BK-001, BK-002, BK-010)
 /**
  * Menghasilkan ID Buku sekuensial terstandarisasi dengan padding 3 digit (contoh: BK-001, BK-002, BK-010)
  * berdasarkan nilai numerik tertinggi yang ada di database Supabase / cache lokal
@@ -220,6 +225,7 @@ export async function generateSequentialBookId() {
   }
 }
 
+// [NOTE: FUNGSI] openBookModal — Membuka formulir modal untuk menambah atau mengedit buku
 /**
  * Membuka formulir modal untuk menambah atau mengedit buku
  */
@@ -347,6 +353,7 @@ export async function openBookModal(mode = 'add', bookId = null) {
   showModal(modal, content);
 }
 
+// [NOTE: FUNGSI] handleBookFormSubmit — Menyimpan data formulir buku ke database Supabase
 /**
  * Menyimpan data formulir buku ke database Supabase
  */

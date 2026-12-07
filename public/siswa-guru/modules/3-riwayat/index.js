@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Pintu Masuk (Barrel Export) Modul Pinjaman Aktif & Riwayat Pengembalian
+// [NOTE: CARI] #siswa-guru #riwayat #pinjaman #export
 /**
  * CAKRAWALA Digital Library - Modul Riwayat & Status Peminjaman (Koordinator & Entry Point)
  * File: public/siswa-guru/modules/3-riwayat/index.js

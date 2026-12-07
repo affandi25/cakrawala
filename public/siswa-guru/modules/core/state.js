@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Penyimpanan State Lokal & Cache Data Anggota (Profil, Buku, Pinjaman, Denda, Filter)
+// [NOTE: CARI] #siswa-guru #core #state #cache #konfigurasi
 /**
  * CAKRAWALA Digital Library - State Management Dashboard Siswa & Guru
  * File: public/siswa-guru/modules/core/state.js
@@ -9,6 +11,7 @@
  * - State filter dan tab yang sedang dibuka
  */
 
+// [NOTE: DATA] state — Objek memori lokal utama portal siswa & guru (profil, cache buku, pinjaman, filter)
 export const state = {
   currentUser: null,           // Sesi user dari auth (id_user, username, role)
   memberProfile: null,        // Profil lengkap dari data_siswa atau data_guru
@@ -31,6 +34,7 @@ export const state = {
   cancelTargetBooking: null      // Prapinjam yang akan dibatalkan
 };
 
+// [NOTE: DATA] TAB_CONFIGS — Konfigurasi judul dan subjudul header untuk 5 tab portal siswa & guru
 // Konfigurasi header judul & subjudul untuk masing-masing tab
 export const TAB_CONFIGS = {
   beranda: {

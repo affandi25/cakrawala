@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 5 Pengumuman — Koordinator Tab Pengumuman & Agenda Perpustakaan
+// [NOTE: CARI] #petugas #pengumuman #koordinator
 /**
  * CAKRAWALA Digital Library - Modul Meja 5: Kelola Pengumuman (Index & Setup Coordinator)
  * File: public/petugas/modules/5-pengumuman/index.js
@@ -16,6 +18,7 @@ import { setupDeletePengumumanModal, openDeletePengumumanModal } from './modalHa
 
 let isPengumumanModuleSetup = false;
 
+// [NOTE: FUNGSI] setupPengumumanModule — Setup pendengar peristiwa untuk modul pengumuman
 /**
  * Setup pendengar peristiwa untuk modul pengumuman
  */
@@ -76,6 +79,7 @@ export function setupPengumumanModule() {
   setupDeletePengumumanModal();
 }
 
+// [NOTE: FUNGSI] renderPengumumanTab — Render seluruh tampilan Meja 5 (Pengumuman)
 /**
  * Render seluruh tampilan Meja 5 (Pengumuman)
  */

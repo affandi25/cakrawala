@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Scanner QR/Barcode — Koordinator Modal Pemindai (Tab Kamera Live vs Upload Gambar)
+// [NOTE: CARI] #petugas #scanner #qr #barcode #kamera #modal
 /**
  * CAKRAWALA Digital Library - Modul Scanner (Index & Setup Coordinator)
  * File: public/petugas/modules/scanner/index.js
@@ -27,6 +29,7 @@ import { playScanBeep, playErrorBeep } from './soundFeedback.js';
 
 let isScannerModuleSetup = false;
 
+// [NOTE: FUNGSI] switchScannerModalTab — Berpindah mode tab di dalam modal scanner ('camera' | 'file')
 /**
  * Berpindah mode tab di dalam modal scanner ('camera' | 'file')
  */
@@ -64,6 +67,7 @@ export function switchScannerModalTab(mode) {
   }
 }
 
+// [NOTE: FUNGSI] processScanFile — Memproses berkas gambar dari input file atau drop zone
 /**
  * Memproses berkas gambar dari input file atau drop zone
  */
@@ -108,6 +112,7 @@ async function processScanFile(file) {
   }
 }
 
+// [NOTE: FUNGSI] setupCameraScannerModule — Menyiapkan tombol modal kamera scanner, upload berkas, drag & drop, tombol kontrol, dan lifecycle
 /**
  * Menyiapkan tombol modal kamera scanner, upload berkas, drag & drop, tombol kontrol, dan lifecycle
  */

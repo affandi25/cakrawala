@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Tab Beranda — Sapaan Profil, Banner Peringatan Denda, Kartu KPI, & Daftar Cepat Pinjaman Aktif
+// [NOTE: CARI] #siswa-guru #beranda #kpi #denda #ringkasan
 /**
  * CAKRAWALA Digital Library - Modul Tab 1: Beranda & Ringkasan Aktivitas Pribadi
  * File: public/siswa-guru/modules/0-beranda/beranda.js
@@ -13,6 +15,7 @@
 import { state } from '../core/state.js';
 import { formatRupiah, formatTanggalIndo, getRemainingDays } from '../core/siswaHelper.js';
 
+// [NOTE: FUNGSI] setupBerandaActions — Menyiapkan pendengar aksi cepat (Quick Action Buttons) di Beranda
 /**
  * Menyiapkan pendengar aksi cepat (Quick Action Buttons) di Beranda
  */
@@ -39,6 +42,7 @@ export function setupBerandaActions() {
   }
 }
 
+// [NOTE: FUNGSI] renderBeranda — Merender seluruh data di halaman Beranda pribadi siswa/guru
 /**
  * Merender seluruh data di halaman Beranda pribadi siswa/guru
  */
@@ -49,6 +53,7 @@ export function renderBeranda() {
   renderActiveBorrowQuickList();
 }
 
+// [NOTE: FUNGSI] renderHeroGreeting — Merender nama sapaan pada hero banner beranda
 /**
  * Merender nama sapaan pada hero banner beranda
  */
@@ -67,6 +72,7 @@ export function renderHeroGreeting() {
   welcomeEl.textContent = nama;
 }
 
+// [NOTE: FUNGSI] renderFineAlertBanner — Menampilkan atau menyembunyikan Red Alert Banner peringatan denda belum lunas
 /**
  * Menampilkan atau menyembunyikan Red Alert Banner peringatan denda belum lunas
  * (Sesuai spesifikasi PRD.md Section 5.1.B)
@@ -114,6 +120,7 @@ export function renderFineAlertBanner() {
   }
 }
 
+// [NOTE: FUNGSI] renderKpiCards — Menghitung dan menampilkan angka pada 4 kartu KPI
 /**
  * Menghitung dan menampilkan angka pada 4 kartu KPI
  */
@@ -166,6 +173,7 @@ export function renderKpiCards() {
   }
 }
 
+// [NOTE: FUNGSI] renderActiveBorrowQuickList — Merender daftar buku yang sedang aktif dipinjam di beranda
 /**
  * Merender daftar buku yang sedang aktif dipinjam di beranda
  */

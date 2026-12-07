@@ -1,3 +1,5 @@
+// [NOTE: FILE] GLOBAL | Logika Halaman Utama Publik (Katalog Rak, Detail Buku, Pengumuman, Pencarian, Pra-Pinjam)
+// [NOTE: CARI] #publik #landing #katalog #pengumuman #pencarian #prapinjam #modal
 import { db } from './supabaseClient.js';
 import { getCurrentUser } from './auth.js';
 
@@ -12,6 +14,7 @@ var activeBookId = null;
 
 var modal = document.querySelector('#modal-buku');
 
+// [NOTE: FUNGSI] escapeHtml — Sanitasi string untuk mencegah kerentanan XSS (OWASP A03)
 /**
  * Sanitasi string untuk mencegah kerentanan XSS (OWASP A03)
  */
@@ -25,6 +28,7 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+// [NOTE: FUNGSI] sanitizeUrl — Sanitasi URL untuk mencegah injection javascript: atau data: URI
 /**
  * Sanitasi URL untuk mencegah injection javascript: atau data: URI
  */
@@ -38,18 +42,21 @@ function sanitizeUrl(url, fallback = '#') {
 // ========================================================
 // 1. MANAJEMEN MODAL & PRA-PINJAM
 // ========================================================
+// [NOTE: FUNGSI] showModal — Menjalankan proses showModal
 function showModal() {
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   document.body.classList.add('overflow-hidden');
 }
 
+// [NOTE: FUNGSI] closeBookModal — Menutup modal detail buku atau modal konfirmasi pra-pinjam di halaman publik
 function closeBookModal() {
   modal.classList.add('hidden');
   modal.classList.remove('flex');
   document.body.classList.remove('overflow-hidden');
 }
 
+// [NOTE: FUNGSI] openDetailModal — Membuka modal informasi detail buku lengkap pada halaman utama publik
 function openDetailModal(bukuId) {
   var book = bookData[bukuId];
   if (!book) return;
@@ -76,6 +83,7 @@ function openDetailModal(bukuId) {
   showModal();
 }
 
+// [NOTE: FUNGSI] openPinjamModal — Membuka modal ajakan login / pra-pinjam saat pengunjung ingin meminjam buku
 function openPinjamModal(bukuId) {
   var book = bookData[bukuId];
   if (!book || !book.available) return;
@@ -102,6 +110,7 @@ function openPinjamModal(bukuId) {
   }
 }
 
+// [NOTE: FUNGSI] praPinjam — Mengarahkan pengunjung ke halaman login atau dashboard anggota dengan membawa ID buku
 function praPinjam(bukuId) {
   openPinjamModal(bukuId);
 }
@@ -109,6 +118,7 @@ function praPinjam(bukuId) {
 // ========================================================
 // 2. SUPABASE FETCH: PENGUMUMAN
 // ========================================================
+// [NOTE: FUNGSI] loadPengumuman — Menjalankan proses loadPengumuman
 async function loadPengumuman() {
   var container = document.getElementById('announcementGrid');
   if (!container) return;
@@ -181,6 +191,7 @@ async function loadPengumuman() {
   }
 }
 
+// [NOTE: FUNGSI] scrollAnnouncement — Menggeser daftar kartu pengumuman secara horizontal ke kiri/kanan
 function scrollAnnouncement(direction) {
   var container = document.getElementById('announcementGrid');
   if (!container) return;
@@ -194,6 +205,7 @@ function scrollAnnouncement(direction) {
 // ========================================================
 // 3. TEMPLATE KARTU BUKU HORIZONTAL MODERN (SESUAI GAMBAR)
 // ========================================================
+// [NOTE: FUNGSI] createBookHorizontalCard — Menjalankan proses createBookHorizontalCard
 function createBookHorizontalCard(buku) {
   var isTersedia = buku.status === 'Tersedia' && parseInt(buku.stok) > 0;
   var safeId = escapeHtml(buku.id_buku);
@@ -238,6 +250,7 @@ function createBookHorizontalCard(buku) {
   `;
 }
 
+// [NOTE: FUNGSI] scrollRow — Menggeser barisan rak buku secara horizontal ke kiri/kanan
 function scrollRow(elementId, direction) {
   var container = document.getElementById(elementId);
   if (!container) return;
@@ -248,6 +261,7 @@ function scrollRow(elementId, direction) {
   });
 }
 
+// [NOTE: FUNGSI] filterByCategory — Menyaring tampilan rak katalog publik berdasarkan kategori yang dipilih
 function filterByCategory(namaKategori) {
   var catalogSearch = document.getElementById('catalogSearch');
   if (catalogSearch) {
@@ -260,6 +274,7 @@ function filterByCategory(namaKategori) {
 // ========================================================
 // 4. SUPABASE FETCH: KATALOG BUKU & RENDERING KATEGORI
 // ========================================================
+// [NOTE: FUNGSI] loadKatalog — Menjalankan proses loadKatalog
 async function loadKatalog() {
   try {
     const { data: categories } = await db
@@ -316,6 +331,7 @@ async function loadKatalog() {
   }
 }
 
+// [NOTE: FUNGSI] renderShelfView — Merender daftar koleksi buku ke dalam tampilan rak per kategori di halaman publik
 function renderShelfView() {
   var shelfContainer = document.getElementById('shelfContainer');
   var searchResultsGrid = document.getElementById('searchResultsGrid');
@@ -392,6 +408,7 @@ function renderShelfView() {
 // ========================================================
 // 5. SEARCH & FILTERING (TOGGLE KATEGORI VS GRID HASIL)
 // ========================================================
+// [NOTE: FUNGSI] initSearchEvents — Menjalankan proses initSearchEvents
 function initSearchEvents() {
   var heroSearch = document.getElementById('searchInput');
   var catalogSearch = document.getElementById('catalogSearch');
@@ -521,6 +538,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initResponsiveInteractiveUI();
 });
 
+// [NOTE: FUNGSI] handleNavbarScroll — Mengubah tampilan bayangan/latar navbar publik saat halaman di-scroll
 function handleNavbarScroll() {
   var navbar = document.getElementById('mainNavbar');
   var pengumumanSection = document.getElementById('pengumuman');
@@ -542,6 +560,7 @@ function handleNavbarScroll() {
   }
 }
 
+// [NOTE: FUNGSI] initResponsiveInteractiveUI — Menginisialisasi tombol menu mobile dan interaksi responsif halaman publik
 function initResponsiveInteractiveUI() {
   // 1. Mobile Menu Toggle & Dropdown Drawer
   var btnToggleNavMenu = document.getElementById('btnToggleNavMenu');

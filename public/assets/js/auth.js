@@ -1,3 +1,5 @@
+// [NOTE: FILE] GLOBAL | Sistem Login, Sesi Token, Penjaga Halaman (Route Guard), Profil Header, dan Logout
+// [NOTE: CARI] #login #auth #sesi #token #guard #logout #keamanan #profil
 /**
  * CAKRAWALA Digital Library - Centralized Authentication & Session Management
  * File: public/assets/js/auth.js
@@ -16,6 +18,7 @@ import { db, SESSION_TOKEN_KEY, getStoredToken, revokeServerSession } from './su
    1. UTILITY SESI & STORAGE
    ========================================================================== */
 
+// [NOTE: DATA] ROLE_HOME — Peta halaman dashboard tujuan untuk setiap role (siswa, guru, petugas, admin)
 /**
  * Rute dashboard utama (home) untuk masing-masing role.
  * Dipakai untuk mengarahkan pengguna ke halaman sesuai hak aksesnya.
@@ -27,6 +30,7 @@ export const ROLE_HOME = {
   admin: '/admin/dashboard.html'
 };
 
+// [NOTE: FUNGSI] getCurrentUser — Mengambil data user yang sedang login dari storage.
 /**
  * Mengambil data user yang sedang login dari storage.
  * Melakukan validasi ketat agar data kosong/tidak valid tidak dianggap sudah login.
@@ -57,6 +61,7 @@ export function getCurrentUser() {
   }
 }
 
+// [NOTE: FUNGSI] getUserRole — Mengambil role pengguna yang sedang login dalam bentuk huruf kecil yang seragam
 /**
  * Mengambil role pengguna yang sedang login dalam bentuk huruf kecil yang seragam
  * @returns {string} 'siswa' | 'guru' | 'petugas' | 'admin' | ''
@@ -66,6 +71,7 @@ export function getUserRole() {
   return user && user.role ? String(user.role).trim().toLowerCase() : '';
 }
 
+// [NOTE: FUNGSI] saveSession — Menyimpan data sesi ke sessionStorage dan localStorage sekaligus
 /**
  * Menyimpan data sesi ke sessionStorage dan localStorage sekaligus
  */
@@ -86,6 +92,7 @@ export function saveSession(user, role, token, expiresAt) {
   });
 }
 
+// [NOTE: FUNGSI] clearSession — Membersihkan seluruh data sesi autentikasi
 /**
  * Membersihkan seluruh data sesi autentikasi
  */
@@ -98,6 +105,7 @@ export function clearSession() {
   });
 }
 
+// [NOTE: FUNGSI] redirectToLogin — Mengarahkan pengguna ke halaman login.
 /**
  * Mengarahkan pengguna ke halaman login.
  * Selalu memakai URL absolut agar tidak salah resolusi saat halaman berada
@@ -107,6 +115,7 @@ function redirectToLogin() {
   window.location.replace('/login.html');
 }
 
+// [NOTE: FUNGSI] goToRoleHome — Mengarahkan pengguna ke dashboard utama sesuai role-nya.
 /**
  * Mengarahkan pengguna ke dashboard utama sesuai role-nya.
  * Bila role tidak dikenali, pengguna diarahkan ke halaman login.
@@ -116,6 +125,7 @@ export function goToRoleHome(role) {
   window.location.replace(ROLE_HOME[key] || '/login.html');
 }
 
+// [NOTE: FUNGSI] verifyServerSession — Meminta server memastikan token sesi masih sah dan mengembalikan identitas aslinya.
 /**
  * Meminta server memastikan token sesi masih sah dan mengembalikan identitas aslinya.
  * @returns {Promise<Object|null>} { id_user, username, role, kedaluwarsa } atau null
@@ -131,6 +141,7 @@ async function verifyServerSession() {
   }
 }
 
+// [NOTE: FUNGSI] guardRoute — Route guard terpusat berbasis role. Identitas dan role diverifikasi ke server,
 /**
  * Route guard terpusat berbasis role. Identitas dan role diverifikasi ke server,
  * bukan dipercaya dari penyimpanan browser (yang bisa dipalsukan).
@@ -163,6 +174,7 @@ export async function guardRoute(allowedRoles = []) {
   return true;
 }
 
+// [NOTE: FUNGSI] renderAvatar — Helper perender foto avatar / ikon default petugas & admin
 /**
  * Helper perender foto avatar / ikon default petugas & admin
  */
@@ -177,6 +189,7 @@ function renderAvatar(el, fotoUrl, altName = 'Pengguna') {
   }
 }
 
+// [NOTE: FUNGSI] initLoginForm — Menginisialisasi form login (toggle password, modal lupa sandi, kirim RPC login_user)
 /* ==========================================================================
    2. KONTROLER HALAMAN LOGIN (login.html)
    ========================================================================== */
@@ -325,6 +338,7 @@ initLoginForm();
    3. KONTROLER SESI & PROFIL SISWA & GURU (siswa-guru/dashboard.html)
    ========================================================================== */
 
+// [NOTE: FUNGSI] initSessionAndMember — Memvalidasi sesi login anggota (Siswa atau Guru) dan memuat profil data terkait
 /**
  * Memvalidasi sesi login anggota (Siswa atau Guru) dan memuat profil data terkait
  * @param {Object} targetState Objek state dashboard siswa-guru
@@ -385,6 +399,7 @@ export async function initSessionAndMember(targetState = {}) {
   }
 }
 
+// [NOTE: FUNGSI] updateMemberProfileDisplay — Menampilkan nama, subteks, inisial avatar, dan badge peran pada sidebar & header dashboard siswa-guru
 /**
  * Menampilkan nama, subteks, inisial avatar, dan badge peran pada sidebar & header dashboard siswa-guru
  */
@@ -431,6 +446,7 @@ export function updateMemberProfileDisplay(targetState = {}) {
    4. KONTROLER SESI & PROFIL PETUGAS (petugas/dashboard.html)
    ========================================================================== */
 
+// [NOTE: FUNGSI] initSessionAndOfficer — Memeriksa sesi login petugas dan mengambil data profil dari tabel 'data_petugas'
 /**
  * Memeriksa sesi login petugas dan mengambil data profil dari tabel 'data_petugas'
  * @param {Object} targetState Objek state dashboard petugas
@@ -470,6 +486,7 @@ export async function initSessionAndOfficer(targetState = {}) {
   }
 }
 
+// [NOTE: FUNGSI] updateOfficerProfileDisplay — Memperbarui tampilan nama, ID, dan foto avatar petugas pada header dashboard
 export function updateOfficerProfileDisplay(name, fotoUrl = null) {
   const nameEl = document.getElementById('petugasUserName');
   const avatarEl = document.getElementById('petugasAvatarInitials');
@@ -484,6 +501,7 @@ export function updateOfficerProfileDisplay(name, fotoUrl = null) {
    5. KONTROLER SESI & PROFIL ADMIN (admin/dashboard.html)
    ========================================================================== */
 
+// [NOTE: FUNGSI] initSessionAndAdmin — Memeriksa sesi login admin dan menginisialisasi tampilan profil
 /**
  * Memeriksa sesi login admin dan menginisialisasi tampilan profil
  */
@@ -498,6 +516,7 @@ export async function initSessionAndAdmin(targetState = {}) {
   return true;
 }
 
+// [NOTE: FUNGSI] updateAdminProfileDisplay — Memperbarui tampilan nama dan avatar administrator pada header dashboard
 export function updateAdminProfileDisplay(name, fotoUrl = null) {
   const nameEl = document.getElementById('adminUserName');
   const avatarEl = document.getElementById('adminAvatarInitials');
@@ -510,6 +529,7 @@ export function updateAdminProfileDisplay(name, fotoUrl = null) {
    6. KONTROLER MODAL LOGOUT UNIVERSAL (Siswa-Guru, Petugas, & Admin)
    ========================================================================== */
 
+// [NOTE: FUNGSI] setupLogout — Memasang pendengar peristiwa untuk modal keluar (Logout)
 /**
  * Memasang pendengar peristiwa untuk modal keluar (Logout)
  */
@@ -575,6 +595,7 @@ export function setupLogout() {
    7. NAVIGASI HALAMAN PUBLIK (index.html & login.html)
    ========================================================================== */
 
+// [NOTE: FUNGSI] logout — Mengeluarkan pengguna dari sesi dan mengalihkannya ke halaman login
 /**
  * Mengeluarkan pengguna dari sesi dan mengalihkannya ke halaman login
  */
@@ -583,6 +604,7 @@ export function logout() {
   window.location.replace('/login.html');
 }
 
+// [NOTE: FUNGSI] initPublicAuthNav — Menyesuaikan navigasi halaman publik (landing page & login):
 /**
  * Menyesuaikan navigasi halaman publik (landing page & login):
  * - Tamu (belum login)        : menampilkan tombol "Login"

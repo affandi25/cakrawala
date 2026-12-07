@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Tab Katalog — Modal Pop-Up Informasi Lengkap Buku & Lokasi Rak Fisik
+// [NOTE: CARI] #siswa-guru #katalog #modal #detail-buku
 /**
  * CAKRAWALA Digital Library - Modul Pop-up Detail Buku
  * File: public/siswa-guru/modules/1-katalog/modalDetailBuku.js
@@ -15,6 +17,7 @@ import { MAX_ACTIVE_LOANS, getUserActiveLoansCount, getActiveUserLoanForBook } f
 
 let isDetailModalSetup = false;
 
+// [NOTE: FUNGSI] getModalElements — Mendapatkan elemen modal dan konten dengan kompatibilitas dual ID
 /**
  * Mendapatkan elemen modal dan konten dengan kompatibilitas dual ID
  */
@@ -26,6 +29,7 @@ function getModalElements() {
   return { modal, content, closeBtn, bookBtn };
 }
 
+// [NOTE: FUNGSI] setupDetailModal — Setup pendengar klik (event listeners) untuk modal detail buku
 /**
  * Setup pendengar klik (event listeners) untuk modal detail buku
  * @param {Function} [onNavigateToBooking] Callback ketika tombol booking di modal ditekan
@@ -71,6 +75,7 @@ export function setupDetailModal(onNavigateToBooking) {
   }
 }
 
+// [NOTE: FUNGSI] openDetailModal — Membuka jendela pop-up detail buku
 /**
  * Membuka jendela pop-up detail buku
  * @param {string} bookId ID Buku (misal: BK-001)

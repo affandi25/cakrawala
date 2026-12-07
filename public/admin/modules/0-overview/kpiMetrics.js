@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Hitung & Tampilkan Statistik KPI (Total Siswa, Guru, Petugas, Buku)
+// [NOTE: CARI] #admin #overview #kpi #statistik #dashboard
 /**
  * CAKRAWALA Digital Library - Modul KPI Metrics & Status Sistem
  * File: public/admin/modules/0-overview/kpiMetrics.js
@@ -13,6 +15,7 @@ import { DOM } from '../core/state.js';
 
 let isKpiLoading = false;
 
+// [NOTE: FUNGSI] loadKpiStats — Menghitung dan menampilkan total jumlah pengguna ke kartu ringkasan KPI
 /**
  * Menghitung dan menampilkan total jumlah pengguna ke kartu ringkasan KPI
  */
@@ -91,6 +94,7 @@ export async function loadKpiStats() {
   }
 }
 
+// [NOTE: FUNGSI] initKpiMetrics — Inisialisasi modul metrik KPI
 /**
  * Inisialisasi modul metrik KPI
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 5 Pengumuman — Modal Tambah & Edit Pengumuman (Upload Poster, Simpan Supabase)
+// [NOTE: CARI] #petugas #pengumuman #modal #tambah #edit #poster #crud
 /**
  * CAKRAWALA Digital Library - Modul Formulir Tambah & Edit Pengumuman
  * File: public/petugas/modules/5-pengumuman/modalFormPengumuman.js
@@ -15,6 +17,7 @@ import { syncAllTables } from '../core/syncData.js';
 
 let isFormModalSetup = false;
 
+// [NOTE: FUNGSI] setupPengumumanFormModal — Setup formulir modal tambah / edit pengumuman & upload gambar poster
 /**
  * Setup formulir modal tambah / edit pengumuman & upload gambar poster
  */
@@ -152,6 +155,7 @@ export function setupPengumumanFormModal() {
   }
 }
 
+// [NOTE: FUNGSI] handlePosterFileSelected — Menangani pemilihan berkas gambar poster
 /**
  * Menangani pemilihan berkas gambar poster
  */
@@ -183,6 +187,7 @@ async function handlePosterFileSelected(file) {
   }
 }
 
+// [NOTE: FUNGSI] openPengumumanModal — Membuka formulir modal untuk menambah atau mengedit pengumuman
 /**
  * Membuka formulir modal untuk menambah atau mengedit pengumuman
  */
@@ -273,6 +278,7 @@ export function openPengumumanModal(mode = 'add', pengumumanId = null) {
   showModal(modal, content);
 }
 
+// [NOTE: FUNGSI] handlePengumumanFormSubmit — Menyimpan data formulir pengumuman ke database Supabase
 /**
  * Menyimpan data formulir pengumuman ke database Supabase
  */

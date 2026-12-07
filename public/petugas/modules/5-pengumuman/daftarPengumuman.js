@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 5 Pengumuman — Render Daftar Pengumuman & Banner Informasi Perpustakaan
+// [NOTE: CARI] #petugas #pengumuman #tabel #render
 /**
  * CAKRAWALA Digital Library - Modul Daftar Pengumuman & Agenda
  * File: public/petugas/modules/5-pengumuman/daftarPengumuman.js
@@ -13,6 +15,7 @@ import { escapeHtml } from '../core/petugasHelper.js';
 import { openPengumumanModal } from './modalFormPengumuman.js';
 import { openDeletePengumumanModal } from './modalHapusPengumuman.js';
 
+// [NOTE: FUNGSI] renderPengumumanTable — Merender daftar kartu/tabel pengumuman perpustakaan ke halaman Meja 5
 export function renderPengumumanTable() {
   const tbody = document.getElementById('tablePengumumanBody');
   const badgeTotalSidebar = document.getElementById('badgeTotalPengumumanCount');

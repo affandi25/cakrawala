@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Tab Peminjaman & Riwayat — Daftar Buku Dipinjam, Antrean Booking, Hitung Estimasi Denda, & Riwayat Kembali
+// [NOTE: CARI] #siswa-guru #riwayat #pinjaman-aktif #denda #jatuh-tempo #booking
 /**
  * CAKRAWALA Digital Library - Modul Riwayat & Status Peminjaman
  * File: public/siswa-guru/modules/3-riwayat/riwayatPeminjaman.js
@@ -26,6 +28,7 @@ import {
 
 let isRiwayatModuleSetup = false;
 
+// [NOTE: FUNGSI] getRemainingDaysInfo — Menghitung selisih hari dan informasi status jatuh tempo buku aktif
 /**
  * Menghitung selisih hari dan informasi status jatuh tempo buku aktif
  * @param {string} batasKembaliStr Tanggal batas kembali (YYYY-MM-DD)
@@ -94,6 +97,7 @@ export function getRemainingDaysInfo(batasKembaliStr) {
   }
 }
 
+// [NOTE: FUNGSI] calculateDendaEstimasi — Menghitung estimasi denda keterlambatan buku aktif
 /**
  * Menghitung estimasi denda keterlambatan buku aktif
  * Aturan Denda:
@@ -132,6 +136,7 @@ export function calculateDendaEstimasi(batasKembaliStr, hargaBuku = 50000) {
   return { denda: 0, lateDays: 0, isOverdue: false, isMonthOverdue: false };
 }
 
+// [NOTE: FUNGSI] loadRiwayatData — Mengunduh (fetch) data transaksi pengguna aktif dari Supabase
 /**
  * Mengunduh (fetch) data transaksi pengguna aktif dari Supabase
  * @returns {Promise<void>}
@@ -185,6 +190,7 @@ export async function loadRiwayatData() {
   }
 }
 
+// [NOTE: FUNGSI] renderActiveLoansTable — Merender daftar buku yang sedang aktif dipinjam (status 'Dipinjam') ke 'tab-peminjaman.html'
 /**
  * Merender daftar buku yang sedang aktif dipinjam (status 'Dipinjam') ke 'tab-peminjaman.html'
  */
@@ -306,6 +312,7 @@ export function renderActiveLoansTable() {
   }).join('');
 }
 
+// [NOTE: FUNGSI] renderPendingReservationsTable — Merender daftar antrean booking pra-pinjam (status 'Menunggu') ke 'tab-peminjaman.html'
 /**
  * Merender daftar antrean booking pra-pinjam (status 'Menunggu') ke 'tab-peminjaman.html'
  */
@@ -415,6 +422,7 @@ export function renderPendingReservationsTable() {
   }).join('');
 }
 
+// [NOTE: FUNGSI] showTicketDetails — Menampilkan detail tiket QR dari daftar antrean
 /**
  * Menampilkan detail tiket QR dari daftar antrean
  * @param {string} loanId ID Peminjaman
@@ -439,6 +447,7 @@ export function showTicketDetails(loanId) {
   }
 }
 
+// [NOTE: FUNGSI] renderPinjamanTables — Merender kedua tabel pinjaman (aktif & antrean pra-pinjam)
 /**
  * Merender kedua tabel pinjaman (aktif & antrean pra-pinjam)
  */
@@ -455,6 +464,7 @@ export function renderPinjamanTables() {
   }
 }
 
+// [NOTE: FUNGSI] switchPinjamanSubtab — Berpindah sub-tab pinjaman ('aktif' atau 'prapinjam')
 /**
  * Berpindah sub-tab pinjaman ('aktif' atau 'prapinjam')
  * @param {string} subtabKey 'aktif' | 'prapinjam'
@@ -482,6 +492,7 @@ export function switchPinjamanSubtab(subtabKey) {
   renderPinjamanTables();
 }
 
+// [NOTE: FUNGSI] renderRiwayatTable — Merender daftar riwayat buku yang telah selesai/kembali beserta rincian denda ke 'tab-riwayat.html'
 /**
  * Merender daftar riwayat buku yang telah selesai/kembali beserta rincian denda ke 'tab-riwayat.html'
  */
@@ -609,6 +620,7 @@ export function renderRiwayatTable() {
   }).join('');
 }
 
+// [NOTE: FUNGSI] setupRiwayatModule — Setup seluruh event listener pada modul riwayat & peminjaman
 /**
  * Setup seluruh event listener pada modul riwayat & peminjaman
  */

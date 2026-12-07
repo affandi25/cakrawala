@@ -1,3 +1,5 @@
+// [NOTE: FILE] GLOBAL | Kumpulan Fungsi Bantu Bersama (Rupiah, Tanggal, Sanitasi HTML, Modal, Toast, Tarif Denda, Validasi HP/NISN)
+// [NOTE: CARI] #utils #helper #rupiah #tanggal #toast #modal #denda #validasi #sanitasi
 /**
  * CAKRAWALA Digital Library - Centralized Shared Utilities
  * File: public/assets/js/sharedUtils.js
@@ -8,6 +10,7 @@
 
 import { db } from './supabaseClient.js';
 
+// [NOTE: FUNGSI] formatRupiah — Format angka ke mata uang Rupiah resmi Indonesia (contoh: 50000 -> "Rp 50.000")
 /**
  * Format angka ke mata uang Rupiah resmi Indonesia (contoh: 50000 -> "Rp 50.000")
  * @param {number|string} amount
@@ -18,6 +21,7 @@ export function formatRupiah(amount) {
   return 'Rp ' + val.toLocaleString('id-ID');
 }
 
+// [NOTE: FUNGSI] formatTanggalIndo — Format tanggal YYYY-MM-DD ke teks bahasa Indonesia (contoh: "2026-09-27" -> "27 Sep 2026")
 /**
  * Format tanggal YYYY-MM-DD ke teks bahasa Indonesia (contoh: "2026-09-27" -> "27 Sep 2026")
  * @param {string} dateStr
@@ -38,6 +42,7 @@ export function formatTanggalIndo(dateStr) {
   }
 }
 
+// [NOTE: FUNGSI] getTodayDateString — Menghasilkan string tanggal hari ini dalam format 'YYYY-MM-DD'
 /**
  * Menghasilkan string tanggal hari ini dalam format 'YYYY-MM-DD'
  * @returns {string}
@@ -50,6 +55,7 @@ export function getTodayDateString() {
   return `${year}-${month}-${day}`;
 }
 
+// [NOTE: FUNGSI] addDaysToDate — Menambahkan sejumlah hari ke sebuah tanggal string 'YYYY-MM-DD'
 /**
  * Menambahkan sejumlah hari ke sebuah tanggal string 'YYYY-MM-DD'
  * @param {string} dateStr
@@ -69,6 +75,7 @@ export function addDaysToDate(dateStr, days) {
   }
 }
 
+// [NOTE: FUNGSI] calculateDateDiffInDays — Menghitung selisih hari antara dua tanggal
 /**
  * Menghitung selisih hari antara dua tanggal
  * @param {string} startStr
@@ -88,6 +95,7 @@ export function calculateDateDiffInDays(startStr, endStr) {
   }
 }
 
+// [NOTE: FUNGSI] escapeHtml — Sanitasi string untuk mencegah injeksi XSS pada innerHTML
 /**
  * Sanitasi string untuk mencegah injeksi XSS pada innerHTML
  * @param {string} str
@@ -103,6 +111,7 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+// [NOTE: FUNGSI] showModal — Membuka jendela pop-up modal dengan transisi lembut
 /**
  * Membuka jendela pop-up modal dengan transisi lembut
  * @param {HTMLElement} modalEl
@@ -120,6 +129,7 @@ export function showModal(modalEl, contentEl) {
   }, 10);
 }
 
+// [NOTE: FUNGSI] hideModal — Menutup jendela pop-up modal dengan transisi lembut
 /**
  * Menutup jendela pop-up modal dengan transisi lembut
  * @param {HTMLElement} modalEl
@@ -137,6 +147,7 @@ export function hideModal(modalEl, contentEl) {
   }, 200);
 }
 
+// [NOTE: FUNGSI] showToast — Menampilkan pesan notifikasi toast mengambang di kontainer #toastContainer
 /**
  * Menampilkan pesan notifikasi toast mengambang di kontainer #toastContainer
  * @param {string} message Pesan yang ingin ditampilkan
@@ -191,15 +202,18 @@ export function showToast(message, type = 'info', duration = 3500) {
   }, duration);
 }
 
+// [NOTE: DATA] STORAGE_KEY_TARIF_DENDA — Kunci penyimpanan lokal untuk nilai tarif denda harian
 /**
  * Kunci penyimpanan dan konfigurasi tarif denda harian perpustakaan
  */
 export const STORAGE_KEY_TARIF_DENDA = 'cakrawala_tarif_denda_harian';
+// [NOTE: DATA] DEFAULT_TARIF_DENDA — Nilai bawaan tarif denda keterlambatan harian (Rp 1.000/hari)
 export const DEFAULT_TARIF_DENDA = 1000;
 
 // In-memory cache agar pembacaan getTarifDendaHarian() tetap sinkron & 0-latency
 let _cachedTarifDenda = null;
 
+// [NOTE: FUNGSI] getTarifDendaHarian — Mengambil tarif denda harian (sinkron untuk kalkulator UI, dengan fallback memory/localStorage)
 /**
  * Mengambil tarif denda harian (sinkron untuk kalkulator UI, dengan fallback memory/localStorage)
  * @returns {number}
@@ -224,6 +238,7 @@ export function getTarifDendaHarian() {
   return DEFAULT_TARIF_DENDA;
 }
 
+// [NOTE: FUNGSI] fetchTarifDendaFromDB — Mengunduh tarif denda harian dari tabel public.data_pengaturan di database Supabase
 /**
  * Mengunduh tarif denda harian dari tabel public.data_pengaturan di database Supabase
  * dan memperbarui memory cache serta localStorage
@@ -254,6 +269,7 @@ export async function fetchTarifDendaFromDB() {
   return getTarifDendaHarian();
 }
 
+// [NOTE: FUNGSI] setTarifDendaHarian — Menyimpan kebijakan tarif denda harian ke database Supabase (tabel public.data_pengaturan)
 /**
  * Menyimpan kebijakan tarif denda harian ke database Supabase (tabel public.data_pengaturan)
  * serta mengupdate memory cache & localStorage
@@ -293,6 +309,7 @@ if (typeof window !== 'undefined') {
   fetchTarifDendaFromDB().catch(() => {});
 }
 
+// [NOTE: FUNGSI] normalizePhoneNumber — Menstandarisasi nomor telepon/kontak Indonesia ke format resmi '+628xxxxxxxxxx'
 /**
  * Menstandarisasi nomor telepon/kontak Indonesia ke format resmi '+628xxxxxxxxxx'
  * Mengoreksi otomatis awalan 08, 628, 8, atau membersihkan spasi dan strip.
@@ -335,6 +352,7 @@ export function normalizePhoneNumber(phone) {
   return null;
 }
 
+// [NOTE: FUNGSI] isValidNisn — Memvalidasi apakah string merupakan NISN 10 digit angka resmi
 /**
  * Memvalidasi apakah string merupakan NISN 10 digit angka resmi
  * @param {string} nisn
@@ -345,6 +363,7 @@ export function isValidNisn(nisn) {
   return /^\d{10}$/.test(String(nisn).trim());
 }
 
+// [NOTE: FUNGSI] deleteStorageFileByUrl — Menghapus berkas fisik dari Supabase Storage berdasarkan URL publiknya
 /**
  * Menghapus berkas fisik dari Supabase Storage berdasarkan URL publiknya
  * @param {string} url - URL lengkap berkas di Supabase Storage

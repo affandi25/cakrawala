@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Arsip Riwayat Semua Transaksi Pengembalian Buku & Pencarian Riwayat
+// [NOTE: CARI] #petugas #pengembalian #riwayat #arsip #pencarian
 /**
  * Modul Arsip Riwayat Pengembalian Perpustakaan
  * Path: public/petugas/modules/3-pengembalian/denda/arsipRiwayat.js
@@ -8,10 +10,12 @@ import { state } from '../../core/state.js';
 import { formatTanggalIndo, formatRupiah, getBorrowerInfo } from '../../core/petugasHelper.js';
 import { openModalKonfirmasiLunasiDenda, handleBatalkanLunasDenda } from './kasirTunggakan.js';
 
+// [NOTE: DATA] arsipRiwayatState — State lokal pencarian dan filter pada sub-tab arsip riwayat pengembalian
 export const arsipRiwayatState = {
   searchQuery: ''
 };
 
+// [NOTE: FUNGSI] renderSemuaRiwayatList — Merender daftar arsip seluruh riwayat pengembalian
 /**
  * Merender daftar arsip seluruh riwayat pengembalian
  */
@@ -155,6 +159,7 @@ export function renderSemuaRiwayatList() {
   });
 }
 
+// [NOTE: FUNGSI] filterRiwayatPengembalian — Filter live search untuk riwayat
 /**
  * Filter live search untuk riwayat
  */
@@ -163,6 +168,7 @@ export function filterRiwayatPengembalian(keyword = '') {
   renderSemuaRiwayatList();
 }
 
+// [NOTE: FUNGSI] setupArsipRiwayatListeners — Setup event listener input search riwayat pengembalian
 /**
  * Setup event listener input search riwayat pengembalian
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Pintu Masuk (Barrel Export) Modul Data Guru
+// [NOTE: CARI] #admin #guru #export
 /**
  * CAKRAWALA Digital Library - Modul 2-Guru (Entry Point & Koordinator)
  * File: public/admin/modules/2-guru/index.js

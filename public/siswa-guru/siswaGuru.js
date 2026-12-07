@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Koordinator Utama Dashboard Anggota (Route Guard, Pindah 5 Tab, Inisialisasi Semua Modul)
+// [NOTE: CARI] #siswa-guru #koordinator #navigasi #tab #init
 /**
  * CAKRAWALA Digital Library - Master Coordinator & Router Siswa & Guru
  * File: public/siswa-guru/siswaGuru.js
@@ -41,6 +43,7 @@ import {
 } from './modules/4-profil/index.js';
 import { fetchAllMemberData } from './modules/core/data.js';
 
+// [NOTE: FUNGSI] setupNavigation — Menyiapkan navigasi antar tab dan kontrol drawer menu mobile
 /**
  * Menyiapkan navigasi antar tab dan kontrol drawer menu mobile
  */
@@ -82,6 +85,7 @@ export function setupNavigation() {
   if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
 }
 
+// [NOTE: FUNGSI] switchTab — Berpindah tampilan antar-tab meja kerja siswa & guru dengan null-safety
 /**
  * Berpindah tampilan antar-tab meja kerja siswa & guru dengan null-safety
  * @param {string} tabKey Kunci tab target ('beranda' | 'katalog' | 'pinjaman' | 'peminjaman' | 'riwayat' | 'profil')
@@ -190,6 +194,7 @@ if (typeof window !== 'undefined') {
   window.renderProfil = renderProfil;
 }
 
+// [NOTE: FUNGSI] initSiswaGuru — Inisialisasi utama aplikasi Portal Siswa & Guru
 /**
  * Inisialisasi utama aplikasi Portal Siswa & Guru
  */

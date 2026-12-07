@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Koordinator Utama Dashboard Petugas (Route Guard, Navigasi 5 Meja Kerja, Sinkronisasi Awal)
+// [NOTE: CARI] #petugas #koordinator #navigasi #tab #init
 /**
  * CAKRAWALA Digital Library - Master Coordinator Dashboard Petugas
  * File: public/petugas/petugas.js
@@ -24,6 +26,7 @@ import { setupPengembalianModule, renderPengembalianTab } from './modules/3-peng
 import { setupInventarisModule, renderInventarisTab } from './modules/4-buku/index.js';
 import { setupPengumumanModule, renderPengumumanTab } from './modules/5-pengumuman/index.js';
 
+// [NOTE: FUNGSI] setupNavigation — Menyiapkan navigasi antar meja operasional dan menu sidebar responsif
 /**
  * Menyiapkan navigasi antar meja operasional dan menu sidebar responsif
  */
@@ -65,6 +68,7 @@ export function setupNavigation() {
   if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
 }
 
+// [NOTE: FUNGSI] switchTab — Berpindah tampilan meja kerja dan memperbarui judul header
 /**
  * Berpindah tampilan meja kerja dan memperbarui judul header
  * @param {string} tabKey ('overview' | 'sirkulasi' | 'pengembalian' | 'inventaris' | 'pengumuman')
@@ -176,6 +180,7 @@ onDataSynced(() => {
   if (typeof renderPengumumanTab === 'function') renderPengumumanTab();
 });
 
+// [NOTE: FUNGSI] init — Inisialisasi utama aplikasi Dashboard Petugas dengan isolasi aman (Fault-Tolerant)
 /**
  * Inisialisasi utama aplikasi Dashboard Petugas dengan isolasi aman (Fault-Tolerant)
  */

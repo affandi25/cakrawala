@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Fungsi Bantu Anggota (Batas Kuota 2 Buku, Cek Pinjaman Aktif, Hitung Sisa Hari)
+// [NOTE: CARI] #siswa-guru #core #helper #kuota #jatuh-tempo
 /**
  * CAKRAWALA Digital Library - Utility Helpers Dashboard Siswa & Guru
  * File: public/siswa-guru/modules/core/siswaHelper.js
@@ -20,11 +22,13 @@ export {
   fetchTarifDendaFromDB
 } from '../../../assets/js/sharedUtils.js';
 
+// [NOTE: DATA] MAX_ACTIVE_LOANS — Konstanta batas maksimal peminjaman aktif per anggota (2 buku sekaligus)
 /**
  * Batas maksimal kuota peminjaman aktif per anggota (dipinjam + tiket antrean)
  */
 export const MAX_ACTIVE_LOANS = 2;
 
+// [NOTE: FUNGSI] getUserActiveLoansCount — Menghitung total peminjaman aktif pengguna saat ini (buku yang sedang dipinjam + antrean booking)
 /**
  * Menghitung total peminjaman aktif pengguna saat ini (buku yang sedang dipinjam + antrean booking)
  * @returns {number}
@@ -38,6 +42,7 @@ export function getUserActiveLoansCount() {
   }).length;
 }
 
+// [NOTE: FUNGSI] getActiveUserLoanForBook — Memeriksa apakah pengguna saat ini sedang memiliki transaksi aktif untuk buku tertentu
 /**
  * Memeriksa apakah pengguna saat ini sedang memiliki transaksi aktif untuk buku tertentu
  * @param {string} bookId 
@@ -54,6 +59,7 @@ export function getActiveUserLoanForBook(bookId) {
   }) || null;
 }
 
+// [NOTE: FUNGSI] getRemainingDays — Menghitung sisa hari sebelum batas waktu pengembalian
 /**
  * Menghitung sisa hari sebelum batas waktu pengembalian
  */
@@ -108,6 +114,7 @@ export function getRemainingDays(batasKembaliStr) {
   }
 }
 
+// [NOTE: FUNGSI] generateRandomId — Menghasilkan ID unik acak
 /**
  * Menghasilkan ID unik acak
  */

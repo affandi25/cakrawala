@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 2 Sirkulasi — Pencarian & Pemilihan Anggota (Siswa/Guru) Autocomplete untuk Pinjam Langsung
+// [NOTE: CARI] #petugas #sirkulasi #walkin #anggota #pencarian #autocomplete
 /**
  * CAKRAWALA Digital Library - Modul Meja Sirkulasi: Pencarian Anggota (Combobox)
  * File: public/petugas/modules/2-sirkulasi/memberPicker.js
@@ -11,6 +13,7 @@
 import { state } from '../core/state.js';
 import { checkMejaBorrowEligibility } from './walkIn.js';
 
+// [NOTE: FUNGSI] getCombinedMembersList — Menggabungkan daftar siswa dan guru untuk pencarian terpadu
 /**
  * Menggabungkan daftar siswa dan guru untuk pencarian terpadu
  */
@@ -49,6 +52,7 @@ export function getCombinedMembersList() {
   return list;
 }
 
+// [NOTE: FUNGSI] getFilteredMembers — Filter daftar anggota berdasarkan query pencarian
 /**
  * Filter daftar anggota berdasarkan query pencarian
  */
@@ -59,6 +63,7 @@ export function getFilteredMembers(query = '') {
   return all.filter(m => m.searchStr.includes(q)).slice(0, 15);
 }
 
+// [NOTE: FUNGSI] setupMemberPicker — Inisialisasi komponen Combobox pencarian anggota (Siswa & Guru)
 /**
  * Inisialisasi komponen Combobox pencarian anggota (Siswa & Guru)
  */
@@ -137,6 +142,7 @@ export function setupMemberPicker() {
   });
 }
 
+// [NOTE: FUNGSI] renderMemberDropdownResults — Menampilkan hasil pencarian anggota pada pop-up dropdown
 /**
  * Menampilkan hasil pencarian anggota pada pop-up dropdown
  */
@@ -198,6 +204,7 @@ export function renderMemberDropdownResults() {
   dropdown.classList.remove('hidden');
 }
 
+// [NOTE: FUNGSI] selectMember — Memilih anggota terpilih dan memperbarui kartu informasi di UI
 /**
  * Memilih anggota terpilih dan memperbarui kartu informasi di UI
  */
@@ -244,6 +251,7 @@ export function selectMember(member) {
   checkMejaBorrowEligibility();
 }
 
+// [NOTE: FUNGSI] clearSelectedMember — Mereset anggota yang dipilih
 /**
  * Mereset anggota yang dipilih
  */

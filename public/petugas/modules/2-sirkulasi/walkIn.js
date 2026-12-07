@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 2 Sirkulasi — Peminjaman Langsung di Meja (Keranjang Multi-Buku, Cek Kuota & Denda, Scan QR)
+// [NOTE: CARI] #petugas #sirkulasi #walkin #keranjang #kuota #peminjaman
 /**
  * CAKRAWALA Digital Library - Modul Meja Sirkulasi: Peminjaman Langsung (Walk-In Desk)
  * File: public/petugas/modules/2-sirkulasi/walkIn.js
@@ -25,6 +27,7 @@ import { clearSelectedMember } from './memberPicker.js';
 // State internal keranjang peminjaman walk-in
 let walkInCart = [];
 
+// [NOTE: FUNGSI] hasMemberUnpaidFines — Memeriksa apakah seorang anggota memiliki denda belum lunas
 /**
  * Memeriksa apakah seorang anggota memiliki denda belum lunas
  * @param {string} memberId NISN / NIP anggota
@@ -39,6 +42,7 @@ export function hasMemberUnpaidFines(memberId) {
   });
 }
 
+// [NOTE: FUNGSI] getWalkInCart — Mengambil isi keranjang walk-in saat ini
 /**
  * Mengambil isi keranjang walk-in saat ini
  */
@@ -46,6 +50,7 @@ export function getWalkInCart() {
   return [...walkInCart];
 }
 
+// [NOTE: FUNGSI] clearWalkInCart — Membersihkan seluruh isi keranjang walk-in
 /**
  * Membersihkan seluruh isi keranjang walk-in
  */
@@ -55,6 +60,7 @@ export function clearWalkInCart() {
   checkMejaBorrowEligibility();
 }
 
+// [NOTE: FUNGSI] addBookToCart — Menambahkan buku ke keranjang walk-in berdasarkan ID / Objek Buku
 /**
  * Menambahkan buku ke keranjang walk-in berdasarkan ID / Objek Buku
  * @param {Object|string} bookOrId - Objek buku atau ID buku (contoh: BK-001)
@@ -173,11 +179,13 @@ export async function addBookToCart(bookOrId) {
   showToast(`Buku "${book.judul_buku}" (${book.id_buku}) ditambahkan ke keranjang!`, 'success');
 }
 
+// [NOTE: DATA] addBookToWalkInCart — Alias pemanggilan untuk menambahkan buku ke keranjang peminjaman langsung
 /**
  * Alias untuk addBookToCart
  */
 export const addBookToWalkInCart = addBookToCart;
 
+// [NOTE: FUNGSI] addWalkInBookManual — Handler penambahan buku manual dari input teks
 /**
  * Handler penambahan buku manual dari input teks
  */
@@ -193,6 +201,7 @@ export function addWalkInBookManual() {
   addBookToCart(val);
 }
 
+// [NOTE: FUNGSI] handleWalkInScan — Handler hasil scan barcode kamera untuk Walk-In
 /**
  * Handler hasil scan barcode kamera untuk Walk-In
  */
@@ -202,6 +211,7 @@ export function handleWalkInScan(code) {
   }
 }
 
+// [NOTE: FUNGSI] removeBookFromCart — Menghapus buku dari keranjang walk-in
 /**
  * Menghapus buku dari keranjang walk-in
  * @param {string} bookId 
@@ -213,11 +223,13 @@ export function removeBookFromCart(bookId) {
   showToast('Buku dihapus dari keranjang peminjaman.', 'info');
 }
 
+// [NOTE: DATA] removeWalkInCartItem — Alias pemanggilan untuk menghapus buku dari keranjang peminjaman langsung
 /**
  * Alias untuk removeBookFromCart
  */
 export const removeWalkInCartItem = removeBookFromCart;
 
+// [NOTE: FUNGSI] renderWalkInCart — Render visual daftar item keranjang walk-in secara aman
 /**
  * Render visual daftar item keranjang walk-in secara aman
  */
@@ -283,6 +295,7 @@ export function renderWalkInCart() {
   container.innerHTML = html;
 }
 
+// [NOTE: FUNGSI] setMejaSelectedBuku — Kompatibilitas fungsi setMejaSelectedBuku lama
 /**
  * Kompatibilitas fungsi setMejaSelectedBuku lama
  */
@@ -292,6 +305,7 @@ export function setMejaSelectedBuku(book) {
   }
 }
 
+// [NOTE: FUNGSI] clearMejaBukuPreview — Membersihkan kotak preview buku (kompatibilitas)
 /**
  * Membersihkan kotak preview buku (kompatibilitas)
  */
@@ -299,6 +313,7 @@ export function clearMejaBukuPreview() {
   clearWalkInCart();
 }
 
+// [NOTE: FUNGSI] checkMejaBorrowEligibility — Memvalidasi apakah siswa/guru yang dipilih di meja Walk-In berhak menerbitkan peminjaman
 /**
  * Memvalidasi apakah siswa/guru yang dipilih di meja Walk-In berhak menerbitkan peminjaman
  */
@@ -338,6 +353,7 @@ export function checkMejaBorrowEligibility() {
   submitBtn.disabled = false;
 }
 
+// [NOTE: FUNGSI] setupWalkInForm — Menyiapkan form walk-in meja sirkulasi dengan pemeriksaan null-safety
 /**
  * Menyiapkan form walk-in meja sirkulasi dengan pemeriksaan null-safety
  * @param {Function} onSwitchSubtab Callback untuk berpindah subtab
@@ -509,6 +525,7 @@ export function setupWalkInForm(onSwitchSubtab, onOpenVerifyModal) {
   }
 }
 
+// [NOTE: FUNGSI] setupWalkInModal — Modal Walk-In Direct Peminjaman (Legacy fallback modal) dengan null checks
 /**
  * Modal Walk-In Direct Peminjaman (Legacy fallback modal) dengan null checks
  */
@@ -609,6 +626,7 @@ export function setupWalkInModal() {
   }
 }
 
+// [NOTE: FUNGSI] openWalkInModal — Membuka modal peminjaman langsung (legacy fallback)
 /**
  * Membuka modal peminjaman langsung (legacy fallback)
  */

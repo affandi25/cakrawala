@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Eksekusi Simpan Pengembalian ke Supabase, Tambah Stok Buku, & Catat Denda
+// [NOTE: CARI] #petugas #pengembalian #eksekusi #supabase #stok #denda
 /**
  * CAKRAWALA Digital Library - Modul Eksekusi Transaksi Pengembalian
  * Path: public/petugas/modules/3-pengembalian/eksekusiPengembalian.js
@@ -23,6 +25,7 @@ import { syncAllData } from '../../core/syncData.js';
 import { showReceiptModal } from './modalStruk.js';
 import { resetPengembalianSelection } from './seleksiPeminjam.js';
 
+// [NOTE: FUNGSI] handleSubmitPengembalian — Menyimpan pengembalian buku dan mengupdate stok serta status denda
 /**
  * Menyimpan pengembalian buku dan mengupdate stok serta status denda
  */

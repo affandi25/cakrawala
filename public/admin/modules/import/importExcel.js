@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Import Massal Akun Siswa/Guru/Petugas dari File Excel (Unduh Template, Validasi, Pratinjau, Batch Insert)
+// [NOTE: CARI] #admin #import #excel #xlsx #validasi #batch #akun
 /**
  * CAKRAWALA Digital Library - Modul Import Massal Pengguna via Excel / CSV
  * File: public/admin/modules/import/importExcel.js
@@ -25,6 +27,7 @@ let currentParsedRows = [];
 let selectedRole = 'siswa';
 let listenersInitialized = false;
 
+// [NOTE: DATA] TEMPLATE_CONFIGS — Konfigurasi kolom header dan contoh baris untuk template Excel Siswa, Guru, dan Petugas
 /**
  * Konfigurasi kolom template per role
  */
@@ -58,6 +61,7 @@ export const TEMPLATE_CONFIGS = {
   }
 };
 
+// [NOTE: FUNGSI] downloadTemplateExcel — Unduh file template Excel resmi sesuai role
 /**
  * Unduh file template Excel resmi sesuai role
  */
@@ -79,6 +83,7 @@ export function downloadTemplateExcel(role = selectedRole) {
   XLSX.writeFile(wb, config.filename);
 }
 
+// [NOTE: FUNGSI] openImportModal — Buka modal Import Excel
 /**
  * Buka modal Import Excel
  */
@@ -116,6 +121,7 @@ export function openImportModal(role = state.activeTab) {
   }
 }
 
+// [NOTE: FUNGSI] closeImportModal — Tutup modal Import Excel
 /**
  * Tutup modal Import Excel
  */
@@ -132,6 +138,7 @@ export function closeImportModal() {
   }, 200);
 }
 
+// [NOTE: FUNGSI] resetImportState — Reset seluruh UI dan state di dalam modal Import
 /**
  * Reset seluruh UI dan state di dalam modal Import
  */
@@ -166,6 +173,7 @@ export function resetImportState() {
   }
 }
 
+// [NOTE: FUNGSI] showImportError — Tampilkan pesan kesalahan validasi / format file
 /**
  * Tampilkan pesan kesalahan validasi / format file
  */
@@ -176,6 +184,7 @@ function showImportError(msg) {
   if (errorBox) errorBox.classList.remove('hidden');
 }
 
+// [NOTE: FUNGSI] handleFileSelected — Parsing file Excel / CSV ke dataset JSON dengan toleransi format tinggi
 /**
  * Parsing file Excel / CSV ke dataset JSON dengan toleransi format tinggi
  */
@@ -298,6 +307,7 @@ export async function handleFileSelected(file) {
   }
 }
 
+// [NOTE: FUNGSI] renderPreviewTable — Render pratinjau tabel 5 baris pertama
 /**
  * Render pratinjau tabel 5 baris pertama
  */
@@ -333,6 +343,7 @@ function renderPreviewTable(headers, dataRows) {
   container.classList.remove('hidden');
 }
 
+// [NOTE: FUNGSI] executeImportBatch — Eksekusi Batch Insert Data ke Supabase dengan Rollback Aman
 /**
  * Eksekusi Batch Insert Data ke Supabase dengan Rollback Aman
  */
@@ -583,6 +594,7 @@ export async function executeImportBatch() {
   }
 }
 
+// [NOTE: FUNGSI] setupImportExcelListeners — Pasang seluruh event listener untuk Modal Import Excel
 /**
  * Pasang seluruh event listener untuk Modal Import Excel
  */
@@ -667,6 +679,7 @@ export function setupImportExcelListeners() {
   }
 }
 
+// [NOTE: FUNGSI] initImportExcel — Inisialisasi Modul Import Excel
 /**
  * Inisialisasi Modul Import Excel
  */

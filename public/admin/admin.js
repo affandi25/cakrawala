@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Koordinator Utama Dashboard Admin (Inisialisasi Sesi, Sidebar Mobile, Pindah Tab, Event Global)
+// [NOTE: CARI] #admin #koordinator #navigasi #tab #sidebar #init
 /**
  * CAKRAWALA Digital Library - Master Coordinator Dashboard Admin
  * File: public/admin/admin.js
@@ -42,11 +44,13 @@ import { initImportExcel, closeImportModal } from './modules/import/index.js';
 // ========================================================
 // 1. MOBILE SIDEBAR CONTROLLER
 // ========================================================
+// [NOTE: FUNGSI] openMobileSidebar — Menjalankan proses openMobileSidebar
 function openMobileSidebar() {
   if (DOM.adminSidebar) DOM.adminSidebar.classList.remove('-translate-x-full');
   if (DOM.sidebarBackdrop) DOM.sidebarBackdrop.classList.remove('hidden');
 }
 
+// [NOTE: FUNGSI] closeMobileSidebar — Menutup panel navigasi sidebar saat mode layar mobile
 function closeMobileSidebar() {
   if (DOM.adminSidebar) DOM.adminSidebar.classList.add('-translate-x-full');
   if (DOM.sidebarBackdrop) DOM.sidebarBackdrop.classList.add('hidden');
@@ -55,6 +59,7 @@ function closeMobileSidebar() {
 // ========================================================
 // 2. EVENT LISTENERS INITIALIZATION
 // ========================================================
+// [NOTE: FUNGSI] initEventListeners — Menjalankan proses initEventListeners
 function initEventListeners() {
   // 1. Tab Navigation Events
   if (DOM.tabBtnBeranda) DOM.tabBtnBeranda.addEventListener('click', () => switchTab('beranda'));

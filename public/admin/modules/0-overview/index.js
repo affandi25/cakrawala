@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Pintu Masuk (Barrel Export) Modul Ringkasan KPI Admin
+// [NOTE: CARI] #admin #overview #kpi #export
 /**
  * CAKRAWALA Digital Library - Modul 0-Overview (Entry Point & Koordinator)
  * File: public/admin/modules/0-overview/index.js

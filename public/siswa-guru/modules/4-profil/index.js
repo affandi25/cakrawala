@@ -1,3 +1,5 @@
+// [NOTE: FILE] SISWA-GURU | Pintu Masuk (Barrel Export) Modul Profil & Logout Anggota
+// [NOTE: CARI] #siswa-guru #profil #logout #export
 /**
  * CAKRAWALA Digital Library - Modul Profil Pengguna & Logout (Koordinator & Entry Point)
  * File: public/siswa-guru/modules/4-profil/index.js

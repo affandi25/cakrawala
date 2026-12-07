@@ -1,3 +1,5 @@
+// [NOTE: FILE] GLOBAL | Koneksi Database Supabase & Pengiriman Header Token Sesi (x-session-token)
+// [NOTE: CARI] #supabase #database #koneksi #token #sesi #api
 /**
  * CAKRAWALA Digital Library - Supabase Client Configuration
  * Kredensial dibaca dari environment variables (Vite .env lokal / Vercel Environment Variables).
@@ -14,8 +16,10 @@ const env = (typeof import.meta !== 'undefined' && import.meta.env) ? import.met
 const SUPABASE_URL = env.VITE_SUPABASE_URL || '';
 const SUPABASE_ANON_KEY = env.VITE_SUPABASE_ANON_KEY || '';
 
+// [NOTE: DATA] SESSION_TOKEN_KEY — Nama kunci penyimpanan token sesi aktif di sessionStorage/localStorage
 export const SESSION_TOKEN_KEY = 'cakrawala_token';
 
+// [NOTE: FUNGSI] getStoredToken — Mengambil token sesi login yang tersimpan di browser
 export function getStoredToken() {
   try {
     return sessionStorage.getItem(SESSION_TOKEN_KEY) || localStorage.getItem(SESSION_TOKEN_KEY) || '';
@@ -24,6 +28,7 @@ export function getStoredToken() {
   }
 }
 
+// [NOTE: FUNGSI] fetchWithSession — Pembungkus fetch otomatis yang menyelipkan header x-session-token ke setiap request Supabase
 function fetchWithSession(input, init = {}) {
   const token = getStoredToken();
   if (!token) return fetch(input, init);
@@ -32,6 +37,7 @@ function fetchWithSession(input, init = {}) {
   return fetch(input, { ...init, headers });
 }
 
+// [NOTE: FUNGSI] revokeServerSession — Mencabut token sesi di server (best-effort). keepalive menjaga permintaan tetap
 /**
  * Mencabut token sesi di server (best-effort). keepalive menjaga permintaan tetap
  * terkirim walau halaman langsung berpindah setelah logout.
@@ -72,4 +78,5 @@ if (typeof window !== 'undefined' && window.supabase && typeof window.supabase.c
   };
 }
 
+// [NOTE: DATA] db — Objek client Supabase utama yang diimpor semua modul untuk membaca/menulis database
 export const db = client;

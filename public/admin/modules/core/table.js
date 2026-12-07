@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Perender Tabel Dinamis, Badge Jumlah Data, Avatar, dan Navigasi Antar Tab Admin
+// [NOTE: CARI] #admin #core #tabel #tab #navigasi #render
 /**
  * CAKRAWALA Digital Library - Table & Navigation Admin Module
  * File: public/admin/modules/core/table.js
@@ -10,6 +12,7 @@ import { loadKpiStats } from '../0-overview/kpiMetrics.js';
 import { openAddModal, openEditModal } from '../modals/modalUser.js';
 import { openDeleteModal } from '../modals/modalKonfirmasi.js';
 
+// [NOTE: FUNGSI] renderAvatarThumb — Render thumbnail pasfoto pengguna (Foto Profil jika ada, atau Ikon Default WhatsApp)
 /**
  * Render thumbnail pasfoto pengguna (Foto Profil jika ada, atau Ikon Default WhatsApp)
  */
@@ -28,6 +31,7 @@ export function renderAvatarThumb(fotoUrl, name) {
   `;
 }
 
+// [NOTE: FUNGSI] updateBadge — Memperbarui badge hitungan jumlah data pada menu tab sidebar
 /**
  * Memperbarui badge hitungan jumlah data pada menu tab sidebar
  */
@@ -49,6 +53,7 @@ export function updateBadge(tab, count) {
   }
 }
 
+// [NOTE: FUNGSI] renderTable — Render baris tabel sesuai data, status filter, atau state loading
 /**
  * Render baris tabel sesuai data, status filter, atau state loading
  */
@@ -361,6 +366,7 @@ export function renderTable() {
   }
 }
 
+// [NOTE: FUNGSI] renderTableError — Render Error State jika terjadi kegagalan koneksi Supabase
 /**
  * Render Error State jika terjadi kegagalan koneksi Supabase
  */
@@ -399,6 +405,7 @@ export function renderTableError(errorMessage) {
   }
 }
 
+// [NOTE: FUNGSI] switchTab — Mengganti tampilan tab aktif
 /**
  * Mengganti tampilan tab aktif
  */

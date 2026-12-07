@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 4 Inventaris Buku — Koordinator Tab Inventaris Koleksi Buku
+// [NOTE: CARI] #petugas #buku #inventaris #koordinator
 /**
  * CAKRAWALA Digital Library - Modul Meja 4: Inventaris Koleksi Buku & QR Code
  * File: public/petugas/modules/4-buku/index.js
@@ -42,6 +44,7 @@ import { openBookModal, generateSequentialBookId } from './modalFormBuku.js';
 import { openQrCodeModal, printQrLabel, downloadQrPng } from './modalQrBuku.js';
 import { openDeleteBookModal } from './modalHapusBuku.js';
 
+// [NOTE: FUNGSI] renderInventarisTab — Render seluruh tampilan Meja 4 (Inventaris Buku & Kategori)
 /**
  * Render seluruh tampilan Meja 4 (Inventaris Buku & Kategori)
  */
@@ -50,6 +53,7 @@ export function renderInventarisTab() {
   renderBooksInventory();
 }
 
+// [NOTE: FUNGSI] setupInventarisModule — Setup modul inventaris buku dan seluruh event modal
 /**
  * Setup modul inventaris buku dan seluruh event modal
  */

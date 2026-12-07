@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 4 Inventaris Buku — Render Tabel Katalog Buku, Pencarian, dan Filter Kategori
+// [NOTE: CARI] #petugas #buku #katalog #tabel #filter #pencarian
 /**
  * CAKRAWALA Digital Library - Modul Katalog & Inventaris Koleksi Buku
  * File: public/petugas/modules/4-buku/katalogBuku.js
@@ -18,6 +20,7 @@ import { openDeleteBookModal, setupDeleteBookModal } from './modalHapusBuku.js';
 
 let isBooksHandlersSetup = false;
 
+// [NOTE: FUNGSI] renderCategoryDropdowns — Mengisi opsi dropdown kategori buku pada filter pencarian dan formulir modal
 /**
  * Mengisi opsi dropdown kategori buku pada filter pencarian dan formulir modal
  */
@@ -37,6 +40,7 @@ export function renderCategoryDropdowns() {
   if (modalSelect) modalSelect.innerHTML = modalOptions;
 }
 
+// [NOTE: FUNGSI] renderBooksInventory — Merender daftar tabel katalog inventaris buku
 /**
  * Merender daftar tabel katalog inventaris buku
  */
@@ -185,6 +189,7 @@ export function renderBooksInventory() {
   });
 }
 
+// [NOTE: FUNGSI] setupBooksHandlers — Memasang pendengar peristiwa (event listener) pada modul inventaris buku
 /**
  * Memasang pendengar peristiwa (event listener) pada modul inventaris buku
  */

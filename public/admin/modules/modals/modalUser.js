@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Modal Tambah & Edit Akun Siswa/Guru/Petugas (Validasi Form, Upload Foto, Reset Password)
+// [NOTE: CARI] #admin #modal #tambah #edit #user #validasi #password #foto
 
 /**
  * CAKRAWALA Digital Library - Modul Form User (Tambah & Edit Pengguna)
@@ -19,6 +21,7 @@ import { loadKpiStats } from '../0-overview/kpiMetrics.js';
 
 let modalListenersAttached = false;
 
+// [NOTE: FUNGSI] showModalFormError — Menampilkan atau menyembunyikan pesan error validasi di dalam modal tambah/edit akun
 export function showModalFormError(msg) {
   const errorEl = DOM.modalFormError || document.getElementById('modalFormError');
   const errorTextEl = DOM.modalFormErrorText || document.getElementById('modalFormErrorText');
@@ -30,6 +33,7 @@ export function showModalFormError(msg) {
   showToast(msg, 'error');
 }
 
+// [NOTE: FUNGSI] setModalSubmitLoading — Mengatur status tombol simpan modal saat sedang mengirim data (loading/normal)
 export function setModalSubmitLoading(isLoading) {
   const btn = DOM.btnSubmitAddUser || document.getElementById('btnSubmitAddUser');
   const icon = DOM.iconSubmitSpinner || document.getElementById('iconSubmitSpinner');
@@ -46,6 +50,7 @@ export function setModalSubmitLoading(isLoading) {
   }
 }
 
+// [NOTE: FUNGSI] formatPhoneDisplay62 — Memformat tampilan nomor telepon agar seragam menggunakan awalan +62
 function formatPhoneDisplay62(num) {
   if (!num) return '+62';
   const s = String(num).trim();
@@ -55,6 +60,7 @@ function formatPhoneDisplay62(num) {
   return s;
 }
 
+// [NOTE: FUNGSI] openAddModal — Buka modal form tambah user baru
 /**
  * Buka modal form tambah user baru
  */
@@ -359,6 +365,7 @@ export function openAddModal() {
   }, 150);
 }
 
+// [NOTE: FUNGSI] openEditModal — Buka modal form edit data pengguna & reset password
 /**
  * Buka modal form edit data pengguna & reset password
  */
@@ -668,6 +675,7 @@ export function openEditModal(item) {
   }, 150);
 }
 
+// [NOTE: FUNGSI] closeAddModal — Tutup modal form tambah / edit
 /**
  * Tutup modal form tambah / edit
  */
@@ -690,6 +698,7 @@ export function closeAddModal() {
   }, 200);
 }
 
+// [NOTE: FUNGSI] handleAddUserSubmit — Alur Transaksi Tambah & Edit Pengguna Otomatis (Termasuk Reset Password & Upload Pasfoto)
 /**
  * Alur Transaksi Tambah & Edit Pengguna Otomatis (Termasuk Reset Password & Upload Pasfoto)
  */
@@ -1169,6 +1178,7 @@ export async function handleAddUserSubmit(event) {
   }
 }
 
+// [NOTE: FUNGSI] setupModalUserListeners — Pasang seluruh event listener untuk Modal User
 /**
  * Pasang seluruh event listener untuk Modal User
  */
@@ -1251,6 +1261,7 @@ export function setupModalUserListeners() {
   }
 }
 
+// [NOTE: FUNGSI] initModalUser — Inisialisasi Modul Modal User
 /**
  * Inisialisasi Modul Modal User
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Scanner QR/Barcode — Membaca Kode QR dari File Gambar yang Diunggah Petugas
+// [NOTE: CARI] #petugas #scanner #qr #upload #gambar #decode
 /**
  * CAKRAWALA Digital Library - Modul Pembaca Barcode / QR dari File Gambar
  * File: public/petugas/modules/scanner/fileDecoder.js
@@ -10,6 +12,7 @@
  *   3. Native BarcodeDetector API (Browser modern)
  */
 
+// [NOTE: FUNGSI] decodeQrFromFile — Ekstraksi kode teks dari file gambar
 /**
  * Ekstraksi kode teks dari file gambar
  * @param {File} file 

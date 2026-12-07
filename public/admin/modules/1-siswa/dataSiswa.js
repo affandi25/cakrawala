@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Kelola Tabel Data Siswa (Ambil Data, Cari, Filter Kelas, Render Baris)
+// [NOTE: CARI] #admin #siswa #tabel #pencarian #filter #crud
 /**
  * CAKRAWALA Digital Library - Modul Data Siswa (Fetch, Filter, & Table Renderer)
  * File: public/admin/modules/1-siswa/dataSiswa.js
@@ -19,6 +21,7 @@ import { enrichWithUserData } from '../core/data.js';
 
 let searchListenerAttached = false;
 
+// [NOTE: FUNGSI] fetchSiswa — Mengambil data siswa dari Supabase
 /**
  * Mengambil data siswa dari Supabase
  */
@@ -40,6 +43,7 @@ export async function fetchSiswa() {
   return enriched;
 }
 
+// [NOTE: FUNGSI] renderTableSiswa — Render baris tabel data siswa
 /**
  * Render baris tabel data siswa
  */
@@ -211,6 +215,7 @@ export function renderTableSiswa(customData = null) {
   });
 }
 
+// [NOTE: FUNGSI] setupSiswaEventListeners — Setup Event Listener Pencarian & Aksi Tab Siswa
 /**
  * Setup Event Listener Pencarian & Aksi Tab Siswa
  */
@@ -220,6 +225,7 @@ export function setupSiswaEventListeners() {
   searchListenerAttached = true;
 }
 
+// [NOTE: FUNGSI] initModulSiswa — Inisialisasi Modul 1-Siswa
 /**
  * Inisialisasi Modul 1-Siswa
  */

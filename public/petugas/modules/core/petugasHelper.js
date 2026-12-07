@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Fungsi Bantu Khusus Petugas (ID Acak, Baca File Gambar, Info & Avatar Peminjam)
+// [NOTE: CARI] #petugas #core #helper #peminjam #avatar
 /**
  * CAKRAWALA Digital Library - Utility & Helper Functions Dashboard Petugas
  * File: public/petugas/modules/core/petugasHelper.js
@@ -20,6 +22,7 @@ export {
   deleteStorageFileByUrl
 } from '../../../assets/js/sharedUtils.js';
 
+// [NOTE: FUNGSI] generateRandomId — Menghasilkan kode unik acak untuk transaksi
 /**
  * Menghasilkan kode unik acak untuk transaksi
  * @param {string} prefix
@@ -35,6 +38,7 @@ export function generateRandomId(prefix = 'TRX', length = 6) {
   return `${prefix}-${result}`;
 }
 
+// [NOTE: FUNGSI] fileToDataUrl — Mengubah file berkas menjadi Base64 DataURL
 /**
  * Mengubah file berkas menjadi Base64 DataURL
  * @param {File} file
@@ -49,6 +53,7 @@ export function fileToDataUrl(file) {
   });
 }
 
+// [NOTE: FUNGSI] getBorrowerInfo — Mencari identitas peminjam dari memori cache (baik Siswa maupun Guru)
 /**
  * Mencari identitas peminjam dari memori cache (baik Siswa maupun Guru)
  * @param {string} id NISN Siswa atau NIP Guru
@@ -98,6 +103,7 @@ export function getBorrowerInfo(id) {
   };
 }
 
+// [NOTE: FUNGSI] renderBorrowerAvatarHtml — Merender elemen avatar peminjam: Menggunakan Foto Profil asli jika ada,
 /**
  * Merender elemen avatar peminjam: Menggunakan Foto Profil asli jika ada,
  * atau fallback ke Inisial Huruf bergaya profesional.

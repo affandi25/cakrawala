@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Scanner QR/Barcode — Efek Suara Beep Sukses & Error Menggunakan Web Audio API
+// [NOTE: CARI] #petugas #scanner #suara #beep #audio
 /**
  * CAKRAWALA Digital Library - Modul Suara Pemindai Barcode / QR (Web Audio API)
  * File: public/petugas/modules/scanner/soundFeedback.js
@@ -9,6 +11,7 @@
 
 let sharedAudioContext = null;
 
+// [NOTE: FUNGSI] getAudioContext — Membuat atau mengambil instance Web Audio API untuk membunyikan suara beep scanner
 function getAudioContext() {
   if (!sharedAudioContext) {
     const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
@@ -22,6 +25,7 @@ function getAudioContext() {
   return sharedAudioContext;
 }
 
+// [NOTE: FUNGSI] playScanBeep — Memainkan nada bip sukses (ding!) saat barcode/QR berhasil terdeteksi
 /**
  * Memainkan nada bip sukses (ding!) saat barcode/QR berhasil terdeteksi
  */
@@ -52,6 +56,7 @@ export function playScanBeep() {
   }
 }
 
+// [NOTE: FUNGSI] playErrorBeep — Memainkan nada bip peringatan/gagal pendek
 /**
  * Memainkan nada bip peringatan/gagal pendek
  */

@@ -1,3 +1,5 @@
+// [NOTE: FILE] ADMIN | Pengambilan Data Master dari Supabase (Siswa, Guru, Petugas, Akun User) & Generator ID
+// [NOTE: CARI] #admin #core #supabase #data #fetch #id-user
 /**
  * CAKRAWALA Digital Library - Data Synchronization Admin Module
  * File: public/admin/modules/core/data.js
@@ -10,6 +12,7 @@ import { loadKpiStats } from '../0-overview/kpiMetrics.js';
 
 export { loadKpiStats };
 
+// [NOTE: FUNGSI] generateUserId — Generate ID User unik yang muat dalam VARCHAR(10)
 /**
  * Generate ID User unik yang muat dalam VARCHAR(10)
  */
@@ -19,6 +22,7 @@ export function generateUserId() {
   return ('U' + timestampStr + randomHex).slice(0, 10);
 }
 
+// [NOTE: FUNGSI] enrichWithUserData — Helper untuk memastikan relasi data_user terhubung dengan aman
 /**
  * Helper untuk memastikan relasi data_user terhubung dengan aman
  */
@@ -54,6 +58,7 @@ export async function enrichWithUserData(rows, fkColumn = 'id_user') {
   return rows;
 }
 
+// [NOTE: FUNGSI] fetchSiswa — Mengambil data siswa dari Supabase
 /**
  * Mengambil data siswa dari Supabase
  */
@@ -67,6 +72,7 @@ export async function fetchSiswa() {
   return await enrichWithUserData(data, 'id_user');
 }
 
+// [NOTE: FUNGSI] fetchGuru — Mengambil data guru dari Supabase
 /**
  * Mengambil data guru dari Supabase
  */
@@ -80,6 +86,7 @@ export async function fetchGuru() {
   return await enrichWithUserData(data, 'id_user');
 }
 
+// [NOTE: FUNGSI] fetchPetugas — Mengambil data petugas dari Supabase
 /**
  * Mengambil data petugas dari Supabase
  */
@@ -93,6 +100,7 @@ export async function fetchPetugas() {
   return await enrichWithUserData(data, 'id_user');
 }
 
+// [NOTE: FUNGSI] loadData — Muat seluruh data untuk tab aktif dan perbarui badge hitungan
 /**
  * Muat seluruh data untuk tab aktif dan perbarui badge hitungan
  */
@@ -131,6 +139,7 @@ export async function loadData(tab = state.activeTab, isSilent = false) {
   }
 }
 
+// [NOTE: FUNGSI] refreshAllBadges — Refresh semua hitungan badge entitas di background
 /**
  * Refresh semua hitungan badge entitas di background
  */

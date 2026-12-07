@@ -1,3 +1,5 @@
+// [NOTE: FILE] PETUGAS | Meja 2 Sirkulasi — Antrean Booking Pra-Pinjam Online, Tandai Siap di Meja, Serah Terima & Tolak
+// [NOTE: CARI] #petugas #sirkulasi #prapinjam #booking #verifikasi #serah-terima
 /**
  * CAKRAWALA Digital Library - Modul Meja Sirkulasi: Antrean Pra-Pinjam & Verifikasi Tiket
  * File: public/petugas/modules/2-sirkulasi/prapinjam.js
@@ -26,6 +28,7 @@ let filterPersiapanPrapinjam = 'semua'; // 'semua' | 'belum' | 'siap'
 let currentVerifyingLoan = null;
 let isCurrentLoanVerified = false;
 
+// [NOTE: FUNGSI] getFilterPersiapanPrapinjam — Filter kesiapan buku yang sedang aktif
 /**
  * Filter kesiapan buku yang sedang aktif
  */
@@ -33,10 +36,12 @@ export function getFilterPersiapanPrapinjam() {
   return filterPersiapanPrapinjam;
 }
 
+// [NOTE: FUNGSI] setFilterPersiapanPrapinjam — Mengubah status filter kesiapan antrean pra-pinjam (semua/rak/siap meja)
 export function setFilterPersiapanPrapinjam(val) {
   filterPersiapanPrapinjam = val;
 }
 
+// [NOTE: FUNGSI] setupPrapinjamFilters — Setup event listeners filter antrean prapinjam (pencarian & pills)
 /**
  * Setup event listeners filter antrean prapinjam (pencarian & pills)
  */
@@ -74,6 +79,7 @@ export function setupPrapinjamFilters() {
   if (btnFilterSiap) btnFilterSiap.addEventListener('click', () => { filterPersiapanPrapinjam = 'siap'; updateFilterPillsPrapinjam(); renderPrapinjamOnlyTable(); });
 }
 
+// [NOTE: FUNGSI] renderPrapinjamOnlyTable — Merender antrean pra-pinjam online (status 'Menunggu')
 /**
  * Merender antrean pra-pinjam online (status 'Menunggu')
  */
@@ -270,6 +276,7 @@ export function renderPrapinjamOnlyTable() {
   });
 }
 
+// [NOTE: FUNGSI] togglePersiapanBuku — Mengubah status kesiapan pengambilan buku fisik ('Belum Diambil' <-> 'Siap Diambil')
 /**
  * Mengubah status kesiapan pengambilan buku fisik ('Belum Diambil' <-> 'Siap Diambil')
  */
@@ -299,6 +306,7 @@ export async function togglePersiapanBuku(idPeminjaman, targetStatus) {
   }
 }
 
+// [NOTE: FUNGSI] setupPrapinjamVerifyModal — Setup modal verifikasi tiket barcode prapinjam
 /**
  * Setup modal verifikasi tiket barcode prapinjam
  */
@@ -382,6 +390,7 @@ export function setupPrapinjamVerifyModal() {
   }
 }
 
+// [NOTE: FUNGSI] setLoanVerificationState — Mengatur tampilan modal sesuai status verifikasi barcode
 /**
  * Mengatur tampilan modal sesuai status verifikasi barcode
  */
@@ -422,6 +431,7 @@ function setLoanVerificationState(isVerified) {
   }
 }
 
+// [NOTE: FUNGSI] openPrapinjamVerifyModal — Membuka modal verifikasi serah-terima buku pra-pinjam
 /**
  * Membuka modal verifikasi serah-terima buku pra-pinjam
  */
@@ -502,6 +512,7 @@ export function openPrapinjamVerifyModal(loan, isBarcodeVerified = false) {
   showModal(modal, content);
 }
 
+// [NOTE: FUNGSI] handleApprovePrapinjam — Menyetujui prapinjam dan menyerahkan buku kepada peminjam
 /**
  * Menyetujui prapinjam dan menyerahkan buku kepada peminjam
  */
@@ -532,6 +543,7 @@ export async function handleApprovePrapinjam(idPeminjaman) {
   }
 }
 
+// [NOTE: FUNGSI] handleRejectPrapinjam — Membatalkan antrean prapinjam (jika siswa tidak datang / expired)
 /**
  * Membatalkan antrean prapinjam (jika siswa tidak datang / expired)
  */
