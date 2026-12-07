@@ -1,5 +1,5 @@
 // [NOTE: FILE] GLOBAL | Logika Halaman Utama Publik (Katalog Rak, Detail Buku, Pengumuman, Pencarian, Pra-Pinjam)
-// [NOTE: CARI] #publik #landing #katalog #pengumuman #pencarian #prapinjam #modal
+// [NOTE: CARI] #publik #landing #katalog #pengumuman #pencarian #prapinjam #modal #supabase
 import { db } from './supabaseClient.js';
 import { getCurrentUser } from './auth.js';
 
@@ -124,6 +124,7 @@ async function loadPengumuman() {
   if (!container) return;
 
   try {
+    // [NOTE: SUPABASE] TABEL `data_pengumuman` — Baca data dari tabel 'data_pengumuman'
     const { data, error } = await db
       .from('data_pengumuman')
       .select('*')
@@ -277,12 +278,14 @@ function filterByCategory(namaKategori) {
 // [NOTE: FUNGSI] loadKatalog — Menjalankan proses loadKatalog
 async function loadKatalog() {
   try {
+    // [NOTE: SUPABASE] TABEL `data_kategori` — Baca data dari tabel 'data_kategori'
     const { data: categories } = await db
       .from('data_kategori')
       .select('*')
       .order('id_kategori', { ascending: true });
     rawCategories = categories || [];
 
+    // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
     const { data: books, error } = await db
       .from('data_buku')
       .select('*, data_kategori(nama_kategori)')

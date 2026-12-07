@@ -1,5 +1,5 @@
 // [NOTE: FILE] PETUGAS | Meja 4 Inventaris Buku — Modal Tambah & Edit Data Buku (Upload Sampul, Auto ID Buku, Simpan Supabase)
-// [NOTE: CARI] #petugas #buku #modal #tambah #edit #sampul #crud
+// [NOTE: CARI] #petugas #buku #modal #tambah #edit #sampul #crud #supabase
 /**
  * CAKRAWALA Digital Library - Modul Formulir Tambah & Edit Buku
  * File: public/petugas/modules/4-buku/modalFormBuku.js
@@ -191,6 +191,7 @@ export async function generateSequentialBookId() {
 
     // 1. Ambil data id_buku dari tabel data_buku via Supabase
     if (db) {
+      // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
       const { data, error } = await db
         .from('data_buku')
         .select('id_buku')
@@ -427,6 +428,7 @@ async function handleBookFormSubmit() {
       const fileExt = state.selectedCoverFile.name.split('.').pop();
       const fileName = `${formMode === 'add' ? autoId : editId}-${Date.now()}.${fileExt}`;
 
+      // [NOTE: SUPABASE] STORAGE `buku` — Unggah file ke bucket penyimpanan 'buku'
       const { data: uploadData, error: uploadErr } = await db.storage
         .from('buku')
         .upload(fileName, state.selectedCoverFile, {
@@ -437,6 +439,7 @@ async function handleBookFormSubmit() {
       if (uploadErr) {
         console.warn('Gagal upload ke Storage, menggunakan fallback jika ada:', uploadErr);
       } else {
+        // [NOTE: SUPABASE] STORAGE `buku` — Ambil URL publik file dari bucket penyimpanan 'buku'
         const { data: publicUrlData } = db.storage.from('buku').getPublicUrl(fileName);
         if (publicUrlData && publicUrlData.publicUrl) {
           finalCoverUrl = publicUrlData.publicUrl;
@@ -447,6 +450,7 @@ async function handleBookFormSubmit() {
     const statusBuku = stok > 0 ? 'Tersedia' : 'Dipinjam';
 
     if (formMode === 'add') {
+      // [NOTE: SUPABASE] TABEL `data_buku` — Simpan data baru ke tabel 'data_buku'
       const { error: insertErr } = await db
         .from('data_buku')
         .insert({
@@ -489,6 +493,7 @@ async function handleBookFormSubmit() {
         }
       }
 
+      // [NOTE: SUPABASE] TABEL `data_buku` — Perbarui data di tabel 'data_buku'
       const { error: updateErr } = await db
         .from('data_buku')
         .update(updatePayload)

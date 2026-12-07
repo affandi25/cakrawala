@@ -73,12 +73,19 @@ export async function syncAllTables() {
       { data: returnData, error: returnErr },
       { data: pengumumanData, error: pengumumanErr }
     ] = await Promise.all([
+      // [NOTE: SUPABASE] TABEL `data_kategori` — Baca data dari tabel 'data_kategori'
       db.from('data_kategori').select('*').order('id_kategori', { ascending: true }),
+      // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
       db.from('data_buku').select('*').order('id_buku', { ascending: true }),
+      // [NOTE: SUPABASE] TABEL `data_siswa` — Baca data dari tabel 'data_siswa'
       db.from('data_siswa').select('*').order('nama_siswa', { ascending: true }),
+      // [NOTE: SUPABASE] TABEL `data_guru` — Baca data dari tabel 'data_guru'
       db.from('data_guru').select('*').order('nama_guru', { ascending: true }),
+      // [NOTE: SUPABASE] TABEL `data_peminjaman` — Baca data dari tabel 'data_peminjaman'
       db.from('data_peminjaman').select('*').order('tanggal_pinjam', { ascending: false }),
+      // [NOTE: SUPABASE] TABEL `data_pengembalian` — Baca data dari tabel 'data_pengembalian'
       db.from('data_pengembalian').select('*').order('tanggal_kembali', { ascending: false }),
+      // [NOTE: SUPABASE] TABEL `data_pengumuman` — Baca data dari tabel 'data_pengumuman'
       db.from('data_pengumuman').select('*').order('id_pengumuman', { ascending: false })
     ]);
 

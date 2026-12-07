@@ -1,5 +1,5 @@
 // [NOTE: FILE] SISWA-GURU | Tab Katalog — Pencarian Real-Time, Filter Kategori & Stok, dan Render Kartu Koleksi Buku
-// [NOTE: CARI] #siswa-guru #katalog #buku #pencarian #filter #grid
+// [NOTE: CARI] #siswa-guru #katalog #buku #pencarian #filter #grid #supabase
 /**
  * CAKRAWALA Digital Library - Modul Katalog Buku & Pencarian
  * File: public/siswa-guru/modules/1-katalog/katalogBuku.js
@@ -36,6 +36,7 @@ export async function fetchKatalogBuku() {
 
   try {
     // 1. Ambil data kategori
+    // [NOTE: SUPABASE] TABEL `data_kategori` — Baca data dari tabel 'data_kategori'
     const { data: katData, error: errKat } = await db
       .from('data_kategori')
       .select('*')
@@ -45,6 +46,7 @@ export async function fetchKatalogBuku() {
     }
 
     // 2. Ambil data buku
+    // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
     const { data: bukuData, error: errBuku } = await db
       .from('data_buku')
       .select('*')

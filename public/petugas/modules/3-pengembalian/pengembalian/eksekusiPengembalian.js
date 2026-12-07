@@ -95,6 +95,7 @@ export async function handleSubmitPengembalian() {
     const newIdPengembalian = generateRandomId('KB', 6);
 
     // 1-3. Simpan Transaksi Pengembalian, Selesaikan Pinjaman, & Pulihkan Stok Buku secara Atomik (Database RPC)
+    // [NOTE: SUPABASE] RPC `selesaikan_pengembalian()` — Panggil fungsi server PostgreSQL
     const { data: resReturn, error: errReturn } = await db.rpc('selesaikan_pengembalian', {
       p_id_pengembalian: newIdPengembalian,
       p_id_peminjaman: loan.id_peminjaman,

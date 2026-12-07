@@ -1,5 +1,5 @@
 // [NOTE: FILE] ADMIN | Modal Konfirmasi & Eksekusi Hapus Akun Siswa/Guru/Petugas di Supabase
-// [NOTE: CARI] #admin #modal #hapus #delete #konfirmasi
+// [NOTE: CARI] #admin #modal #hapus #delete #konfirmasi #supabase
 /**
  * CAKRAWALA Digital Library - Modul Modal Konfirmasi Hapus & Logout
  * File: public/admin/modules/modals/modalKonfirmasi.js
@@ -62,6 +62,7 @@ export async function openDeleteModal(idUser, name, entity) {
       const s = (state.cache?.siswa || []).find(x => x.id_user === idUser);
       ident = s?.nisn_siswa;
       if (!ident && db) {
+        // [NOTE: SUPABASE] TABEL `data_siswa` — Baca data dari tabel 'data_siswa'
         const { data } = await db.from('data_siswa').select('nisn_siswa').eq('id_user', idUser).maybeSingle();
         ident = data?.nisn_siswa;
       }
@@ -69,12 +70,14 @@ export async function openDeleteModal(idUser, name, entity) {
       const g = (state.cache?.guru || []).find(x => x.id_user === idUser);
       ident = g?.nip_guru;
       if (!ident && db) {
+        // [NOTE: SUPABASE] TABEL `data_guru` — Baca data dari tabel 'data_guru'
         const { data } = await db.from('data_guru').select('nip_guru').eq('id_user', idUser).maybeSingle();
         ident = data?.nip_guru;
       }
     }
 
     if (ident && db) {
+      // [NOTE: SUPABASE] TABEL `data_peminjaman` — Baca data dari tabel 'data_peminjaman'
       const { data: loans } = await db
         .from('data_peminjaman')
         .select('id_peminjaman, status')
@@ -145,6 +148,7 @@ export async function handleConfirmDelete() {
   if (textBtn) textBtn.textContent = 'Menghapus...';
 
   try {
+    // [NOTE: SUPABASE] TABEL `data_user` — Hapus data di tabel 'data_user'
     const { error } = await db
       .from('data_user')
       .delete()

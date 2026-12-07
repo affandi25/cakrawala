@@ -1,5 +1,5 @@
 // [NOTE: FILE] PETUGAS | Meja 3 Pengembalian — Kasir Tunggakan Denda (Pelunasan, Batal Lunas, Kirim Pengingat WhatsApp)
-// [NOTE: CARI] #petugas #denda #kasir #tunggakan #lunas #whatsapp
+// [NOTE: CARI] #petugas #denda #kasir #tunggakan #lunas #whatsapp #supabase
 /**
  * CAKRAWALA Digital Library - Modul Kasir Tunggakan Denda
  * Path: public/petugas/modules/3-pengembalian/denda/kasirTunggakan.js
@@ -399,6 +399,7 @@ export async function executePelunasanDenda(item) {
   try {
     showToast('Memproses pelunasan denda...', 'info');
 
+    // [NOTE: SUPABASE] TABEL `data_pengembalian` — Perbarui data di tabel 'data_pengembalian'
     const { error } = await db
       .from('data_pengembalian')
       .update({ status_denda: 'Lunas' })
@@ -434,6 +435,7 @@ export async function handleBatalkanLunasDenda(idPengembalian) {
   try {
     showToast('Mengembalikan status denda...', 'info');
 
+    // [NOTE: SUPABASE] TABEL `data_pengembalian` — Perbarui data di tabel 'data_pengembalian'
     const { error } = await db
       .from('data_pengembalian')
       .update({ status_denda: 'Belum Lunas' })

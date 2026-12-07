@@ -1,5 +1,5 @@
 // [NOTE: FILE] PETUGAS | Meja 2 Sirkulasi — Antrean Booking Pra-Pinjam Online, Tandai Siap di Meja, Serah Terima & Tolak
-// [NOTE: CARI] #petugas #sirkulasi #prapinjam #booking #verifikasi #serah-terima
+// [NOTE: CARI] #petugas #sirkulasi #prapinjam #booking #verifikasi #serah-terima #supabase
 /**
  * CAKRAWALA Digital Library - Modul Meja Sirkulasi: Antrean Pra-Pinjam & Verifikasi Tiket
  * File: public/petugas/modules/2-sirkulasi/prapinjam.js
@@ -282,6 +282,7 @@ export function renderPrapinjamOnlyTable() {
  */
 export async function togglePersiapanBuku(idPeminjaman, targetStatus) {
   try {
+    // [NOTE: SUPABASE] TABEL `data_peminjaman` — Perbarui data di tabel 'data_peminjaman'
     const { error } = await db
       .from('data_peminjaman')
       .update({ status_persiapan: targetStatus })
@@ -547,6 +548,7 @@ export async function handleApprovePrapinjam(idPeminjaman) {
     showToast('Memproses penyerahan buku...', 'info');
 
     // Eksekusi penyerahan buku secara atomik di database
+    // [NOTE: SUPABASE] RPC `serahkan_buku_prapinjam()` — Panggil fungsi server PostgreSQL
     const { data, error: errLoan } = await db.rpc('serahkan_buku_prapinjam', {
       p_id_peminjaman: idPeminjaman,
       p_durasi_hari: 7
@@ -578,6 +580,7 @@ export async function handleRejectPrapinjam(idPeminjaman) {
     showToast('Membatalkan pemesanan pra-pinjam...', 'info');
 
     // Batalkan booking dan pulihkan stok secara atomik di database
+    // [NOTE: SUPABASE] RPC `batalkan_booking()` — Panggil fungsi server PostgreSQL
     const { error } = await db.rpc('batalkan_booking', {
       p_id_peminjaman: idPeminjaman
     });

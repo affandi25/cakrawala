@@ -1,5 +1,5 @@
 // [NOTE: FILE] PETUGAS | Meja 5 Pengumuman — Modal Tambah & Edit Pengumuman (Upload Poster, Simpan Supabase)
-// [NOTE: CARI] #petugas #pengumuman #modal #tambah #edit #poster #crud
+// [NOTE: CARI] #petugas #pengumuman #modal #tambah #edit #poster #crud #supabase
 /**
  * CAKRAWALA Digital Library - Modul Formulir Tambah & Edit Pengumuman
  * File: public/petugas/modules/5-pengumuman/modalFormPengumuman.js
@@ -325,6 +325,7 @@ async function handlePengumumanFormSubmit() {
       const fileExt = state.selectedPosterFile.name.split('.').pop();
       const fileName = `poster-${Date.now()}.${fileExt}`;
 
+      // [NOTE: SUPABASE] STORAGE `pengumuman` — Unggah file ke bucket penyimpanan 'pengumuman'
       const { data: uploadData, error: uploadErr } = await db.storage
         .from('pengumuman')
         .upload(fileName, state.selectedPosterFile, {
@@ -335,6 +336,7 @@ async function handlePengumumanFormSubmit() {
       if (uploadErr) {
         console.warn('Gagal upload ke Storage, gunakan URL fallback:', uploadErr);
       } else {
+        // [NOTE: SUPABASE] STORAGE `pengumuman` — Ambil URL publik file dari bucket penyimpanan 'pengumuman'
         const { data: publicUrlData } = db.storage.from('pengumuman').getPublicUrl(fileName);
         if (publicUrlData && publicUrlData.publicUrl) {
           finalPosterUrl = publicUrlData.publicUrl;
@@ -362,6 +364,7 @@ async function handlePengumumanFormSubmit() {
 
     if (!id) {
       // TAMBAH BARU
+      // [NOTE: SUPABASE] TABEL `data_pengumuman` — Simpan data baru ke tabel 'data_pengumuman'
       const { error: insertErr } = await db
         .from('data_pengumuman')
         .insert(payload);
@@ -370,6 +373,7 @@ async function handlePengumumanFormSubmit() {
       showToast(`Pengumuman "${judul}" berhasil diterbitkan!`, 'success');
     } else {
       // EDIT DATA
+      // [NOTE: SUPABASE] TABEL `data_pengumuman` — Perbarui data di tabel 'data_pengumuman'
       const { error: updateErr } = await db
         .from('data_pengumuman')
         .update(payload)

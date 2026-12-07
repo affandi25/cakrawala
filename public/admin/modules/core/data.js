@@ -36,6 +36,7 @@ export async function enrichWithUserData(rows, fkColumn = 'id_user') {
     const userIds = rows.map(r => r[fkColumn]).filter(Boolean);
     if (userIds.length === 0) return rows;
 
+    // [NOTE: SUPABASE] TABEL `data_user` — Baca data dari tabel 'data_user'
     const { data: users, error } = await db
       .from('data_user')
       .select('id_user, username, role')
@@ -63,6 +64,7 @@ export async function enrichWithUserData(rows, fkColumn = 'id_user') {
  * Mengambil data siswa dari Supabase
  */
 export async function fetchSiswa() {
+  // [NOTE: SUPABASE] TABEL `data_siswa` — Baca data dari tabel 'data_siswa'
   const { data, error } = await db
     .from('data_siswa')
     .select('nisn_siswa, nama_siswa, kelas, email_siswa, kontak_siswa, foto_profil, id_user, data_user(id_user, username, role)')
@@ -77,6 +79,7 @@ export async function fetchSiswa() {
  * Mengambil data guru dari Supabase
  */
 export async function fetchGuru() {
+  // [NOTE: SUPABASE] TABEL `data_guru` — Baca data dari tabel 'data_guru'
   const { data, error } = await db
     .from('data_guru')
     .select('nip_guru, nama_guru, mata_pelajaran, email_guru, kontak_guru, foto_profil, id_user, data_user(id_user, username, role)')
@@ -91,6 +94,7 @@ export async function fetchGuru() {
  * Mengambil data petugas dari Supabase
  */
 export async function fetchPetugas() {
+  // [NOTE: SUPABASE] TABEL `data_petugas` — Baca data dari tabel 'data_petugas'
   const { data, error } = await db
     .from('data_petugas')
     .select('id_petugas, nama_petugas, email_petugas, kontak_petugas, id_user, data_user(id_user, username, role)')

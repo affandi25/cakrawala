@@ -1,5 +1,5 @@
 // [NOTE: FILE] SISWA-GURU | Proses Booking Pra-Pinjam Online, Tiket QR Pengambilan, Unduh PNG Tiket, & Pembatalan Booking
-// [NOTE: CARI] #siswa-guru #prapinjam #tiket #qr #booking #batal
+// [NOTE: CARI] #siswa-guru #prapinjam #tiket #qr #booking #batal #supabase
 /**
  * CAKRAWALA Digital Library - Modul Tiket Pra-Pinjam & Reservasi Online
  * File: public/siswa-guru/modules/2-prapinjam/tiketPraPinjam.js
@@ -93,6 +93,7 @@ export async function openBookingModal(bookId) {
   // Fallback cepat: Jika buku belum tersedia di cache, ambil langsung dari tabel Supabase
   if (!book && db) {
     try {
+      // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
       const { data } = await db
         .from('data_buku')
         .select('*')
@@ -342,6 +343,7 @@ export async function submitPraPinjam(bookOrId, customTglPinjam) {
   // 4. Validasi Kuota Langsung ke Database Supabase untuk Keamanan Integritas Data
   if (db && state.memberId) {
     try {
+      // [NOTE: SUPABASE] TABEL `data_peminjaman` — Baca data dari tabel 'data_peminjaman'
       const { data: userActiveLoans, error: errQuota } = await db
         .from('data_peminjaman')
         .select('id_peminjaman, id_buku, status')
@@ -384,6 +386,7 @@ export async function submitPraPinjam(bookOrId, customTglPinjam) {
     // 1-2. Simpan tiket 'Menunggu' & potong stok secara atomik di database
     // (sesi, kuota maksimal, duplikasi, dan stok divalidasi oleh fungsi database)
     if (db) {
+      // [NOTE: SUPABASE] RPC `ajukan_booking()` — Panggil fungsi server PostgreSQL
       const { error: errLoan } = await db.rpc('ajukan_booking', {
         p_id_peminjaman: newIdPeminjaman,
         p_id_buku: book.id_buku,
@@ -729,6 +732,7 @@ export function setupPrapinjamModule() {
 
         // Batalkan tiket 'Menunggu' dan pulihkan stok secara atomik di database
         if (db) {
+          // [NOTE: SUPABASE] RPC `batalkan_booking()` — Panggil fungsi server PostgreSQL
           const { error } = await db.rpc('batalkan_booking', { p_id_peminjaman: loanId });
           if (error) throw error;
         }

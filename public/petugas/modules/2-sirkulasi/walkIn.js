@@ -1,5 +1,5 @@
 // [NOTE: FILE] PETUGAS | Meja 2 Sirkulasi — Peminjaman Langsung di Meja (Keranjang Multi-Buku, Cek Kuota & Denda, Scan QR)
-// [NOTE: CARI] #petugas #sirkulasi #walkin #keranjang #kuota #peminjaman
+// [NOTE: CARI] #petugas #sirkulasi #walkin #keranjang #kuota #peminjaman #supabase
 /**
  * CAKRAWALA Digital Library - Modul Meja Sirkulasi: Peminjaman Langsung (Walk-In Desk)
  * File: public/petugas/modules/2-sirkulasi/walkIn.js
@@ -84,6 +84,7 @@ export async function addBookToCart(bookOrId) {
     // 2. Jika tidak ada di cache lokal, query langsung ke Supabase dengan parameter terikat (.eq)
     if (!book && db) {
       try {
+        // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
         let { data, error } = await db
           .from('data_buku')
           .select('*')
@@ -91,6 +92,7 @@ export async function addBookToCart(bookOrId) {
           .limit(1);
 
         if (!error && (!data || data.length === 0)) {
+          // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
           ({ data, error } = await db
             .from('data_buku')
             .select('*')
@@ -497,6 +499,7 @@ export function setupWalkInForm(onSwitchSubtab, onOpenVerifyModal) {
           const newIdPeminjaman = generateRandomId('PJ', 6);
           issuedIds.push(newIdPeminjaman);
 
+          // [NOTE: SUPABASE] RPC `terbitkan_pinjaman_walkin()` — Panggil fungsi server PostgreSQL
           const { error: errLoan } = await db.rpc('terbitkan_pinjaman_walkin', {
             p_id_peminjaman: newIdPeminjaman,
             p_nisn_siswa: memberId,
@@ -610,6 +613,7 @@ export function setupWalkInModal() {
 
         const newIdPeminjaman = generateRandomId('PJ', 6);
 
+        // [NOTE: SUPABASE] RPC `terbitkan_pinjaman_walkin()` — Panggil fungsi server PostgreSQL
         const { error: errLoan } = await db.rpc('terbitkan_pinjaman_walkin', {
           p_id_peminjaman: newIdPeminjaman,
           p_nisn_siswa: nisn,

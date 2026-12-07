@@ -1,5 +1,5 @@
 // [NOTE: FILE] ADMIN | Hitung & Tampilkan Statistik KPI (Total Siswa, Guru, Petugas, Buku)
-// [NOTE: CARI] #admin #overview #kpi #statistik #dashboard
+// [NOTE: CARI] #admin #overview #kpi #statistik #dashboard #supabase
 /**
  * CAKRAWALA Digital Library - Modul KPI Metrics & Status Sistem
  * File: public/admin/modules/0-overview/kpiMetrics.js
@@ -28,8 +28,11 @@ export async function loadKpiStats() {
   console.log('[Admin KPI] Memulai kalkulasi metrik pengguna dari Supabase...');
   try {
     const [siswaRes, guruRes, petugasRes] = await Promise.all([
+      // [NOTE: SUPABASE] TABEL `data_siswa` — Baca data dari tabel 'data_siswa'
       db.from('data_siswa').select('nisn_siswa', { count: 'exact', head: true }),
+      // [NOTE: SUPABASE] TABEL `data_guru` — Baca data dari tabel 'data_guru'
       db.from('data_guru').select('nip_guru', { count: 'exact', head: true }),
+      // [NOTE: SUPABASE] TABEL `data_petugas` — Baca data dari tabel 'data_petugas'
       db.from('data_petugas').select('id_petugas', { count: 'exact', head: true })
     ]);
 

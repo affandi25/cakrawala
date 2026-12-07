@@ -42,7 +42,9 @@ export async function fetchAllMemberData() {
       { data: katData, error: errKat },
       { data: bukuData, error: errBuku }
     ] = await Promise.all([
+      // [NOTE: SUPABASE] TABEL `data_kategori` — Baca data dari tabel 'data_kategori'
       db.from('data_kategori').select('*').order('id_kategori', { ascending: true }),
+      // [NOTE: SUPABASE] TABEL `data_buku` — Baca data dari tabel 'data_buku'
       db.from('data_buku').select('*').order('id_buku', { ascending: true })
     ]);
 
@@ -53,6 +55,7 @@ export async function fetchAllMemberData() {
 
     // 3. Unduh Riwayat Peminjaman Pribadi Siswa/Guru (berdasarkan NISN/NIP)
     if (state.memberId) {
+      // [NOTE: SUPABASE] TABEL `data_peminjaman` — Baca data dari tabel 'data_peminjaman'
       const { data: pinjamData, error: errPinjam } = await db
         .from('data_peminjaman')
         .select('*')
@@ -64,6 +67,7 @@ export async function fetchAllMemberData() {
       // 4. Unduh Riwayat Pengembalian & Denda untuk transaksi milik user ini
       const loanIds = (state.cache.peminjaman || []).map(p => p.id_peminjaman);
       if (loanIds.length > 0) {
+        // [NOTE: SUPABASE] TABEL `data_pengembalian` — Baca data dari tabel 'data_pengembalian'
         const { data: returnData, error: errReturn } = await db
           .from('data_pengembalian')
           .select('*')
@@ -133,8 +137,10 @@ export async function cleanupExpiredFinishedLoans() {
   if (expiredLoanIds.length > 0 && db) {
     try {
       if (expiredReturnIds.length > 0) {
+        // [NOTE: SUPABASE] TABEL `data_pengembalian` — Hapus data di tabel 'data_pengembalian'
         await db.from('data_pengembalian').delete().in('id_pengembalian', expiredReturnIds);
       }
+      // [NOTE: SUPABASE] TABEL `data_peminjaman` — Hapus data di tabel 'data_peminjaman'
       await db.from('data_peminjaman').delete().in('id_peminjaman', expiredLoanIds);
     } catch (err) {
       console.warn('[data] Gagal membersihkan riwayat kadaluarsa di Supabase:', err);

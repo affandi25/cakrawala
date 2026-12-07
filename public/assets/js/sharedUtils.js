@@ -1,5 +1,5 @@
 // [NOTE: FILE] GLOBAL | Kumpulan Fungsi Bantu Bersama (Rupiah, Tanggal, Sanitasi HTML, Modal, Toast, Tarif Denda, Validasi HP/NISN)
-// [NOTE: CARI] #utils #helper #rupiah #tanggal #toast #modal #denda #validasi #sanitasi
+// [NOTE: CARI] #utils #helper #rupiah #tanggal #toast #modal #denda #validasi #sanitasi #supabase
 /**
  * CAKRAWALA Digital Library - Centralized Shared Utilities
  * File: public/assets/js/sharedUtils.js
@@ -247,6 +247,7 @@ export function getTarifDendaHarian() {
 export async function fetchTarifDendaFromDB() {
   try {
     if (!db || !db.from) return getTarifDendaHarian();
+    // [NOTE: SUPABASE] TABEL `data_pengaturan` — Baca data dari tabel 'data_pengaturan'
     const { data, error } = await db
       .from('data_pengaturan')
       .select('nilai')
@@ -285,6 +286,7 @@ export async function setTarifDendaHarian(amount) {
 
   try {
     if (db && db.from) {
+      // [NOTE: SUPABASE] TABEL `data_pengaturan` — Simpan/perbarui data di tabel 'data_pengaturan'
       const { error } = await db
         .from('data_pengaturan')
         .upsert({
@@ -381,6 +383,7 @@ export async function deleteStorageFileByUrl(url, bucketName) {
     const filePath = decodeURIComponent(rawPath);
     if (!filePath) return false;
 
+    // [NOTE: SUPABASE] STORAGE (dinamis) — Hapus file dari bucket penyimpanan Supabase
     const { error } = await db.storage.from(bucketName).remove([filePath]);
     if (error) {
       console.warn(`[sharedUtils] Gagal menghapus berkas ${filePath} dari bucket ${bucketName}:`, error);

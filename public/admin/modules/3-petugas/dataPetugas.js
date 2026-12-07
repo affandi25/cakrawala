@@ -1,5 +1,5 @@
 // [NOTE: FILE] ADMIN | Kelola Tabel Data Petugas Perpustakaan (Ambil Data, Cari, Render Baris)
-// [NOTE: CARI] #admin #petugas #tabel #pencarian #crud
+// [NOTE: CARI] #admin #petugas #tabel #pencarian #crud #supabase
 /**
  * CAKRAWALA Digital Library - Modul Data Petugas (Fetch, Filter, & Table Renderer)
  * File: public/admin/modules/3-petugas/dataPetugas.js
@@ -27,6 +27,7 @@ let searchListenerAttached = false;
  */
 export async function fetchPetugas() {
   console.log('[DataPetugas] Mengambil data petugas dari database Supabase...');
+  // [NOTE: SUPABASE] TABEL `data_petugas` — Baca data dari tabel 'data_petugas'
   const { data, error } = await db
     .from('data_petugas')
     .select('id_petugas, nama_petugas, email_petugas, kontak_petugas, id_user, data_user(id_user, username, role)')

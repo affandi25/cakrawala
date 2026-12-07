@@ -1,5 +1,5 @@
 // [NOTE: FILE] ADMIN | Kelola Tabel Data Guru (Ambil Data, Cari, Filter Mapel, Render Baris)
-// [NOTE: CARI] #admin #guru #tabel #pencarian #filter #crud
+// [NOTE: CARI] #admin #guru #tabel #pencarian #filter #crud #supabase
 /**
  * CAKRAWALA Digital Library - Modul Data Guru (Fetch, Filter, & Table Renderer)
  * File: public/admin/modules/2-guru/dataGuru.js
@@ -27,6 +27,7 @@ let searchListenerAttached = false;
  */
 export async function fetchGuru() {
   console.log('[DataGuru] Mengambil data guru dari database Supabase...');
+  // [NOTE: SUPABASE] TABEL `data_guru` — Baca data dari tabel 'data_guru'
   const { data, error } = await db
     .from('data_guru')
     .select('nip_guru, nama_guru, mata_pelajaran, email_guru, kontak_guru, foto_profil, id_user, data_user(id_user, username, role)')

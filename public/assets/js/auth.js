@@ -1,5 +1,5 @@
 // [NOTE: FILE] GLOBAL | Sistem Login, Sesi Token, Penjaga Halaman (Route Guard), Profil Header, dan Logout
-// [NOTE: CARI] #login #auth #sesi #token #guard #logout #keamanan #profil
+// [NOTE: CARI] #login #auth #sesi #token #guard #logout #keamanan #profil #supabase
 /**
  * CAKRAWALA Digital Library - Centralized Authentication & Session Management
  * File: public/assets/js/auth.js
@@ -133,6 +133,7 @@ export function goToRoleHome(role) {
 async function verifyServerSession() {
   if (!db || !db.rpc) return null;
   try {
+    // [NOTE: SUPABASE] RPC `validasi_sesi()` — Panggil fungsi server PostgreSQL
     const { data, error } = await db.rpc('validasi_sesi');
     if (error || !data || !data.length) return null;
     return data[0];
@@ -312,6 +313,7 @@ function initLoginForm() {
     try {
       // Identifier (NISN/NIP/Email/username) dan password bcrypt diverifikasi di database,
       // yang juga menerbitkan token sesi dengan masa berlaku.
+      // [NOTE: SUPABASE] RPC `login_user()` — Panggil fungsi server PostgreSQL
       const { data: result, error } = await db.rpc('login_user', {
         p_identifier: identifier,
         p_password: passwordValue
@@ -478,6 +480,7 @@ export async function initSessionAndOfficer(targetState = {}) {
     targetState.currentUser = user;
 
     if (user.id_user && db) {
+      // [NOTE: SUPABASE] TABEL `data_petugas` — Baca data dari tabel 'data_petugas'
       const { data } = await db
         .from('data_petugas')
         .select('*')

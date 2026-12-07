@@ -1,5 +1,5 @@
 // [NOTE: FILE] SISWA-GURU | Tab Profil — Kartu Anggota Digital QR, Kompres & Upload Foto, Edit Email/WA, dan Ganti Kata Sandi Mandiri
-// [NOTE: CARI] #siswa-guru #profil #kartu-anggota #foto #ganti-sandi #password #logout
+// [NOTE: CARI] #siswa-guru #profil #kartu-anggota #foto #ganti-sandi #password #logout #supabase
 /**
  * CAKRAWALA Digital Library - Modul Profil Pengguna & Logout
  * File: public/siswa-guru/modules/4-profil/profilUser.js
@@ -99,6 +99,7 @@ export async function loadUserProfile() {
   if (db && user.id_user) {
     try {
       if (role === 'guru') {
+        // [NOTE: SUPABASE] TABEL `data_guru` — Baca data dari tabel 'data_guru'
         const { data: guruData, error } = await db
           .from('data_guru')
           .select('*')
@@ -110,6 +111,7 @@ export async function loadUserProfile() {
           state.memberId = guruData.nip_guru;
         }
       } else {
+        // [NOTE: SUPABASE] TABEL `data_siswa` — Baca data dari tabel 'data_siswa'
         const { data: siswaData, error } = await db
           .from('data_siswa')
           .select('*')
@@ -567,6 +569,7 @@ function setupChangePasswordForm() {
       }
 
       // Panggil fungsi RPC ubah_password_mandiri secara atomik (identitas diambil ketat dari token sesi server)
+      // [NOTE: SUPABASE] RPC `ubah_password_mandiri()` — Panggil fungsi server PostgreSQL
       const { data: isSuccess, error: rpcErr } = await db.rpc('ubah_password_mandiri', {
         p_password_lama: currentPass,
         p_password_baru: newPass

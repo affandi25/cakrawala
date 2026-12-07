@@ -1,5 +1,5 @@
 // [NOTE: FILE] ADMIN | Modal Tambah & Edit Akun Siswa/Guru/Petugas (Validasi Form, Upload Foto, Reset Password)
-// [NOTE: CARI] #admin #modal #tambah #edit #user #validasi #password #foto
+// [NOTE: CARI] #admin #modal #tambah #edit #user #validasi #password #foto #supabase
 
 /**
  * CAKRAWALA Digital Library - Modul Form User (Tambah & Edit Pengguna)
@@ -866,6 +866,7 @@ export async function handleAddUserSubmit(event) {
         userUpdatePayload.password = password;
       }
 
+      // [NOTE: SUPABASE] TABEL `data_user` — Perbarui data di tabel 'data_user'
       const { error: userError } = await db
         .from('data_user')
         .update(userUpdatePayload)
@@ -889,6 +890,7 @@ export async function handleAddUserSubmit(event) {
         };
         if (editingRecord.foto_profil) payload.foto_profil = editingRecord.foto_profil;
 
+        // [NOTE: SUPABASE] TABEL `data_siswa` — Perbarui data di tabel 'data_siswa'
         const { error } = await db
           .from('data_siswa')
           .update(payload)
@@ -904,6 +906,7 @@ export async function handleAddUserSubmit(event) {
         };
         if (editingRecord.foto_profil) payload.foto_profil = editingRecord.foto_profil;
 
+        // [NOTE: SUPABASE] TABEL `data_guru` — Perbarui data di tabel 'data_guru'
         const { error } = await db
           .from('data_guru')
           .update(payload)
@@ -917,6 +920,7 @@ export async function handleAddUserSubmit(event) {
           kontak_petugas: kontakVal
         };
 
+        // [NOTE: SUPABASE] TABEL `data_petugas` — Perbarui data di tabel 'data_petugas'
         const { error } = await db
           .from('data_petugas')
           .update(payload)
@@ -1089,6 +1093,7 @@ export async function handleAddUserSubmit(event) {
     const roleDb = role === 'siswa' ? 'Siswa' : role === 'guru' ? 'Guru' : 'Petugas';
 
     // 1. Insert data_user dengan sandi default / custom
+    // [NOTE: SUPABASE] TABEL `data_user` — Simpan data baru ke tabel 'data_user'
     const { error: userError } = await db
       .from('data_user')
       .insert([
@@ -1121,6 +1126,7 @@ export async function handleAddUserSubmit(event) {
         id_user: idUser
       };
 
+      // [NOTE: SUPABASE] TABEL `data_siswa` — Simpan data baru ke tabel 'data_siswa'
       const { error } = await db.from('data_siswa').insert([payload]);
       profileError = error;
 
@@ -1135,6 +1141,7 @@ export async function handleAddUserSubmit(event) {
         id_user: idUser
       };
 
+      // [NOTE: SUPABASE] TABEL `data_guru` — Simpan data baru ke tabel 'data_guru'
       const { error } = await db.from('data_guru').insert([payload]);
       profileError = error;
 
@@ -1147,6 +1154,7 @@ export async function handleAddUserSubmit(event) {
         id_user: idUser
       };
 
+      // [NOTE: SUPABASE] TABEL `data_petugas` — Simpan data baru ke tabel 'data_petugas'
       const { error } = await db.from('data_petugas').insert([payload]);
       profileError = error;
     }
@@ -1154,6 +1162,7 @@ export async function handleAddUserSubmit(event) {
     // Rollback akun data_user jika insert profil gagal
     if (profileError) {
       console.warn('[ModalUser] Kompensasi rollback akun data_user...', idUser);
+      // [NOTE: SUPABASE] TABEL `data_user` — Hapus data di tabel 'data_user'
       await db.from('data_user').delete().eq('id_user', idUser);
 
       if (profileError.code === '23505' || profileError.message.includes('unique') || profileError.message.includes('primary')) {

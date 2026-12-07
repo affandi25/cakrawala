@@ -1,5 +1,5 @@
 // [NOTE: FILE] ADMIN | Import Massal Akun Siswa/Guru/Petugas dari File Excel (Unduh Template, Validasi, Pratinjau, Batch Insert)
-// [NOTE: CARI] #admin #import #excel #xlsx #validasi #batch #akun
+// [NOTE: CARI] #admin #import #excel #xlsx #validasi #batch #akun #supabase
 /**
  * CAKRAWALA Digital Library - Modul Import Massal Pengguna via Excel / CSV
  * File: public/admin/modules/import/importExcel.js
@@ -477,6 +477,7 @@ export async function executeImportBatch() {
       const idUser = generateUserId();
 
       // 2. Tahap 1: Insert ke tabel sentral 'data_user' dengan role kapital
+      // [NOTE: SUPABASE] TABEL `data_user` — Simpan data baru ke tabel 'data_user'
       const { error: userError } = await db
         .from('data_user')
         .insert([
@@ -499,6 +500,7 @@ export async function executeImportBatch() {
       let profileError = null;
 
       if (role === 'siswa') {
+        // [NOTE: SUPABASE] TABEL `data_siswa` — Simpan data baru ke tabel 'data_siswa'
         const { error } = await db.from('data_siswa').insert([
           {
             nisn_siswa: primaryKey,
@@ -512,6 +514,7 @@ export async function executeImportBatch() {
         profileError = error;
 
       } else if (role === 'guru') {
+        // [NOTE: SUPABASE] TABEL `data_guru` — Simpan data baru ke tabel 'data_guru'
         const { error } = await db.from('data_guru').insert([
           {
             nip_guru: primaryKey,
@@ -525,6 +528,7 @@ export async function executeImportBatch() {
         profileError = error;
 
       } else if (role === 'petugas') {
+        // [NOTE: SUPABASE] TABEL `data_petugas` — Simpan data baru ke tabel 'data_petugas'
         const { error } = await db.from('data_petugas').insert([
           {
             id_petugas: primaryKey,
@@ -539,6 +543,7 @@ export async function executeImportBatch() {
 
       // Kompensasi Rollback jika tahap profil gagal agar tidak meninggalkan orphan record di data_user
       if (profileError) {
+        // [NOTE: SUPABASE] TABEL `data_user` — Hapus data di tabel 'data_user'
         await db.from('data_user').delete().eq('id_user', idUser);
 
         if (profileError.code === '23505' || profileError.message.includes('unique') || profileError.message.includes('primary')) {

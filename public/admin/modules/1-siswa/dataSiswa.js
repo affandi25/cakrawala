@@ -1,5 +1,5 @@
 // [NOTE: FILE] ADMIN | Kelola Tabel Data Siswa (Ambil Data, Cari, Filter Kelas, Render Baris)
-// [NOTE: CARI] #admin #siswa #tabel #pencarian #filter #crud
+// [NOTE: CARI] #admin #siswa #tabel #pencarian #filter #crud #supabase
 /**
  * CAKRAWALA Digital Library - Modul Data Siswa (Fetch, Filter, & Table Renderer)
  * File: public/admin/modules/1-siswa/dataSiswa.js
@@ -27,6 +27,7 @@ let searchListenerAttached = false;
  */
 export async function fetchSiswa() {
   console.log('[DataSiswa] Mengambil data siswa dari database Supabase...');
+  // [NOTE: SUPABASE] TABEL `data_siswa` — Baca data dari tabel 'data_siswa'
   const { data, error } = await db
     .from('data_siswa')
     .select('nisn_siswa, nama_siswa, kelas, email_siswa, kontak_siswa, foto_profil, id_user, data_user(id_user, username, role)')

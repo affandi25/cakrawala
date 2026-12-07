@@ -1,5 +1,5 @@
 // [NOTE: FILE] PETUGAS | Meja 4 Inventaris Buku — Modal Konfirmasi & Eksekusi Hapus Buku dari Database
-// [NOTE: CARI] #petugas #buku #modal #hapus #delete
+// [NOTE: CARI] #petugas #buku #modal #hapus #delete #supabase
 /**
  * CAKRAWALA Digital Library - Modul Konfirmasi Hapus Buku
  * File: public/petugas/modules/4-buku/modalHapusBuku.js
@@ -64,6 +64,7 @@ export function setupDeleteBookModal() {
         }
 
         // 2. Hapus baris data buku dari database
+        // [NOTE: SUPABASE] TABEL `data_buku` — Hapus data di tabel 'data_buku'
         const { error } = await db
           .from('data_buku')
           .delete()

@@ -1,5 +1,5 @@
 // [NOTE: FILE] SISWA-GURU | Tab Peminjaman & Riwayat — Daftar Buku Dipinjam, Antrean Booking, Hitung Estimasi Denda, & Riwayat Kembali
-// [NOTE: CARI] #siswa-guru #riwayat #pinjaman-aktif #denda #jatuh-tempo #booking
+// [NOTE: CARI] #siswa-guru #riwayat #pinjaman-aktif #denda #jatuh-tempo #booking #supabase
 /**
  * CAKRAWALA Digital Library - Modul Riwayat & Status Peminjaman
  * File: public/siswa-guru/modules/3-riwayat/riwayatPeminjaman.js
@@ -154,6 +154,7 @@ export async function loadRiwayatData() {
 
   try {
     // 1. Ambil seluruh transaksi peminjaman milik anggota ini
+    // [NOTE: SUPABASE] TABEL `data_peminjaman` — Baca data dari tabel 'data_peminjaman'
     const { data: loansData, error: errLoans } = await db
       .from('data_peminjaman')
       .select('*')
@@ -166,6 +167,7 @@ export async function loadRiwayatData() {
     // 2. Ambil data pengembalian & catatan denda untuk transaksi anggota ini
     const loanIds = (state.cache.peminjaman || []).map(p => p.id_peminjaman);
     if (loanIds.length > 0) {
+      // [NOTE: SUPABASE] TABEL `data_pengembalian` — Baca data dari tabel 'data_pengembalian'
       const { data: returnData, error: errReturn } = await db
         .from('data_pengembalian')
         .select('*')
