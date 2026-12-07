@@ -144,9 +144,10 @@ export function openQrCodeModal(bookId) {
   if (catEl) catEl.textContent = kategori ? kategori.nama_kategori : 'Koleksi Umum';
   if (shelfEl) shelfEl.textContent = book.keterangan || 'Rak Umum';
 
+  const qrText = book.kode_qr || book.id_buku;
+
   if (qrContainer) {
     qrContainer.innerHTML = '';
-    const qrText = book.kode_qr || book.id_buku;
 
     if (typeof QRCode !== 'undefined') {
       try {
