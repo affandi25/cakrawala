@@ -18,12 +18,14 @@
 
 import * as XLSX from 'xlsx';
 import { db } from '../../../assets/js/supabaseClient.js';
-import { showToast, escapeHtml, normalizePhoneNumber } from '../../../assets/js/sharedUtils.js';
+import { showToast, escapeHtml } from '../../../assets/js/sharedUtils.js';
 import { state } from '../core/state.js';
 import { loadData, refreshAllBadges, generateUserId } from '../core/data.js';
 import { loadKpiStats } from '../0-overview/kpiMetrics.js';
+import { fetchExistingImportKeys, validateImportRows } from './validateImportRows.js';
 
 let currentParsedRows = [];
+let currentValidRows = [];
 let selectedRole = 'siswa';
 let listenersInitialized = false;
 
@@ -144,6 +146,7 @@ export function closeImportModal() {
  */
 export function resetImportState() {
   currentParsedRows = [];
+  currentValidRows = [];
 
   const fileInput = document.getElementById('inputImportFile');
   if (fileInput) fileInput.value = '';
@@ -177,9 +180,11 @@ export function resetImportState() {
 /**
  * Tampilkan pesan kesalahan validasi / format file
  */
-function showImportError(msg) {
+function showImportError(msg, title = 'Gagal Memproses Data') {
   const errorBox = document.getElementById('importErrorBox');
+  const errorTitle = document.getElementById('importErrorTitle');
   const errorText = document.getElementById('importErrorText');
+  if (errorTitle) errorTitle.textContent = title;
   if (errorText) errorText.textContent = msg;
   if (errorBox) errorBox.classList.remove('hidden');
 }
@@ -191,21 +196,21 @@ function showImportError(msg) {
 export async function handleFileSelected(file) {
   if (!file) return;
 
+  resetImportState();
   const validExtensions = ['xlsx', 'xls', 'csv'];
   const ext = file.name.split('.').pop().toLowerCase();
   if (!validExtensions.includes(ext)) {
     showToast('Format file harus berupa Excel (.xlsx, .xls) atau CSV (.csv).', 'warning');
+    showImportError('Format file harus berupa Excel (.xlsx, .xls) atau CSV (.csv).', 'Format File Salah');
     return;
   }
 
   // Batas file 5 MB
   if (file.size > 5 * 1024 * 1024) {
     showToast('Ukuran file maksimal 5 MB.', 'warning');
+    showImportError('Ukuran file melebihi batas maksimal 5 MB.', 'File Terlalu Besar');
     return;
   }
-
-  const errorBox = document.getElementById('importErrorBox');
-  if (errorBox) errorBox.classList.add('hidden');
 
   try {
     const arrayBuffer = await file.arrayBuffer();
@@ -213,7 +218,7 @@ export async function handleFileSelected(file) {
     const workbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true, cellText: true });
 
     if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
-      showImportError('File spreadsheet tidak memiliki lembar kerja (worksheet).');
+      showImportError('Gagal mengimpor data, periksa isi file');
       return;
     }
 
@@ -222,7 +227,7 @@ export async function handleFileSelected(file) {
     const rawRows = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: false, defval: '' });
 
     if (!rawRows || rawRows.length < 2) {
-      showImportError('File spreadsheet tidak memiliki baris data (hanya header atau kosong).');
+      showImportError('Gagal mengimpor data, periksa isi file');
       return;
     }
 
@@ -230,7 +235,7 @@ export async function handleFileSelected(file) {
     const dataRows = rawRows.slice(1).filter(row => row.some(cell => String(cell || '').trim() !== ''));
 
     if (dataRows.length === 0) {
-      showImportError('Tidak ditemukan baris data yang valid di dalam file.');
+      showImportError('Gagal mengimpor data, periksa isi file');
       return;
     }
 
@@ -277,7 +282,11 @@ export async function handleFileSelected(file) {
       return obj;
     });
 
-    currentParsedRows = normalizedRows;
+    // Validasi & deteksi duplikat langsung saat file dipilih (Database + antarbaris file)
+    const existingKeys = await fetchExistingImportKeys(selectedRole);
+    const validatedRows = validateImportRows(normalizedRows, selectedRole, existingKeys);
+    currentParsedRows = validatedRows;
+    currentValidRows = validatedRows.filter(r => r.valid);
 
     // Tampilkan File Info
     const fileInfoBox = document.getElementById('importFileInfoBox');
@@ -288,81 +297,127 @@ export async function handleFileSelected(file) {
     if (fileNameEl) fileNameEl.textContent = file.name;
     if (fileSizeEl) {
       const sizeKb = (file.size / 1024).toFixed(1);
-      fileSizeEl.textContent = `${sizeKb} KB • ${dataRows.length} Baris terdeteksi`;
+      fileSizeEl.textContent = `${sizeKb} KB • ${validatedRows.length} Baris terdeteksi`;
     }
 
     if (dropZone) dropZone.classList.add('hidden');
     if (fileInfoBox) fileInfoBox.classList.remove('hidden');
 
-    // Tampilkan Preview Tabel
-    renderPreviewTable(headers, dataRows);
+    // Tampilkan Pratinjau Validasi Baris (Maks. 25 Baris)
+    renderPreviewTable(validatedRows, selectedRole);
 
-    // Aktifkan Tombol Eksekusi
+    // Atur Status Tombol Eksekusi & Alert jika 0 baris valid
     const btnConfirm = document.getElementById('btnConfirmImportExcel');
-    if (btnConfirm) btnConfirm.disabled = false;
+    const textBtn = document.getElementById('textBtnConfirmImport');
+    if (currentValidRows.length === 0) {
+      showImportError('Gagal mengimpor data, periksa isi file');
+      if (btnConfirm) btnConfirm.disabled = true;
+      if (textBtn) textBtn.textContent = 'Impor ke Database';
+    } else {
+      if (btnConfirm) btnConfirm.disabled = false;
+      if (textBtn) textBtn.textContent = `Impor ${currentValidRows.length} Data Valid`;
+    }
 
   } catch (err) {
     console.error('[ImportExcel] Gagal membaca spreadsheet:', err);
-    showImportError(`Gagal membaca file: ${err.message || 'Format tidak valid'}`);
+    showImportError('Gagal mengimpor data, periksa isi file');
   }
 }
 
-// [NOTE: FUNGSI] renderPreviewTable — Render pratinjau tabel 5 baris pertama
+// [NOTE: FUNGSI] renderPreviewTable — Render pratinjau tabel maks. 25 baris dengan status Valid/Ditolak per baris
 /**
- * Render pratinjau tabel 5 baris pertama
+ * Render pratinjau tabel validasi per baris (maks. 25 baris)
  */
-function renderPreviewTable(headers, dataRows) {
+function renderPreviewTable(validatedRows, role) {
   const container = document.getElementById('importPreviewContainer');
   const thead = document.getElementById('importPreviewThead');
   const tbody = document.getElementById('importPreviewTbody');
-  const countBadge = document.getElementById('importPreviewBadgeCount');
+  const summaryBadges = document.getElementById('importSummaryBadges');
+  const heading = document.getElementById('importPreviewHeading');
 
   if (!container || !thead || !tbody) return;
 
-  if (countBadge) countBadge.textContent = `${dataRows.length} Total Baris`;
+  const validCount = validatedRows.filter(r => r.valid).length;
+  const rejectedCount = validatedRows.length - validCount;
+  const shown = validatedRows.slice(0, 25);
 
-  // Render Header
+  const idLabel = role === 'siswa' ? 'NISN' : role === 'guru' ? 'NIP' : 'ID Petugas';
+  const extraLabel = role === 'siswa' ? 'Kelas & Kontak' : role === 'guru' ? 'Mapel & Kontak' : 'Kontak';
+
+  if (heading) {
+    heading.textContent = validatedRows.length > 25
+      ? `Pratinjau Validasi (Menampilkan 25 dari ${validatedRows.length} baris)`
+      : `Pratinjau & Validasi Baris (${validatedRows.length} baris)`;
+  }
+
+  if (summaryBadges) {
+    summaryBadges.innerHTML = `
+      <span class="rounded-md bg-emerald-100 text-emerald-800 px-2 py-0.5">${validCount} Siap Impor</span>
+      <span class="rounded-md ${rejectedCount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-slate-200 text-slate-600'} px-2 py-0.5">${rejectedCount} Ditolak</span>
+    `;
+  }
+
   thead.innerHTML = `
     <tr>
-      <th class="px-3 py-2 w-8 text-center">No</th>
-      ${headers.map(h => `<th class="px-3 py-2">${escapeHtml(h)}</th>`).join('')}
+      <th class="px-3 py-2 whitespace-nowrap">Baris</th>
+      <th class="px-3 py-2 whitespace-nowrap">${escapeHtml(idLabel)}</th>
+      <th class="px-3 py-2">Nama &amp; Email</th>
+      <th class="px-3 py-2 whitespace-nowrap">${escapeHtml(extraLabel)}</th>
+      <th class="px-3 py-2 whitespace-nowrap">Username</th>
+      <th class="px-3 py-2">Status Validasi</th>
     </tr>
   `;
 
-  // Render Maksimal 5 Baris
-  const previewRows = dataRows.slice(0, 5);
-  tbody.innerHTML = previewRows.map((row, idx) => `
-    <tr class="hover:bg-slate-50 transition">
-      <td class="px-3 py-2 text-center text-slate-400 font-bold">${idx + 1}</td>
-      ${headers.map((_, colIdx) => `
-        <td class="px-3 py-2 text-slate-700 truncate max-w-[150px]">${escapeHtml(String(row[colIdx] !== undefined && row[colIdx] !== null ? row[colIdx] : '-'))}</td>
-      `).join('')}
-    </tr>
-  `).join('');
+  tbody.innerHTML = shown.map(r => {
+    const d = r.data;
+    const statusHtml = r.valid
+      ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800"><i class="ph ph-check-circle"></i> Valid</span>`
+      : `<span class="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800"><i class="ph ph-x-circle"></i> Ditolak</span>
+         <p class="text-[10px] text-rose-600 mt-0.5 leading-snug">${escapeHtml(r.errors.join('; '))}</p>`;
+    const extraMain = role === 'siswa' ? (d.kelas || '-') : role === 'guru' ? (d.mata_pelajaran || '-') : (d.kontak || '-');
+    const extraSub = role === 'petugas' ? '' : `<span class="block text-[10px] text-slate-400">${escapeHtml(d.kontak || '-')}</span>`;
+
+    return `
+      <tr class="${r.valid ? 'hover:bg-slate-50/70' : 'bg-rose-50/40'}">
+        <td class="px-3 py-2 font-mono text-slate-500">#${r.rowNum}</td>
+        <td class="px-3 py-2 font-mono font-bold text-navy whitespace-nowrap">${escapeHtml(d.primaryKey || '-')}</td>
+        <td class="px-3 py-2">
+          <p class="font-bold text-slate-800 line-clamp-1">${escapeHtml(d.nama || '-')}</p>
+          <p class="text-[10px] text-slate-500 line-clamp-1">${escapeHtml(d.email || '-')}</p>
+        </td>
+        <td class="px-3 py-2 whitespace-nowrap">
+          <span class="font-semibold text-slate-700">${escapeHtml(extraMain)}</span>
+          ${extraSub}
+        </td>
+        <td class="px-3 py-2 font-mono text-slate-700 whitespace-nowrap">${escapeHtml(d.username || '-')}</td>
+        <td class="px-3 py-2 min-w-[170px]">${statusHtml}</td>
+      </tr>
+    `;
+  }).join('');
 
   container.classList.remove('hidden');
 }
 
-// [NOTE: FUNGSI] executeImportBatch — Eksekusi Batch Insert Data ke Supabase dengan Rollback Aman
+// [NOTE: FUNGSI] executeImportBatch — Eksekusi Batch Insert Data Valid ke Supabase dengan Rollback Aman
 /**
- * Eksekusi Batch Insert Data ke Supabase dengan Rollback Aman
+ * Eksekusi Batch Insert Data Valid ke Supabase dengan Rollback Aman (2-Tahap)
  */
 export async function executeImportBatch() {
-  if (!currentParsedRows || currentParsedRows.length === 0) {
-    showToast('Tidak ada data untuk diimpor.', 'warning');
+  if (!currentValidRows || currentValidRows.length === 0) {
+    showImportError('Gagal mengimpor data, periksa isi file');
+    showToast('Gagal mengimpor data, periksa isi file.', 'error');
     return;
   }
 
   const role = selectedRole;
-  // Format role kapital persis sesuai CHECK (role IN ('Admin', 'Petugas', 'Siswa', 'Guru')) di Supabase
   const roleDb = role === 'siswa' ? 'Siswa' : role === 'guru' ? 'Guru' : 'Petugas';
 
-  const total = currentParsedRows.length;
+  const total = currentValidRows.length;
+  const skippedPre = Math.max(0, currentParsedRows.length - total);
   let successCount = 0;
   let failedCount = 0;
   const failureReasons = [];
 
-  // Setup Progress UI
   const progressBox = document.getElementById('importProgressBox');
   const progressBar = document.getElementById('importProgressBar');
   const progressPct = document.getElementById('importProgressPercentage');
@@ -373,6 +428,7 @@ export async function executeImportBatch() {
   const textBtn = document.getElementById('textBtnConfirmImport');
   const iconBtn = document.getElementById('iconConfirmImport');
 
+  document.getElementById('importErrorBox')?.classList.add('hidden');
   if (progressBox) progressBox.classList.remove('hidden');
   if (btnConfirm) btnConfirm.disabled = true;
   if (btnCancel) btnCancel.disabled = true;
@@ -384,164 +440,56 @@ export async function executeImportBatch() {
     const pct = Math.round((current / total) * 100);
     if (progressBar) progressBar.style.width = `${pct}%`;
     if (progressPct) progressPct.textContent = `${pct}%`;
-    if (progressDetail) progressDetail.textContent = `Menyimpan baris ${current} dari ${total} (${successCount} berhasil, ${failedCount} gagal)...`;
+    if (progressDetail) progressDetail.textContent = `Menyimpan baris ${current} dari ${total} data valid (${successCount} berhasil, ${failedCount} gagal)...`;
   };
 
-  // Proses baris satu demi satu secara atomik per baris (Two-Phase Commit)
   for (let i = 0; i < total; i++) {
-    const row = currentParsedRows[i];
-    const rowNum = row._rowNum || (i + 2);
+    const item = currentValidRows[i];
+    const rowNum = item.rowNum;
+    const { primaryKey, nama, kelas, mata_pelajaran: mapel, email, kontak, username, password } = item.data;
 
     try {
-      // 1. Validasi Kunci Primer
-      let primaryKey = role === 'siswa' ? row.nisn : role === 'guru' ? row.nip : row.id_petugas;
-      primaryKey = primaryKey ? String(primaryKey).replace(/\.0$/, '').trim() : '';
-
-      if (!primaryKey) {
-        throw new Error(`Kolom ${role === 'siswa' ? 'NISN' : role === 'guru' ? 'NIP' : 'ID Petugas'} tidak boleh kosong.`);
-      }
-
-      if (role === 'siswa') {
-        // Auto-pad jika angka nol di awal terpotong oleh Excel (8 atau 9 digit)
-        if (/^\d{8,9}$/.test(primaryKey)) {
-          primaryKey = primaryKey.padStart(10, '0');
-        }
-        if (!/^\d{10}$/.test(primaryKey)) {
-          throw new Error(`NISN "${primaryKey}" tidak valid. Wajib berupa tepat 10 digit angka (contoh: 0051234567).`);
-        }
-      }
-      if (role === 'guru' && !/^\d{8,20}$/.test(primaryKey)) {
-        throw new Error(`NIP "${primaryKey}" harus berupa deretan 8-20 digit angka.`);
-      }
-      if (role === 'petugas' && !/^[A-Za-z0-9_-]{3,20}$/.test(primaryKey)) {
-        throw new Error(`ID Petugas "${primaryKey}" tidak valid (3-20 karakter alfanumerik).`);
-      }
-
-      const nama = (row.nama || '').trim();
-      if (!nama || nama.length < 2) {
-        throw new Error('Kolom Nama Lengkap wajib diisi minimal 2 karakter.');
-      }
-      if (/^\d+$/.test(nama)) {
-        throw new Error(`Nama Lengkap "${nama}" tidak valid (tidak boleh hanya angka).`);
-      }
-
-      // Validasi Kelas (Siswa)
-      let kelas = (row.kelas || '').trim();
-      if (role === 'siswa' && !kelas) {
-        throw new Error('Kolom Kelas wajib diisi untuk data siswa.');
-      }
-
-      // Validasi Mata Pelajaran (Guru)
-      let mapel = (row.mata_pelajaran || '').trim();
-      if (role === 'guru' && !mapel) {
-        throw new Error('Kolom Mata Pelajaran wajib diisi untuk data guru.');
-      }
-
-      // Validasi Email (Wajib ada dan berformat valid) - Mencegah format rusak (BUG D3)
-      const email = (row.email || '').trim();
-      if (!email) {
-        throw new Error('Kolom Email tidak boleh kosong.');
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        throw new Error(`Format email "${email}" tidak valid (harus mengandung @ dan domain yang sah).`);
-      }
-
-      // Validasi & Normalisasi Kontak Telepon
-      let rawKontak = (row.kontak || '').trim();
-      let kontak = '-';
-      if (rawKontak && rawKontak !== '-') {
-        const normalized = normalizePhoneNumber(rawKontak);
-        if (!normalized) {
-          throw new Error(`Nomor kontak "${rawKontak}" tidak valid. Gunakan format nomor HP Indonesia yang sah (contoh: +6281234567890 atau 081234567890).`);
-        }
-        kontak = normalized;
-      }
-
-      // Validasi Password (Wajib ada dan minimal 6 karakter, tidak boleh disederhanakan diam-diam) - BUG D3
-      const rawPassword = row.password !== undefined && row.password !== null ? String(row.password).trim() : '';
-      if (!rawPassword) {
-        throw new Error('Kolom Password tidak boleh kosong.');
-      }
-      if (rawPassword.length < 6) {
-        throw new Error(`Password terlalu pendek (${rawPassword.length} karakter, minimal 6 karakter).`);
-      }
-      const password = rawPassword;
-
-      // Pastikan username tidak melebihi batasan VARCHAR(20) di data_user
-      let username = (row.username || primaryKey || '').trim();
-      if (!username) {
-        username = `${role}_${primaryKey}`;
-      }
-      username = username.slice(0, 20);
-
       const idUser = generateUserId();
 
-      // 2. Tahap 1: Insert ke tabel sentral 'data_user' dengan role kapital
+      // 1. Tahap 1: Insert ke tabel sentral 'data_user'
       // [NOTE: SUPABASE] TABEL `data_user` — Simpan data baru ke tabel 'data_user'
       const { error: userError } = await db
         .from('data_user')
-        .insert([
-          {
-            id_user: idUser,
-            username: username,
-            password: password,
-            role: roleDb
-          }
-        ]);
+        .insert([{ id_user: idUser, username, password, role: roleDb }]);
 
       if (userError) {
         if (userError.code === '23505' || userError.message.includes('unique')) {
           throw new Error(`Username "${username}" sudah ada di database.`);
         }
+        if (userError.message?.toLowerCase().includes('row-level security')) {
+          throw new Error('Sesi login tidak valid atau kedaluwarsa. Silakan logout dan login ulang.');
+        }
         throw new Error(userError.message || 'Gagal membuat akun login.');
       }
 
-      // 3. Tahap 2: Insert entitas profil spesifik
+      // 2. Tahap 2: Insert entitas profil spesifik
       let profileError = null;
-
       if (role === 'siswa') {
         // [NOTE: SUPABASE] TABEL `data_siswa` — Simpan data baru ke tabel 'data_siswa'
         const { error } = await db.from('data_siswa').insert([
-          {
-            nisn_siswa: primaryKey,
-            nama_siswa: nama,
-            kelas: kelas,
-            email_siswa: email,
-            kontak_siswa: kontak,
-            id_user: idUser
-          }
+          { nisn_siswa: primaryKey, nama_siswa: nama, kelas, email_siswa: email, kontak_siswa: kontak, id_user: idUser }
         ]);
         profileError = error;
-
       } else if (role === 'guru') {
         // [NOTE: SUPABASE] TABEL `data_guru` — Simpan data baru ke tabel 'data_guru'
         const { error } = await db.from('data_guru').insert([
-          {
-            nip_guru: primaryKey,
-            nama_guru: nama,
-            mata_pelajaran: mapel,
-            email_guru: email,
-            kontak_guru: kontak,
-            id_user: idUser
-          }
+          { nip_guru: primaryKey, nama_guru: nama, mata_pelajaran: mapel, email_guru: email, kontak_guru: kontak, id_user: idUser }
         ]);
         profileError = error;
-
       } else if (role === 'petugas') {
         // [NOTE: SUPABASE] TABEL `data_petugas` — Simpan data baru ke tabel 'data_petugas'
         const { error } = await db.from('data_petugas').insert([
-          {
-            id_petugas: primaryKey,
-            nama_petugas: nama,
-            email_petugas: email,
-            kontak_petugas: kontak,
-            id_user: idUser
-          }
+          { id_petugas: primaryKey, nama_petugas: nama, email_petugas: email, kontak_petugas: kontak, id_user: idUser }
         ]);
         profileError = error;
       }
 
-      // Kompensasi Rollback jika tahap profil gagal agar tidak meninggalkan orphan record di data_user
+      // Kompensasi Rollback jika tahap profil gagal
       if (profileError) {
         // [NOTE: SUPABASE] TABEL `data_user` — Hapus data di tabel 'data_user'
         await db.from('data_user').delete().eq('id_user', idUser);
@@ -563,35 +511,33 @@ export async function executeImportBatch() {
     updateProgress(i + 1);
   }
 
-  // Selesai Batch Process
   if (btnCancel) btnCancel.disabled = false;
   if (btnCancelTop) btnCancelTop.disabled = false;
 
   if (successCount > 0) {
     if (textBtn) textBtn.textContent = 'Selesai';
     if (iconBtn) iconBtn.className = 'ph ph-check-circle text-base';
-    showToast(`Berhasil mengimpor ${successCount} data ${role}!`, 'success');
+    const totalSkipped = skippedPre + failedCount;
+    const toastMsg = totalSkipped > 0
+      ? `Berhasil mengimpor ${successCount} data ${role} (${totalSkipped} baris duplikat/tidak valid dilewati).`
+      : `Berhasil mengimpor ${successCount} data ${role}!`;
+    showToast(toastMsg, failedCount > 0 ? 'warning' : 'success');
     if (failedCount > 0) {
-      const summaryMsg = failureReasons.length > 2 
-        ? `${failedCount} baris ditolak: ${failureReasons.slice(0, 2).join('; ')} (+${failureReasons.length - 2} lainnya)`
-        : `${failedCount} baris ditolak: ${failureReasons.join('; ')}`;
-      showToast(summaryMsg, 'warning');
-      showImportError(`Sebagian data ditolak:\n${failureReasons.join('\n')}`);
+      showImportError(`Sebagian data gagal disimpan ke server:\n${failureReasons.join('\n')}`);
     }
   } else {
+    if (progressBox) progressBox.classList.add('hidden');
     if (btnConfirm) btnConfirm.disabled = false;
     if (textBtn) textBtn.textContent = 'Coba Lagi';
     if (iconBtn) iconBtn.className = 'ph ph-arrow-clockwise text-base';
     showToast('Gagal mengimpor data, periksa isi file.', 'error');
-    showImportError(`Gagal mengimpor data, periksa isi file:\n${failureReasons.join('\n')}`);
+    showImportError(`Gagal mengimpor data, periksa isi file:\n${failureReasons.join('\n')}`, 'Gagal Menyimpan ke Supabase');
   }
 
-  // Refresh tabel data aktif dan metrik KPI
   await loadData(state.activeTab, false);
   refreshAllBadges();
   loadKpiStats().catch(err => console.warn('[ImportExcel] Refresh KPI error:', err));
 
-  // Tutup modal otomatis jika seluruh/sebagian data sukses diimpor
   if (successCount > 0) {
     setTimeout(() => {
       closeImportModal();
@@ -645,6 +591,13 @@ export function setupImportExcelListeners() {
   if (dropZone && fileInput) {
     dropZone.addEventListener('click', (e) => {
       if (e.target !== fileInput) fileInput.click();
+    });
+
+    dropZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
     });
 
     fileInput.addEventListener('click', (e) => {
